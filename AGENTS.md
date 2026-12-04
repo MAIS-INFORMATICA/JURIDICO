@@ -57,3 +57,10 @@ them unused.
 - Keep dashboard mock records in `src/data/dashboard.ts` and presentation in focused dashboard components so a future API can replace data without redesigning the page.
 - Use the root layout for the shared sidebar and header; secondary routes remain title-only until their screens are requested.
 - Calculate the displayed workweek from the current local date and keep mock calendar records only in the current week to avoid implying future records exist.
+
+## Arquitetura modular e limite de 150 linhas
+- Organize novos módulos do portal JurisFlow Escritório em `src/features/*` (por domínio, com `src/features/shared/` para primitivos transversais) e mantenha `src/routes/*` apenas como composição de rota.
+- Regra obrigatória de tamanho: todo arquivo autoral `.ts` e `.tsx` em `src/` deve ter **no máximo 150 linhas** (contagem física total). Exceções verificáveis apenas para arquivos gerados (`src/routeTree.gen.ts`), UI vendorizada (`src/components/ui/**`), integrações geradas pelo Lovable (`src/integrations/**`, `src/routes/lovable/**`, `src/routes/email/**`, `src/lib/email-templates/**`) e `src/styles.css`.
+- Proibido criar barrel files (`index.ts` / `index.tsx` de reexportação); importe diretamente o módulo alvo.
+- Escopo estrito front-only: nesta fase é proibido usar dados reais de clientes/processos, conectar APIs externas, adicionar backend ou persistência em servidor; use exclusivamente fixtures 100% fictícias em memória.
+

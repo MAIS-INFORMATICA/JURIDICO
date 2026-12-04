@@ -1,6 +1,7 @@
-# Screenshot to Pixel
+# JurisFlow — Portal do Escritório (Front-End)
 
-Implement exactly the screenshot and nothing else
+> [!IMPORTANT]
+> **Escopo demonstrativo:** este repositório implementa exclusivamente o **front-end** do portal **JurisFlow Escritório** com **dados 100% fictícios em memória**. Não há backend, persistência em servidor, autenticação real ou integração com APIs externas.
 
 This project was built with [Lovable](https://lovable.dev).
 
@@ -12,13 +13,53 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-## Development
+## Arquitetura e branch de trabalho
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- **Branch de trabalho:** `feat/estrutura-e-telas-front`
+- **Documentação de arquitetura:** consulte [docs/arquitetura-front.md](./docs/arquitetura-front.md) para detalhes sobre a organização modular em `src/features/*`, regra obrigatória de **≤ 150 linhas** por arquivo autoral em `src/`, ausência de barrel files e contratos de fixtures em memória.
+
+## Execução local com Bun
+
+Pré-requisito: [Bun 1.4.2+](https://bun.sh/).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+# 1. Preparar dependências exatamente conforme o lockfile
+bun install --frozen-lockfile
+
+# 2. Iniciar servidor de desenvolvimento (porta padrão 5173)
+bun run dev
+
+# 3. Executar suíte de testes unitários (Vitest)
+bun run test
+
+# 4. Verificar lint estrito (ESLint + Oxlint)
+bun run lint
+
+# 5. Verificar tipagem TypeScript estrita
+bunx tsc --noEmit
+
+# 6. Gerar build de produção
+bun run build
+```
+
+## Execução em contêiner individual (Docker)
+
+O projeto possui configuração isolada (`Dockerfile` baseado em `oven/bun:1.4.2-alpine` com usuário non-root `jurisflow`, `docker-compose.yml` com serviço `jurisflow-frontend` na porta `5173`, sem segredos e sem montagem do Docker socket).
+
+```sh
+# Preparar a imagem do contêiner
+docker compose build
+
+# Iniciar o servidor de desenvolvimento em segundo plano
+docker compose up -d
+
+# Executar os testes dentro do contêiner
+docker compose exec jurisflow-frontend bun run test
+
+# Executar lint e compilação de build dentro do contêiner
+docker compose exec jurisflow-frontend bun run lint
+docker compose exec jurisflow-frontend bun run build
+
+# Encerrar e remover o contêiner mantendo o volume de dependências
+docker compose down
 ```

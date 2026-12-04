@@ -1,0 +1,24 @@
+{
+  "name": "JurisFlow Frontend (Bun)",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "jurisflow-frontend",
+  "workspaceFolder": "/app",
+  "remoteUser": "jurisflow",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "JurisFlow Vite Dev",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "oxc.oxc-vscode",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}
