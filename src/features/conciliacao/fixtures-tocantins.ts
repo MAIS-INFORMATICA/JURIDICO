@@ -1,0 +1,70 @@
+import type { AgreementRecord } from "@/features/conciliacao/types";
+
+export const TOCANTINS_AGREEMENTS: ReadonlyArray<AgreementRecord> = [
+  {
+    id: "agr-nt-1",
+    officeId: "nucleo-tocantins",
+    clientName: "Raimundo Nonato Pereira",
+    processNumber: "0000101-62.2026.4.01.4300",
+    opposingParty: "Instituto Previdenciário Nacional (simulação)",
+    area: "Direito previdenciário",
+    status: "Em negociação",
+    claimedAmount: 41_000,
+    currentOfferAmount: 34_200,
+    nextHearingLabel: "19/12/2026 · 10:00 (CEJUSC Palmas)",
+    history: [
+      {
+        id: "rnd-nt-1",
+        dateLabel: "03/12/2026 · 14:00",
+        author: "Conciliador",
+        amount: 34_200,
+        notes: "Sugestão de pagamento de 85% dos valores calculados.",
+        resultingStatus: "Em negociação",
+      },
+    ],
+  },
+  {
+    id: "agr-nt-2",
+    officeId: "nucleo-tocantins",
+    clientName: "Tereza Cristina Borges",
+    processNumber: "0000202-02.2026.4.01.4300",
+    opposingParty: "Instituto Previdenciário Nacional (simulação)",
+    area: "Direito previdenciário",
+    status: "Acordo homologado",
+    claimedAmount: 29_500,
+    currentOfferAmount: 26_100,
+    nextHearingLabel: "Homologado em 01/12/2026",
+    history: [
+      {
+        id: "rnd-nt-2",
+        dateLabel: "01/12/2026 · 11:20",
+        author: "Conciliador",
+        amount: 26_100,
+        notes: "Acordo previdenciário homologado em simulação.",
+        resultingStatus: "Acordo homologado",
+      },
+    ],
+  },
+  {
+    id: "agr-nt-3",
+    officeId: "nucleo-tocantins",
+    clientName: "Gilmar Soares Pinto",
+    processNumber: "0000303-76.2026.8.27.0001",
+    opposingParty: "Banco Cerrado S.A. (fictício)",
+    area: "Direito bancário",
+    status: "Proposta enviada",
+    claimedAmount: 18_000,
+    currentOfferAmount: 14_400,
+    nextHearingLabel: "22/12/2026 · 15:30 (TJTO)",
+    history: [
+      {
+        id: "rnd-nt-3",
+        dateLabel: "04/12/2026 · 09:05",
+        author: "Escritório",
+        amount: 14_400,
+        notes: "Proposta de revisão de parcelas consignadas.",
+        resultingStatus: "Proposta enviada",
+      },
+    ],
+  },
+];
