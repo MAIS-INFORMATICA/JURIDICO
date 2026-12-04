@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageTitle } from "@/components/dashboard/placeholder";
+import { AnalisePrevidenciariaPage } from "@/features/analise-previdenciaria/analise-previdenciaria-page";
+
 export const Route = createFileRoute("/analise-previdenciaria")({
   head: () => ({
     meta: [
@@ -11,5 +12,5 @@ export const Route = createFileRoute("/analise-previdenciaria")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <PageTitle title="Análise Previdenciária" />,
+  component: AnalisePrevidenciariaPage,
 });
