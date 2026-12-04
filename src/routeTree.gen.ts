@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnaliseContratosRouteImport } from './routes/analise-contratos'
+import { Route as AnalisePrevidenciariaRouteImport } from './routes/analise-previdenciaria'
+import { Route as CaptacaoRouteImport } from './routes/captacao'
+import { Route as ClientesRouteImport } from './routes/clientes'
+import { Route as ConciliacaoRouteImport } from './routes/conciliacao'
+import { Route as ProcessosRouteImport } from './routes/processos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnaliseContratosRoute = AnaliseContratosRouteImport.update({
+  id: '/analise-contratos',
+  path: '/analise-contratos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalisePrevidenciariaRoute = AnalisePrevidenciariaRouteImport.update({
+  id: '/analise-previdenciaria',
+  path: '/analise-previdenciaria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaptacaoRoute = CaptacaoRouteImport.update({
+  id: '/captacao',
+  path: '/captacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientesRoute = ClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConciliacaoRoute = ConciliacaoRouteImport.update({
+  id: '/conciliacao',
+  path: '/conciliacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProcessosRoute = ProcessosRouteImport.update({
+  id: '/processos',
+  path: '/processos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analise-contratos': typeof AnaliseContratosRoute
+  '/analise-previdenciaria': typeof AnalisePrevidenciariaRoute
+  '/captacao': typeof CaptacaoRoute
+  '/clientes': typeof ClientesRoute
+  '/conciliacao': typeof ConciliacaoRoute
+  '/processos': typeof ProcessosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analise-contratos': typeof AnaliseContratosRoute
+  '/analise-previdenciaria': typeof AnalisePrevidenciariaRoute
+  '/captacao': typeof CaptacaoRoute
+  '/clientes': typeof ClientesRoute
+  '/conciliacao': typeof ConciliacaoRoute
+  '/processos': typeof ProcessosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analise-contratos': typeof AnaliseContratosRoute
+  '/analise-previdenciaria': typeof AnalisePrevidenciariaRoute
+  '/captacao': typeof CaptacaoRoute
+  '/clientes': typeof ClientesRoute
+  '/conciliacao': typeof ConciliacaoRoute
+  '/processos': typeof ProcessosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/analise-contratos'
+    | '/analise-previdenciaria'
+    | '/captacao'
+    | '/clientes'
+    | '/conciliacao'
+    | '/processos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/analise-contratos'
+    | '/analise-previdenciaria'
+    | '/captacao'
+    | '/clientes'
+    | '/conciliacao'
+    | '/processos'
+  id:
+    | '__root__'
+    | '/'
+    | '/analise-contratos'
+    | '/analise-previdenciaria'
+    | '/captacao'
+    | '/clientes'
+    | '/conciliacao'
+    | '/processos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnaliseContratosRoute: typeof AnaliseContratosRoute
+  AnalisePrevidenciariaRoute: typeof AnalisePrevidenciariaRoute
+  CaptacaoRoute: typeof CaptacaoRoute
+  ClientesRoute: typeof ClientesRoute
+  ConciliacaoRoute: typeof ConciliacaoRoute
+  ProcessosRoute: typeof ProcessosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analise-contratos': {
+      id: '/analise-contratos'
+      path: '/analise-contratos'
+      fullPath: '/analise-contratos'
+      preLoaderRoute: typeof AnaliseContratosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analise-previdenciaria': {
+      id: '/analise-previdenciaria'
+      path: '/analise-previdenciaria'
+      fullPath: '/analise-previdenciaria'
+      preLoaderRoute: typeof AnalisePrevidenciariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/captacao': {
+      id: '/captacao'
+      path: '/captacao'
+      fullPath: '/captacao'
+      preLoaderRoute: typeof CaptacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clientes': {
+      id: '/clientes'
+      path: '/clientes'
+      fullPath: '/clientes'
+      preLoaderRoute: typeof ClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conciliacao': {
+      id: '/conciliacao'
+      path: '/conciliacao'
+      fullPath: '/conciliacao'
+      preLoaderRoute: typeof ConciliacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/processos': {
+      id: '/processos'
+      path: '/processos'
+      fullPath: '/processos'
+      preLoaderRoute: typeof ProcessosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnaliseContratosRoute: AnaliseContratosRoute,
+  AnalisePrevidenciariaRoute: AnalisePrevidenciariaRoute,
+  CaptacaoRoute: CaptacaoRoute,
+  ClientesRoute: ClientesRoute,
+  ConciliacaoRoute: ConciliacaoRoute,
+  ProcessosRoute: ProcessosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

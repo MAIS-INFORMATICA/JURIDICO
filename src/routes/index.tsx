@@ -1,23 +1,70 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { CalendarDays } from "lucide-react";
+import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
+import { CaptacoesSemana } from "@/components/dashboard/captacoes-semana";
+import { PrazosHoje } from "@/components/dashboard/prazos-hoje";
+import { PrazosSemana } from "@/components/dashboard/prazos-semana";
+import { ProcessosFinalizados } from "@/components/dashboard/processos-finalizados";
+import { Recebimentos } from "@/components/dashboard/recebimentos";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Início | JurisFlow" },
+      {
+        name: "description",
+        content: "Prazos, captações, processos e recebimentos do seu escritório em um só lugar.",
+      },
+      { property: "og:title", content: "Início | JurisFlow" },
+      {
+        property: "og:description",
+        content: "Acompanhe os prazos e os resultados do seu escritório com JurisFlow.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Index(): ReactElement {
+  const [date, setDate] = useState(new Date(2026, 11, 4));
+  useEffect(() => {
+    setDate(new Date());
+    const timer = window.setInterval(() => {
+      setDate(new Date());
+    }, 60_000);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, []);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <div className="page-heading">
+        <div>
+          <div className="breadcrumb">
+            Meu escritório <span>/</span> Início
+          </div>
+          <h1>Início</h1>
+          <p className="page-subtitle">
+            Bom dia, Dr(a). Advogado. Vamos cuidar do que importa hoje.
+          </p>
+        </div>
+        <div className="current-date">
+          <CalendarDays size={15} />
+          <span>{format(date, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR })}</span>
+        </div>
+      </div>
+      <div className="dashboard-grid">
+        <PrazosHoje date={date} />
+        <PrazosSemana date={date} />
+        <CaptacoesSemana />
+        <ProcessosFinalizados />
+        <Recebimentos date={date} />
+      </div>
+    </>
   );
 }

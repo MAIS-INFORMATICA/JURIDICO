@@ -52,3 +52,8 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Dashboard architecture
+- Keep dashboard mock records in `src/data/dashboard.ts` and presentation in focused dashboard components so a future API can replace data without redesigning the page.
+- Use the root layout for the shared sidebar and header; secondary routes remain title-only until their screens are requested.
+- Calculate the displayed workweek from the current local date and keep mock calendar records only in the current week to avoid implying future records exist.
