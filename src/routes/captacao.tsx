@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageTitle } from "@/components/dashboard/placeholder";
+import { CaptacaoPage } from "@/features/captacao/captacao-page";
+
 export const Route = createFileRoute("/captacao")({
   head: () => ({
     meta: [
@@ -11,5 +12,5 @@ export const Route = createFileRoute("/captacao")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <PageTitle title="Captação" />,
+  component: CaptacaoPage,
 });
