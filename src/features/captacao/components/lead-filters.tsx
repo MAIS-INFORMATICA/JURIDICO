@@ -2,19 +2,19 @@ import { Search, X } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import type { CaptacaoCanal, CaptacaoEtapa, CaptacaoFilters } from "@/features/captacao/types";
+import { LeadFilterSelect } from "@/features/captacao/components/lead-filter-select";
 import {
   CAPTACAO_AREAS,
   CAPTACAO_CANAIS,
   CAPTACAO_ETAPAS,
+  CAPTACAO_URGENCIAS,
 } from "@/features/captacao/constants";
+import type {
+  CaptacaoCanal,
+  CaptacaoEtapa,
+  CaptacaoFilters,
+  CaptacaoUrgencia,
+} from "@/features/captacao/types";
 import type { AreaJuridica } from "@/features/shared/types";
 
 export interface LeadFiltersProps {
@@ -35,17 +35,22 @@ function findStage(value: string): CaptacaoEtapa | "todas" {
   return CAPTACAO_ETAPAS.find((stage) => stage === value) ?? "todas";
 }
 
+function findUrgency(value: string): CaptacaoUrgencia | "todas" {
+  return CAPTACAO_URGENCIAS.find((urgency) => urgency === value) ?? "todas";
+}
+
 export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): ReactElement {
   const hasActiveFilter =
     filters.query.trim().length > 0 ||
     filters.area !== "todas" ||
     filters.channel !== "todos" ||
-    filters.stage !== "todas";
+    filters.stage !== "todas" ||
+    filters.urgency !== "todas";
 
   return (
     <section
       aria-label="Filtros de captação"
-      className="dashboard-card mb-5 grid grid-cols-1 gap-3 p-4 md:grid-cols-2 xl:grid-cols-5"
+      className="dashboard-card mb-5 grid grid-cols-1 gap-3 p-4 md:grid-cols-2 xl:grid-cols-6"
     >
       <div className="relative xl:col-span-2">
         <Search
@@ -54,7 +59,7 @@ export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): R
         />
         <Input
           aria-label="Buscar captação por nome ou assunto"
-          placeholder="Buscar por nome ou assunto..."
+          placeholder="Buscar por nome, assunto, cidade ou indicação..."
           className="pl-9 text-xs"
           value={filters.query}
           onChange={(event) => {
@@ -63,57 +68,54 @@ export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): R
         />
       </div>
 
-      <Select
+      <LeadFilterSelect
         value={filters.area}
+        ariaLabel="Filtrar por área jurídica"
+        placeholder="Área jurídica"
+        allValue="todas"
+        allLabel="Todas as áreas"
+        options={CAPTACAO_AREAS}
         onValueChange={(value) => {
           onChange({ ...filters, area: findArea(value) });
         }}
-      >
-        <SelectTrigger aria-label="Filtrar por área jurídica" className="text-xs">
-          <SelectValue placeholder="Área jurídica" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="todas" className="text-xs">Todas as áreas</SelectItem>
-          {CAPTACAO_AREAS.map((area) => (
-            <SelectItem key={area} value={area} className="text-xs">{area}</SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      />
 
-      <Select
+      <LeadFilterSelect
         value={filters.channel}
+        ariaLabel="Filtrar por canal de origem"
+        placeholder="Canal"
+        allValue="todos"
+        allLabel="Todos os canais"
+        options={CAPTACAO_CANAIS}
         onValueChange={(value) => {
           onChange({ ...filters, channel: findChannel(value) });
         }}
-      >
-        <SelectTrigger aria-label="Filtrar por canal de origem" className="text-xs">
-          <SelectValue placeholder="Canal" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="todos" className="text-xs">Todos os canais</SelectItem>
-          {CAPTACAO_CANAIS.map((channel) => (
-            <SelectItem key={channel} value={channel} className="text-xs">{channel}</SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      />
+
+      <LeadFilterSelect
+        value={filters.stage}
+        ariaLabel="Filtrar por etapa"
+        placeholder="Etapa"
+        allValue="todas"
+        allLabel="Todas as etapas"
+        options={CAPTACAO_ETAPAS}
+        onValueChange={(value) => {
+          onChange({ ...filters, stage: findStage(value) });
+        }}
+      />
 
       <div className="flex items-center gap-2">
-        <Select
-          value={filters.stage}
+        <LeadFilterSelect
+          value={filters.urgency}
+          ariaLabel="Filtrar por urgência"
+          placeholder="Urgência"
+          allValue="todas"
+          allLabel="Todas as urgências"
+          options={CAPTACAO_URGENCIAS}
           onValueChange={(value) => {
-            onChange({ ...filters, stage: findStage(value) });
+            onChange({ ...filters, urgency: findUrgency(value) });
           }}
-        >
-          <SelectTrigger aria-label="Filtrar por etapa" className="text-xs">
-            <SelectValue placeholder="Etapa" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="todas" className="text-xs">Todas as etapas</SelectItem>
-            {CAPTACAO_ETAPAS.map((stage) => (
-              <SelectItem key={stage} value={stage} className="text-xs">{stage}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        />
         {hasActiveFilter && (
           <Button
             type="button"

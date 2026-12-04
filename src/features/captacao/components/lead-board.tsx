@@ -2,8 +2,8 @@ import { ArrowRight, Eye } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { CaptacaoEtapa, LeadCaptacao } from "@/features/captacao/types";
 import { CAPTACAO_ETAPAS } from "@/features/captacao/constants";
+import type { CaptacaoEtapa, CaptacaoUrgencia, LeadCaptacao } from "@/features/captacao/types";
 import { formatCaptacaoCurrency, getNextCaptacaoStage } from "@/features/captacao/utils";
 
 export interface LeadBoardProps {
@@ -19,6 +19,15 @@ const STAGE_BADGE_VARIANT: Record<CaptacaoEtapa, "default" | "secondary" | "outl
   Convertido: "secondary",
 };
 
+const URGENCY_BADGE_VARIANT: Record<
+  CaptacaoUrgencia,
+  "destructive" | "default" | "outline"
+> = {
+  Alta: "destructive",
+  Média: "default",
+  Baixa: "outline",
+};
+
 export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProps): ReactElement {
   return (
     <section
@@ -27,13 +36,12 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
     >
       {CAPTACAO_ETAPAS.map((stage) => {
         const stageLeads = leads.filter((lead) => lead.stage === stage);
-        const badgeVariant = STAGE_BADGE_VARIANT[stage];
 
         return (
           <div key={stage} className="dashboard-card flex flex-col gap-3 p-4">
             <div className="flex items-center justify-between border-b border-border pb-2.5">
               <h2 className="text-sm font-semibold text-foreground">{stage}</h2>
-              <Badge variant={badgeVariant}>{stageLeads.length}</Badge>
+              <Badge variant={STAGE_BADGE_VARIANT[stage]}>{stageLeads.length}</Badge>
             </div>
 
             {stageLeads.length === 0 ? (
@@ -53,17 +61,26 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <h3 className="text-sm font-semibold text-foreground">{lead.name}</h3>
-                          <p className="text-[11px] text-muted-foreground">{lead.createdAtLabel}</p>
+                          <p className="text-[11px] text-muted-foreground">
+                            {lead.city} · {lead.createdAtLabel}
+                          </p>
                         </div>
-                        <Badge variant="outline" className="shrink-0 text-[10px]">
-                          {lead.channel}
+                        <Badge variant={URGENCY_BADGE_VARIANT[lead.urgency]} className="shrink-0 text-[10px]">
+                          {`Urgência ${lead.urgency}`}
                         </Badge>
                       </div>
 
                       <p className="mt-2 text-xs font-medium text-foreground">{lead.subject}</p>
 
-                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
                         <span>{lead.area}</span>
+                        <Badge variant="outline" className="text-[10px]">
+                          {lead.channel}
+                        </Badge>
+                      </div>
+
+                      <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
+                        <span>{lead.nextFollowUpLabel}</span>
                         <span className="font-semibold text-foreground">
                           {formatCaptacaoCurrency(lead.estimatedValue)}
                         </span>

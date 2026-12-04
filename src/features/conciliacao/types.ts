@@ -6,6 +6,8 @@ export type ConciliacaoStatus =
   | "Acordo homologado"
   | "Sem acordo";
 
+export type ConciliacaoModalidade = "Presencial" | "Videoconferência" | "Extrajudicial";
+
 export type ProposalAuthor = "Escritório" | "Parte contrária" | "Conciliador";
 
 export interface ProposalRound {
@@ -13,6 +15,7 @@ export interface ProposalRound {
   readonly dateLabel: string;
   readonly author: ProposalAuthor;
   readonly amount: number;
+  readonly installmentCondition: string;
   readonly notes: string;
   readonly resultingStatus: ConciliacaoStatus;
 }
@@ -27,7 +30,15 @@ export interface AgreementRecord {
   readonly status: ConciliacaoStatus;
   readonly claimedAmount: number;
   readonly currentOfferAmount: number;
+  readonly modality: ConciliacaoModalidade;
+  readonly mediatorOrChamber: string;
+  readonly locationOrRoom: string;
   readonly nextHearingLabel: string;
+  readonly installmentsCount: number;
+  readonly paymentDueDate: string;
+  readonly attorneyFeesPercent: number;
+  readonly responsible: string;
+  readonly agreementSummary: string;
   readonly history: ReadonlyArray<ProposalRound>;
 }
 
@@ -40,6 +51,32 @@ export interface ConciliacaoFilters {
 export interface NewProposalInput {
   readonly author: ProposalAuthor;
   readonly amount: number;
+  readonly installmentCondition: string;
   readonly notes: string;
   readonly resultingStatus: ConciliacaoStatus;
+}
+
+export interface AgreementFormValues {
+  readonly clientName: string;
+  readonly processNumber: string;
+  readonly opposingParty: string;
+  readonly area: AreaJuridica;
+  readonly status: ConciliacaoStatus;
+  readonly claimedAmount: number;
+  readonly currentOfferAmount: number;
+  readonly modality: ConciliacaoModalidade;
+  readonly mediatorOrChamber: string;
+  readonly locationOrRoom: string;
+  readonly nextHearingLabel: string;
+  readonly installmentsCount: number;
+  readonly paymentDueDate: string;
+  readonly attorneyFeesPercent: number;
+  readonly responsible: string;
+  readonly agreementSummary: string;
+}
+
+export interface AgreementFinancialBreakdown {
+  readonly recoveryPercent: number;
+  readonly attorneyFeesAmount: number;
+  readonly clientNetAmount: number;
 }
