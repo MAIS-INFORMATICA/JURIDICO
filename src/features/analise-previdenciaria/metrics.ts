@@ -1,6 +1,9 @@
+import { applyPrevEdit } from "@/features/analise-previdenciaria/fixtures";
 import { formatPrevBrl } from "@/features/analise-previdenciaria/types";
 import type {
   BenefitSpecies,
+  NewChecklistDocInput,
+  NewPrevAnalysisInput,
   PrevAnalysis,
   PrevAnalysisStatus,
 } from "@/features/analise-previdenciaria/types";
@@ -103,4 +106,39 @@ export function toggleChecklistInList(
         }
       : item,
   );
+}
+
+export function addChecklistDocInList(
+  items: ReadonlyArray<PrevAnalysis>,
+  analysisId: string,
+  docInput: NewChecklistDocInput,
+): ReadonlyArray<PrevAnalysis> {
+  return items.map((item) => {
+    if (item.id !== analysisId) {
+      return item;
+    }
+    const nextDoc = {
+      id: `doc-custom-${Date.now().toString().slice(-5)}-${item.checklist.length + 1}`,
+      label: docInput.label.trim(),
+      required: docInput.required,
+      checked: false,
+    };
+    return { ...item, checklist: [...item.checklist, nextDoc] };
+  });
+}
+
+export function updatePrevStatusInList(
+  items: ReadonlyArray<PrevAnalysis>,
+  analysisId: string,
+  status: PrevAnalysisStatus,
+): ReadonlyArray<PrevAnalysis> {
+  return items.map((item) => (item.id === analysisId ? { ...item, status } : item));
+}
+
+export function updatePrevInList(
+  items: ReadonlyArray<PrevAnalysis>,
+  analysisId: string,
+  input: NewPrevAnalysisInput,
+): ReadonlyArray<PrevAnalysis> {
+  return items.map((item) => (item.id === analysisId ? applyPrevEdit(item, input) : item));
 }
