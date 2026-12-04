@@ -1,6 +1,9 @@
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
-import { ClientStatusBadge } from "@/features/clientes/components/client-status-badge";
+import {
+  ClientPowerOfAttorneyBadge,
+  ClientStatusBadge,
+} from "@/features/clientes/components/client-status-badge";
 import type { ClientProfile } from "@/features/clientes/types";
 
 export interface ClientCardsProps {
@@ -25,7 +28,10 @@ export function ClientCards({
                 {client.maskedDocument} · {client.city}
               </p>
             </div>
-            <ClientStatusBadge status={client.status} />
+            <div className="flex flex-wrap justify-end gap-1">
+              <ClientStatusBadge status={client.status} />
+              <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
             <div>
