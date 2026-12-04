@@ -2,3 +2,11 @@
 - [x] Criar identidade visual e navegação compartilhada.
 - [x] Implementar os cinco cards com dados fictícios separados e calendário navegável.
 - [x] Verificar navegação, busca e adaptação ao celular; executar testes e lint.
+- [ ] Estruturar arquitetura modular em `src/features/*` com limite de ≤ 150 linhas por arquivo autoral, documentação em pt-BR e contêiner individual (`Dockerfile` e `docker-compose.yml`).
+- [ ] Implementar camada compartilhada `src/features/shared/` (tipos base, escritórios demonstrativos fictícios, validador CNJ módulo 97-10, cabeçalho, banner demo, estados QA e faixa de KPIs).
+- [ ] Implementar módulo **Captação** (`/captacao`) com funil de leads fictícios e conversão em memória.
+- [ ] Implementar módulo **Análise de Contratos** (`/analise-contratos`) com checklist e simulação de revisão bancária/previdenciária fictícia.
+- [ ] Implementar módulo **Análise Previdenciária** (`/analise-previdenciaria`) com simulação de vínculos, CNIS fictício e enquadramentos em memória.
+- [ ] Implementar módulo **Conciliação** (`/conciliacao`) com agenda de audiências, propostas e acordos fictícios.
+- [ ] Implementar módulo **Processos** (`/processos`) com listagem, validação CNJ pura, filtros por área/escritório e vínculo com prazos.
+- [ ] Implementar módulo **Clientes** (`/clientes`) com carteira fictícia, navegação integrada para processos e simulação de estados QA.
