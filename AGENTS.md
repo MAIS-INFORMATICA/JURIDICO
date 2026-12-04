@@ -1,1 +1,83 @@
-PCEtLSBMT1ZBQkxFOkJFR0lOIC0tPgo+IFshSU1QT1JUQU5UXQo+IFRoaXMgcHJvamVjdCBpcyBjb25uZWN0ZWQgdG8gW0xvdmFibGVdKGh0dHBzOi8vbG92YWJsZS5kZXYpLiBBdm9pZCByZXdyaXRpbmcKPiBwdWJsaXNoZWQgZ2l0IGhpc3Rvcnkg4oCUIGZvcmNlIHB1c2hpbmcsIG9yIHJlYmFzaW5nL2FtZW5kaW5nL3NxdWFzaGluZyBjb21taXRzCj4gdGhhdCBhcmUgYWxyZWFkeSBwdXNoZWQg4oCUIGFzIGl0IHJld3JpdGVzIGhpc3Rvcnkgb24gTG92YWJsZSdzIHNpZGUgYW5kIHRoZQo+IHVzZXIgd2lsbCBsaWtlbHkgbG9zZSB0aGVpciBwcm9qZWN0IGhpc3RvcnkuCj4KPiBDb21taXRzIHlvdSBwdXNoIHRvIHRoZSBjb25uZWN0ZWQgYnJhbmNoIHN5bmMgYmFjayB0byBMb3ZhYmxlIGFuZCBzaG93IHVwIGluCj4gdGhlIGVkaXRvciwgc28ga2VlcCB0aGUgYnJhbmNoIGluIGEgd29ya2luZyBzdGF0ZS4KCiMjIFdoYXQgTG92YWJsZSBtYW5hZ2VzCgpSdWxlcyBvdXRzaWRlIHRoaXMgYmxvY2sgYXJlIHRoZSBwcm9qZWN0J3Mgb3duLiBDaGFuZ2UgdGhlIHBpZWNlcyBiZWxvdyBpbgpMb3ZhYmxlLCBub3QgYnkgaGFuZC4gV2l0aCB0aGUgW0xvdmFibGUgTUNQXShodHRwczovL21jcC5sb3ZhYmxlLmRldikKY29ubmVjdGVkLCBgc2VuZF9tZXNzYWdlYCBhc2tzIExvdmFibGUgdG8gZG8gaXQ7IG90aGVyd2lzZSBhc2sgdGhlIHVzZXIgdG8KdXNlIHRoZSBlZGl0b3IuCgotICoqRGF0YWJhc2UuKiogRG8gbm90IGFkZCBvciBlZGl0IGBzdXBhYmFzZS9taWdyYXRpb25zL2Agb3IgYGRyaXp6bGUvYC4KICBBc2sgTG92YWJsZSB0byBjaGFuZ2UgdGhlIHNjaGVtYS4KLSAqKkdlbmVyYXRlZCBmaWxlcy4qKiBEbyBub3QgZWRpdCBhIGZpbGUgd2hvc2UgaGVhZGVyIHNheXMgaXQgaXMgYXV0b21hdGljYWxseQogIGdlbmVyYXRlZC4KLSAqKkFJIGdhdGV3YXkuKiogS2VlcCBtb2RlbCBjYWxscyBvbiBMb3ZhYmxlJ3MgZ2F0ZXdheSwgYW5kIGtlZXAKICBgTE9WQUJMRV9BUElfS0VZYCBvdXQgb2YgYnJvd3NlciBjb2RlLgotICoqQ29ubmVjdG9ycy4qKiBMb3ZhYmxlIHByb3ZpZGVzIG5hdGl2ZSBjb25uZWN0b3JzLiBgbGlzdF9jb25uZWN0b3JzYCBzaG93cwogIHdoaWNoIGFyZSBlbmFibGVkOyBgYWRkX2Nvbm5lY3RvcmAgb25seSByZXR1cm5zIHRoZSBkYXNoYm9hcmQgbGluay4gV2hlbiBhCiAgY29ubmVjdG9yIGlzIGVuYWJsZWQsIGNhbGxzIGdvIHRocm91Z2ggdGhlIGNvbm5lY3RvciBnYXRld2F5IGFuZCBuZWVkCiAgYExPVkFCTEVfQVBJX0tFWWAuIFdoZW4gTG92YWJsZSBkb2VzIG5vdCBwcm92aWRlIG9uZSwgdXNlcnMgY2FuIGJyaW5nIHRoZWlyCiAgb3duIGtleSBhbmQgc3RvcmUgaXQgaW4gU2VjcmV0cy4KLSAqKlNlY3JldHMuKiogTG92YWJsZSBtYW5hZ2VzIHRoZW0uIERvIG5vdCBwdXQgc2VjcmV0IHZhbHVlcyBpbiB0aGUgcmVwby4KPCEtLSBMT1ZBQkxFOkVORCAtLT4KCiMjIExpbnRpbmcKClRoZSBgbGludGAgc2NyaXB0IHJ1bnMgRVNMaW50LCB0aGVuIE94bGludCB3aXRoIHRoZSBzdHJpY3QgcnVsZSBzZXQgaW4KYHRvb2xzL294bGludC9zdHJpY3QudHNgLCB3aGljaCBgb3hsaW50LmNvbmZpZy50c2AgbG9hZHMuIFJ1biBpdCBhZnRlcgpjaGFuZ2luZyBjb2RlIGFuZCBmaXggZWFjaCBmaW5kaW5nIGluIHRoZSBjb2RlOiBkbyBub3QgZGlzYWJsZSBhIHJ1bGUsIGFkZCBhbgppZ25vcmUsIG9yIGFkZCBhIGNhc3QgdG8gbWFrZSBpdCBwYXNzLiBUaGUgc2V0IGlzIHN0cmljdGVyIHRoYW4gYSB1c3VhbCBSZWFjdApzZXR1cDogbm8gYGFzYCBjYXN0cywgYGFueWAgb3IgYGNvbnNvbGVgOyBuYW1lZCBpbXBvcnRzLCBub3QgYGltcG9ydCAqIGFzYDsKcmV0dXJuIHR5cGVzIG9uIGV4cG9ydHM7IGJyYWNlcyBvbiBldmVyeSBgaWZgOyBleHBsaWNpdCBjb25kaXRpb25zCihgdmFsdWUgIT09IG51bGxgLCBub3QgYHZhbHVlYCkuIFNvbWUgcnVsZXMgcmVhZCB0eXBlcywgc28gZml4IHR5cGUgZXJyb3JzCmZpcnN0LiBgb3hsaW50LmNvbmZpZy50c2AgdHVybnMgb2ZmIHRoZSBydWxlcyB0aGUgc3RhcnRlciBmaWxlcyBhbmQKYHNyYy9jb21wb25lbnRzL3VpL2AgYnJlYWsgYXMgc2hpcHBlZDogYWRkIG5vdGhpbmcgdG8gdGhvc2UgbGlzdHMuIE94bGludApza2lwcyB0aGUgZmlsZXMgTG92YWJsZSBDbG91ZCBhbmQgTG92YWJsZSBBdXRoIGdlbmVyYXRlIHVuZGVyCmBzcmMvaW50ZWdyYXRpb25zL2AuIEJvdGggdG9vbHMgc2tpcCB0aGUgTG92YWJsZSBFbWFpbHMgZmlsZXMKKGBzcmMvcm91dGVzL2xvdmFibGUvZW1haWwvYCwgYHNyYy9yb3V0ZXMvZW1haWwvdW5zdWJzY3JpYmUudHNgLApgc3JjL2xpYi9lbWFpbC10ZW1wbGF0ZXMvYCksIGNvbXBhbmlvbiBhcHBzIChgZXhwby9gLCBgbW9iaWxlL2AsIGBkZXNrdG9wL2ApLApgLmxvdmFibGUvYCBhbmQgYWdlbnQgdG9vbGluZyBmb2xkZXJzLiBUaGUgc2NyaXB0IHJlcG9ydHMgRVNMaW50IGVycm9ycyBvbmx5Owpmb3JtYXR0aW5nIGlzIGEgd2FybmluZywgd2hpY2ggYGJ1bnggZXNsaW50IC5gIHNob3dzIGFuZCBgYnVueCBlc2xpbnQgLS1maXggLmAKYXBwbGllcy4gT3hsaW50IHJ1bnMgb25seSBhZnRlciBFU0xpbnQgcGFzc2VzLiBXaGVuIExvdmFibGUgcmVwb3J0cyBhIGBsaW50YApidWlsZCBlcnJvciwgdGhhdCBpcyB0aGlzIHNjcmlwdCBmYWlsaW5nIGFmdGVyIHlvdXIgbGFzdCBlZGl0LiBUaGUgcnVsZXMKYmVsb25nIHRvIHRoaXMgcHJvamVjdCwgc28gY2hhbmdlIG9uZSBvbmx5IHdoZW4gdGhlIHVzZXIgYXNrcyBmb3IgYSBkaWZmZXJlbnQKc3RhbmRhcmQuIE9ubHkgT3hsaW50IGxvYWRzIGB0b29scy9veGxpbnQvYCwgYEBjbG91ZGZsYXJlL294bGludC1jb25maWdgLApgQG94bGludC9wbHVnaW5zYCBhbmQgYG94bGludC10c2dvbGludGAsIHNvIGtlZXAgdGhlbSBldmVuIHdoZW4gYSB0b29sIHJlcG9ydHMKdGhlbSB1bnVzZWQuCgojIyBEYXNoYm9hcmQgYXJjaGl0ZWN0dXJlCi0gS2VlcCBkYXNoYm9hcmQgbW9jayByZWNvcmRzIGluIGBzcmMvZGF0YS9kYXNoYm9hcmQudHNgIGFuZCBwcmVzZW50YXRpb24gaW4gZm9jdXNlZCBkYXNoYm9hcmQgY29tcG9uZW50cyBzbyBhIGZ1dHVyZSBBUEkgY2FuIHJlcGxhY2UgZGF0YSB3aXRob3V0IHJlZGVzaWduaW5nIHRoZSBwYWdlLgotIFVzZSB0aGUgcm9vdCBsYXlvdXQgZm9yIHRoZSBzaGFyZWQgc2lkZWJhciBhbmQgaGVhZGVyOyBzZWNvbmRhcnkgcm91dGVzIHJlbWFpbiB0aXRsZS1vbmx5IHVudGlsIHRoZWlyIHNjcmVlbnMgYXJlIHJlcXVlc3RlZC4KLSBDYWxjdWxhdGUgdGhlIGRpc3BsYXllZCB3b3Jrd2VlayBmcm9tIHRoZSBjdXJyZW50IGxvY2FsIGRhdGUgYW5kIGtlZXAgbW9jayBjYWxlbmRhciByZWNvcmRzIG9ubHkgaW4gdGhlIGN1cnJlbnQgd2VlayB0byBhdm9pZCBpbXBseWluZyBmdXR1cmUgcmVjb3JkcyBleGlzdC4KCiMjIEp1cmlzRmxvdyB8IHJlZ3JhcyBkZSBkZXNlbnZvbHZpbWVudG8KCiMjIyBBbnRlcyBkZSBlZGl0YXIKLSBSZXBvc2l0w7NyaW8gY2Fuw7RuaWNvOiBgTUFJUy1JTkZPUk1BVElDQS9KVVJJRElDT2AuIENvbmZpcmEgYSBpc3N1ZSwgbyBicmFuY2gsIG8gU0hBLWJhc2UsIG8gZXN0YWRvIGRvIGNoZWNrb3V0IGUgc2Ugb3V0cm8gYWdlbnRlIHRyYWJhbGhhIG5vcyBtZXNtb3MgYXJxdWl2b3MuIE7Do28gcmVjcmllIG8gcHJvamV0byBuZW0gc29icmVzY3JldmEgdHJhYmFsaG8gZXhpc3RlbnRlLgotIFByZXNlcnZlIG8gYmxvY28gZ2VyZW5jaWFkbyBwZWxhIExvdmFibGUgbmVzdGUgYXJxdWl2byBlIGFzIHJlZ3JhcyBqw6EgdmlnZW50ZXMuIENvbmZpcmEgbyBHaXQgU3luYyBkbyBwcm9qZXRvIG9yaWdpbmFsIGUgYSBicmFuY2ggZGEgcHLDqXZpYSBhbnRlcyBkZSBlZGl0YXIgdW1hIHRlbGEgbmEgTG92YWJsZS4gTsOjbyByZWNvbmVjdGUgbmVtIHRyb3F1ZSBicmFuY2hlcyBwb3Igc3Vwb3Npw6fDo28uCi0gVW1hIGlzc3VlIHBvciBlbnRyZWdhLCBicmFuY2gvd29ya3RyZWUgZXhjbHVzaXZvIGUgUFIgcGVxdWVuYSBsaWdhZGEgw6AgaXNzdWUuIE7Do28gZWRpdGUgc2ltdWx0YW5lYW1lbnRlIGEgbWVzbWEgcm90YSwgbGF5b3V0LCBjb250cmF0byBjb21wYXJ0aWxoYWRvIG91IGxvY2tmaWxlLiBCbG9xdWVpbyBkZSBlc2NvcG8gb3UgY29saXPDo28gZGV2ZSB2b2x0YXIgYSBNYXRldXMsIG7Do28gc2VyIHJlc29sdmlkbyBjb20gYWx0ZXJhw6fDo28gYWxoZWlhLgoKIyMjIEVzdHJ1dHVyYSBkbyByZXBvc2l0w7NyaW8KLSBVbSBtb25vcmVwb3NpdMOzcmlvIHBhcmEgbyBwcm9kdXRvLCBjb20gbyBwb3J0YWwgZG8gZXNjcml0w7NyaW8gY29tbyAqKm1vbsOzbGl0byBtb2R1bGFyKiouIFByZXNlcnZlIFJlYWN0LCBUeXBlU2NyaXB0LCBUYW5TdGFjayBTdGFydCwgVml0ZSwgYSBuYXZlZ2HDp8OjbywgbyBwYWluZWwgZSBvIGNhbGVuZMOhcmlvIGrDoSBleGlzdGVudGVzLiBOw6NvIG1vdmVyIHRvZGEgYSBiYXNlIHBhcmEgY3JpYXIgdW1hIG5vdmEgZXN0cnV0dXJhLgotIGBzcmMvcm91dGVzL2A6IHJvdGFzIGZpbmFzIHF1ZSBjb21ww7VlbSBvcyBtw7NkdWxvczsgbsOjbyBjb25jZW50cmUgcmVncmFzIGRlIG5lZ8OzY2lvIG5lbGFzLgotIGBzcmMvZmVhdHVyZXMvY2xpZW50ZXMvYCwgYHByb2Nlc3Nvcy9gLCBgcHJhem9zL2AsIGBjYXB0YWNhby9gLCBgY29uY2lsaWFjYW8vYCBlIGBhbmFsaXNlcy9gOiBkb23DrW5pb3MgaW5kZXBlbmRlbnRlcy4gRGVudHJvIGRlIGNhZGEgZG9tw61uaW8sIHNlcGFyYXIgYGNvbXBvbmVudHMvYCwgYHR5cGVzL2AsIGBkYXRhL2AgKGNvbnRyYXRvcyBlIGZpeHR1cmVzKSBlIGB0ZXN0cy9gIGNvbmZvcm1lIG5lY2Vzc2lkYWRlLiBTw7MgY3JpYXIgcGFzdGFzIHF1YW5kbyBob3V2ZXIgY8OzZGlnby4KLSBgc3JjL2NvbXBvbmVudHMvdWkvYDogY29tcG9uZW50ZXMgdmlzdWFpcyBnZW7DqXJpY29zLCBzZW0gcmVncmFzIGRlIGRvbcOtbmlvLiBDb211bmljYcOnw6NvIGVudHJlIG3Ds2R1bG9zIHBvciBjb250cmF0b3MgZXhwbMOtY2l0b3MsIHNlbSBpbXBvcnRhciBpbnRlcm5hbHMuIGBkb2NzL2A6IGRlY2lzw7VlcywgY29tYW5kb3MgZSBjcml0w6lyaW9zLiBOw6NvIGNyaWFyIGJhY2tlbmQsIHBhc3RhIGRlIGFkbWluaXN0cmHDp8OjbyBvdSBzZWd1bmRvIGRlcGxveSBwb3IgYW50ZWNpcGHDp8Ojby4KLSBMaW1pdGUgZGUgKioxNTAgbGluaGFzIGRlIGPDs2RpZ28gcG9yIGFycXVpdm8gbm92byBvdSBhbHRlcmFkbyoqLiBHZXJhZG9zLCBsb2NrZmlsZXMsIGF0aXZvcyBlIGRlcGVuZMOqbmNpYXMgdmVuZG9yaXphZGFzIGZpY2FtIGZvcmEgZGEgY29udGFnZW07IG7Do28gZWRpdMOhLWxvcyDDoCBtw6NvIG5lbSBlc2NvbmRlciBjb21wbGV4aWRhZGUgcGFyYSBwYXNzYXIgbm8gbGltaXRlLgoKIyMjIERlc2Vudm9sdmltZW50byBlIGhvbW9sb2dhw6fDo28KLSBDb250w6ppbmVyIERvY2tlci9EZXYgQ29udGFpbmVyICoqaW5kaXZpZHVhbCBwb3IgY2hlY2tvdXQqKiBlIHJlcG9zaXTDs3Jpby4gVmVyc2lvbmFyIGNvbmZpZ3VyYcOnw6NvIG5hIHJhaXogKGBEb2NrZXJmaWxlYCwgYGNvbXBvc2UueWFtbGAsIGAuZG9ja2VyaWdub3JlYCBlIGAuZGV2Y29udGFpbmVyL2AgY29uZm9ybWUgbmVjZXNzw6FyaW8pLCBwaW5hbmRvIE5vZGUgZSBvIGdlcmVuY2lhZG9yIGRvIGxvY2tmaWxlIHZpZ2VudGUuIEluc3RhbGHDp8OjbyBjb25nZWxhZGEsIHVzdcOhcmlvIG7Do28gcm9vdCwgc2VtIERvY2tlciBzb2NrZXQsIGNyZWRlbmNpYWlzIHJlYWlzIG91IG1vbnRhZ2VtIGRlIG91dHJvcyBwcm9qZXRvcy4gVXNhciBub21lcy9wb3J0YXMgaXNvbGFkb3MgZSBwdWJsaWNhciBzw7MgZW0gbG9vcGJhY2suCi0gQ29uZmVyaXIgbm8gbWFuaWZlc3RvIG9zIGNvbWFuZG9zIHJlYWlzIGUgZG9jdW1lbnTDoS1sb3Mgbm8gUkVBRE1FLiBSb2RhciBsaW50IChFU0xpbnQgKyBPeGxpbnQgc2VtIGFmcm91eGFyIHJlZ3JhcyksIHRpcG9zLCBidWlsZCBlIHRlc3RlcyBwZXJ0aW5lbnRlcyBubyBjb250w6ppbmVyLiBQYXJhIHRlbGFzLCB2YWxpZGFyIGRlc2t0b3AvbW9iaWxlLCB0ZWNsYWRvLCBuYXZlZ2HDp8OjbyBlIGVzdGFkb3MgZGUgY2FycmVnYW1lbnRvLCB2YXppbyBlIGVycm8uCi0gUHJpbWVpcm8gZXNjb3BvOiAqKkNsaWVudGVzIOKGkiBQcm9jZXNzb3Mg4oaSIFByYXpvcyoqLCBwcmVzZXJ2YW5kbyBvIHBhaW5lbCBhdHVhbCwgY29tIGRvaXMgZXNjcml0w7NyaW9zIGZpY3TDrWNpb3MgZSBzZW0gcGVyc2lzdMOqbmNpYSByZWFsLiBTw7MgZGVwb2lzIGlyIHBhcmEgQ2FwdGHDp8OjbywgQ29uY2lsaWHDp8OjbyBlIEFuw6FsaXNlcy4gQWRtaW4gR2xvYmFsIMOpIHByb2R1dG8gZnV0dXJvIHNlcGFyYWRvOyBuw6NvIGltcGxlbWVudGFyIGFnb3JhLCBuZW0gdHJhemVyIGRhZG9zIHJlYWlzLCB0cm9jYXIgYmFuY28sIGxpZ2FyIElBLCBtdWRhciBETlMgb3UgcHVibGljYXIuCi0gTmEgUFIsIHJlZ2lzdHJhciBlc2NvcG8sIFNIQSwgbyBxdWUgZm9pIGFsdGVyYWRvLCBjb21hbmRvcyBlIHJlc3VsdGFkb3MsIG8gcXVlIGZhbHRhIGUgcmV2ZXJzw6NvLiBEaXN0aW5ndWlyIG1vY2ssIHRlc3RlIGVtIGNvbnTDqmluZXIsIGhvbW9sb2dhw6fDo28gZSBwdWJsaWNhw6fDo28uCgojIyMgQXV0b3JpYSBlIGludGVncmHDp8OjbwotIFNlbSBhdXRvcmlhLCBjb2F1dG9yaWEsIGFzc2luYXR1cmEsIGxvZ290aXBvLCB0cmFpbGVyIG91IHJvZGFww6kgZGUgcGxhdGFmb3JtYS9hZ2VudGUgZW0gY8OzZGlnbywgY29tbWl0cyBvdSBQUnMuIFVzYXIgYSBpZGVudGlkYWRlIGh1bWFuYSBhdXRvcml6YWRhIGRlIGNhZGEgcmVzcG9uc8OhdmVsLCBwcmVzZXJ2YW5kbyBjcsOpZGl0b3MgZSBsaWNlbsOnYXMgb2JyaWdhdMOzcmlvcy4KLSBUaG9tYXMgZSBzZXVzIGFnZW50ZXM6IGFwZW5hcyBmcm9udCBhcHJvdmFkbyBjb20gZGFkb3MgZmljdMOtY2lvcywgZW0gYnJhbmNoIHByw7NwcmlhIGUgUFIuIE1hdGV1czogcmV2aXPDo28gZmluYWwgZSDDum5pY28gcmVzcG9uc8OhdmVsIHBvciBpbnRlZ3Jhci4gTsOjbyBmYXplciBwdXNoIGRpcmV0byBuYSBgbWFpbmAsIGF1dG8tbWVyZ2UsIG1pZ3Jhw6fDo28gb3UgZGVwbG95LiBBY29yZG8gb3BlcmFjaW9uYWwgbsOjbyDDqSBwcm92YSBkZSBwcm90ZcOnw6NvIHTDqWNuaWNhIGRlIGJyYW5jaC4K
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `add_connector` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
+
+## Linting
+
+The `lint` script runs ESLint, then Oxlint with the strict rule set in
+`tools/oxlint/strict.ts`, which `oxlint.config.ts` loads. Run it after
+changing code and fix each finding in the code: do not disable a rule, add an
+ignore, or add a cast to make it pass. The set is stricter than a usual React
+setup: no `as` casts, `any` or `console`; named imports, not `import * as`;
+return types on exports; braces on every `if`; explicit conditions
+(`value !== null`, not `value`). Some rules read types, so fix type errors
+first. `oxlint.config.ts` turns off the rules the starter files and
+`src/components/ui/` break as shipped: add nothing to those lists. Oxlint
+skips the files Lovable Cloud and Lovable Auth generate under
+`src/integrations/`. Both tools skip the Lovable Emails files
+(`src/routes/lovable/email/`, `src/routes/email/unsubscribe.ts`,
+`src/lib/email-templates/`), companion apps (`expo/`, `mobile/`, `desktop/`),
+`.lovable/` and agent tooling folders. The script reports ESLint errors only;
+formatting is a warning, which `bunx eslint .` shows and `bunx eslint --fix .`
+applies. Oxlint runs only after ESLint passes. When Lovable reports a `lint`
+build error, that is this script failing after your last edit. The rules
+belong to this project, so change one only when the user asks for a different
+standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
+`@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
+them unused.
+
+## Dashboard architecture
+- Keep dashboard mock records in `src/data/dashboard.ts` and presentation in focused dashboard components so a future API can replace data without redesigning the page.
+- Use the root layout for the shared sidebar and header; secondary routes remain title-only until their screens are requested.
+- Calculate the displayed workweek from the current local date and keep mock calendar records only in the current week to avoid implying future records exist.
+
+## JurisFlow | regras de desenvolvimento
+
+### Antes de editar
+- Repositório canônico: `MAIS-INFORMATICA/JURIDICO`. Confira a issue, o branch, o SHA-base, o estado do checkout e se outro agente trabalha nos mesmos arquivos. Não recrie o projeto nem sobrescreva trabalho existente.
+- Preserve o bloco gerenciado pela Lovable neste arquivo e as regras já vigentes. Confira o Git Sync do projeto original e a branch da prévia antes de editar uma tela na Lovable. Não reconecte nem troque branches por suposição.
+- Uma issue por entrega, branch/worktree exclusivo e PR pequena ligada à issue. Não edite simultaneamente a mesma rota, layout, contrato compartilhado ou lockfile. Bloqueio de escopo ou colisão deve voltar a Mateus, não ser resolvido com alteração alheia.
+
+### Estrutura do repositório
+- Um monorepositório para o produto, com o portal do escritório como **monólito modular**. Preserve React, TypeScript, TanStack Start, Vite, a navegação, o painel e o calendário já existentes. Não mover toda a base para criar uma nova estrutura.
+- `src/routes/`: rotas finas que compõem os módulos; não concentre regras de negócio nelas.
+- `src/features/clientes/`, `processos/`, `prazos/`, `captacao/`, `conciliacao/` e `analises/`: domínios independentes. Dentro de cada domínio, separar `components/`, `types/`, `data/` (contratos e fixtures) e `tests/` conforme necessidade. Só criar pastas quando houver código.
+- `src/components/ui/`: componentes visuais genéricos, sem regras de domínio. Comunicação entre módulos por contratos explícitos, sem importar internals. `docs/`: decisões, comandos e critérios. Não criar backend, pasta de administração ou segundo deploy por antecipação.
+- Limite de **150 linhas de código por arquivo novo ou alterado**. Gerados, lockfiles, ativos e dependências vendorizadas ficam fora da contagem; não editá-los à mão nem esconder complexidade para passar no limite.
+
+### Desenvolvimento e homologação
+- Contêiner Docker/Dev Container **individual por checkout** e repositório. Versionar configuração na raiz (`Dockerfile`, `compose.yaml`, `.dockerignore` e `.devcontainer/` conforme necessário), pinando Node e o gerenciador do lockfile vigente. Instalação congelada, usuário não root, sem Docker socket, credenciais reais ou montagem de outros projetos. Usar nomes/portas isolados e publicar só em loopback.
+- Conferir no manifesto os comandos reais e documentá-los no README. Rodar lint (ESLint + Oxlint sem afrouxar regras), tipos, build e testes pertinentes no contêiner. Para telas, validar desktop/mobile, teclado, navegação e estados de carregamento, vazio e erro.
+- Primeiro escopo: **Clientes → Processos → Prazos**, preservando o painel atual, com dois escritórios fictícios e sem persistência real. Só depois ir para Captação, Conciliação e Análises. Admin Global é produto futuro separado; não implementar agora, nem trazer dados reais, trocar banco, ligar IA, mudar DNS ou publicar.
+- Na PR, registrar escopo, SHA, o que foi alterado, comandos e resultados, o que falta e reversão. Distinguir mock, teste em contêiner, homologação e publicação.
+
+### Autoria e integração
+- Sem autoria, coautoria, assinatura, logotipo, trailer ou rodapé de plataforma/agente em código, commits ou PRs. Usar a identidade humana autorizada de cada responsável, preservando créditos e licenças obrigatórios.
+- Thomas e seus agentes: apenas front aprovado com dados fictícios, em branch própria e PR. Mateus: revisão final e único responsável por integrar. Não fazer push direto na `main`, auto-merge, migração ou deploy. Acordo operacional não é prova de proteção técnica de branch.
