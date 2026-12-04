@@ -7,6 +7,7 @@ import {
   buildClientMetrics,
   createClientFromForm,
   matchesClientFilters,
+  toggleClientChecklistItem,
 } from "@/features/clientes/client-helpers";
 import { ClientContent } from "@/features/clientes/components/client-content";
 import { ClientDetailSheet } from "@/features/clientes/components/client-detail-sheet";
@@ -58,6 +59,10 @@ export function ClientesPage(): ReactElement {
     setSelectedClientId(created.id);
   }
 
+  function handleToggleDocument(clientId: string, docId: string): void {
+    setClients((current) => toggleClientChecklistItem(current, clientId, docId));
+  }
+
   return (
     <div className="pb-12">
       <PageHeader
@@ -94,6 +99,7 @@ export function ClientesPage(): ReactElement {
         client={selectedClient}
         onClose={() => { setSelectedClientId(undefined); }}
         onEdit={(client) => { setEditingClient(client); setFormOpen(true); }}
+        onToggleDocument={handleToggleDocument}
       />
       <ClientFormDialog
         open={formOpen}

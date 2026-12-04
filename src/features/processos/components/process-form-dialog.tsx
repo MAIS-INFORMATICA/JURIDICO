@@ -11,29 +11,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ProcessFormFields } from "@/features/processos/components/process-form-fields";
-import type { ProcessFormValues } from "@/features/processos/types";
+import { buildInitialProcessFormValues } from "@/features/processos/process-form-helpers";
+import type { LegalProcess, ProcessFormValues } from "@/features/processos/types";
 import { formatCnjNumber, validateCnjNumber } from "@/features/shared/cnj";
-
-function buildInitialProcessValues(
-  officeClients: ReadonlyArray<ClientProfile>,
-): ProcessFormValues {
-  const firstClient = officeClients[0];
-  return {
-    cnjNumber: "",
-    clientId: firstClient?.id ?? "",
-    clientName: firstClient?.name ?? "Cliente fictício",
-    area: firstClient?.area ?? "Direito bancário",
-    subject: "",
-    court: "1ª Vara Cível · Simulação",
-    phase: "Inicial",
-    status: "Em andamento",
-    responsible: firstClient?.responsible ?? "Dra. Helena Vasconcelos",
-  };
-}
 
 export interface ProcessFormDialogProps {
   readonly open: boolean;
   readonly officeClients: ReadonlyArray<ClientProfile>;
+  readonly editingProcess?: LegalProcess | undefined;
   readonly onOpenChange: (open: boolean) => void;
   readonly onSubmit: (values: ProcessFormValues) => void;
 }
@@ -41,47 +26,58 @@ export interface ProcessFormDialogProps {
 export function ProcessFormDialog({
   open,
   officeClients,
+  editingProcess,
   onOpenChange,
   onSubmit,
 }: ProcessFormDialogProps): ReactElement {
   const [values, setValues] = useState<ProcessFormValues>(() =>
-    buildInitialProcessValues(officeClients),
+    buildInitialProcessFormValues(officeClients, editingProcess),
   );
   const [formError, setFormError] = useState("");
 
   useEffect(() => {
     if (open) {
-      setValues(buildInitialProcessValues(officeClients));
+      setValues(buildInitialProcessFormValues(officeClients, editingProcess));
       setFormError("");
     }
-  }, [open, officeClients]);
+  }, [open, officeClients, editingProcess]);
 
   const isCnjValid = validateCnjNumber(values.cnjNumber);
+  const isUnchangedEditingCnj =
+    editingProcess !== undefined &&
+    values.cnjNumber.trim() === editingProcess.cnjNumber;
+  const canSubmit = isCnjValid || isUnchangedEditingCnj;
 
   function handleSubmit(event: SyntheticEvent<HTMLFormElement>): void {
     event.preventDefault();
-    if (!validateCnjNumber(values.cnjNumber)) {
+    if (!canSubmit) {
       setFormError("Não é possível salvar um processo com número CNJ inválido.");
       return;
     }
-    if (values.subject.trim().length < 3) {
-      setFormError("Informe o assunto fictício do processo.");
+    if (values.subject.trim().length < 3 || values.opposingParty.trim().length < 2) {
+      setFormError("Informe o assunto e a parte contrária do processo fictício.");
       return;
     }
     onSubmit({
       ...values,
       cnjNumber: formatCnjNumber(values.cnjNumber),
+      opposingParty: values.opposingParty.trim(),
       subject: values.subject.trim(),
+      proceduralClass: values.proceduralClass.trim(),
       court: values.court.trim(),
+      distributionDate: values.distributionDate.trim(),
+      lastMovement: values.lastMovement.trim(),
       responsible: values.responsible.trim(),
     });
   }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Novo processo</DialogTitle>
+          <DialogTitle>
+            {editingProcess === undefined ? "Novo processo" : "Editar processo"}
+          </DialogTitle>
           <DialogDescription>
             Simulação em memória local com validação CNJ em tempo real. Nenhum dado é persistido.
           </DialogDescription>
@@ -113,8 +109,8 @@ export function ProcessFormDialog({
             >
               Cancelar
             </Button>
-            <Button type="submit" disabled={!isCnjValid}>
-              Cadastrar em memória
+            <Button type="submit" disabled={!canSubmit}>
+              {editingProcess === undefined ? "Cadastrar em memória" : "Salvar alterações"}
             </Button>
           </DialogFooter>
         </form>
