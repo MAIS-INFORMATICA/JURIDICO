@@ -1,0 +1,23 @@
+import type { ReactElement } from "react";
+import { Badge } from "@/components/ui/badge";
+import type { ProcessStatus } from "@/features/processos/types";
+
+const PROCESS_STATUS_CLASS: Record<ProcessStatus, string> = {
+  "Em andamento": "border-transparent bg-primary/10 text-primary",
+  Concluso: "border-transparent bg-gold/15 text-gold",
+  Suspenso: "border-transparent bg-danger/15 text-danger",
+  Sentenciado: "border-transparent bg-success/15 text-success",
+  Finalizado: "border-border bg-muted text-muted-foreground",
+};
+
+export interface ProcessStatusBadgeProps {
+  readonly status: ProcessStatus;
+}
+
+export function ProcessStatusBadge({ status }: ProcessStatusBadgeProps): ReactElement {
+  return (
+    <Badge variant="outline" className={PROCESS_STATUS_CLASS[status]}>
+      {status}
+    </Badge>
+  );
+}
