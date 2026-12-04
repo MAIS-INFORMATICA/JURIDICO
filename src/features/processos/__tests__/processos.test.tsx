@@ -1,0 +1,72 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { TOCANTINS_PROCESSES } from "@/features/processos/fixtures-tocantins";
+import { ProcessosPage } from "@/features/processos/processos-page";
+import { validateCnjNumber } from "@/features/shared/cnj";
+
+describe("Tela de Processos (/processos)", () => {
+  it("mantém números CNJ válidos nas novas fixtures de núcleo-tocantins", () => {
+    expect(TOCANTINS_PROCESSES.every((item) => validateCnjNumber(item.cnjNumber))).toBe(true);
+  });
+
+  it("renderiza processos do dashboard e filtra por termo de busca", () => {
+    render(<ProcessosPage />);
+
+    expect(screen.getAllByText("1002345-67.2026.8.26.0100").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("5001234-89.2026.4.03.6100").length).toBeGreaterThan(0);
+
+    fireEvent.change(screen.getByLabelText("Buscar processos"), {
+      target: { value: "5001234-89.2026.4.03.6100" },
+    });
+
+    expect(screen.getAllByText("5001234-89.2026.4.03.6100").length).toBeGreaterThan(0);
+    expect(screen.queryByText("1002345-67.2026.8.26.0100")).toBeNull();
+  });
+
+  it("aplica filtro por cliente vindo da URL e permite limpar", () => {
+    render(<ProcessosPage initialClientId="cli-maria-silva" />);
+
+    expect(screen.getByText("Filtro ativo por cliente: Maria Aparecida Silva")).toBeInTheDocument();
+    expect(screen.getAllByText("1002345-67.2026.8.26.0100").length).toBeGreaterThan(0);
+    expect(screen.queryByText("5001234-89.2026.4.03.6100")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Limpar filtro da URL/u }));
+    expect(screen.getAllByText("5001234-89.2026.4.03.6100").length).toBeGreaterThan(0);
+  });
+
+  it("abre automaticamente a ficha ao receber processo na URL com prazos e documento sintético", () => {
+    render(<ProcessosPage initialProcessId="proc-to-1011" />);
+
+    expect(screen.getByText("Processo destacado pela URL: proc-to-1011")).toBeInTheDocument();
+    expect(screen.getByText(/Prazos vinculados/u)).toBeInTheDocument();
+    expect(screen.getByText(/Documento sintético \(prévia demonstrativa\)/u)).toBeInTheDocument();
+    expect(screen.getByText(/Peça sintética · Rol de Testemunhas/u)).toBeInTheDocument();
+  });
+
+  it("valida CNJ em tempo real no cadastro em memória e bloqueia CNJ inválido", () => {
+    render(<ProcessosPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: /Novo processo/u }));
+
+    const cnjInput = screen.getByLabelText("Número CNJ (validação módulo 97-10)");
+    const submitButton = screen.getByRole("button", { name: "Cadastrar em memória" });
+
+    fireEvent.change(cnjInput, { target: { value: "0000001-67.2026.8.26.0100" } });
+    expect(
+      screen.getByText(/Número CNJ inválido\. Confira os 20 dígitos/u),
+    ).toBeInTheDocument();
+    expect(submitButton).toBeDisabled();
+
+    fireEvent.change(cnjInput, { target: { value: "00000016820268260100" } });
+    expect(cnjInput).toHaveValue("0000001-68.2026.8.26.0100");
+    expect(screen.getByText(/CNJ válido \(dígito verificador confirmado\)/u)).toBeInTheDocument();
+    expect(submitButton).toBeEnabled();
+
+    fireEvent.change(screen.getByLabelText("Assunto"), {
+      target: { value: "Ação revisional demonstrativa" },
+    });
+    fireEvent.click(submitButton);
+
+    expect(screen.getAllByText("0000001-68.2026.8.26.0100").length).toBeGreaterThan(0);
+  });
+});

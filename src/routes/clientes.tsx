@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageTitle } from "@/components/dashboard/placeholder";
+import type { ReactElement } from "react";
+import { ClientesPage } from "@/features/clientes/clientes-page";
+
+function ClientesRouteComponent(): ReactElement {
+  return <ClientesPage />;
+}
+
 export const Route = createFileRoute("/clientes")({
   head: () => ({
     meta: [
@@ -11,5 +17,5 @@ export const Route = createFileRoute("/clientes")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <PageTitle title="Clientes" />,
+  component: ClientesRouteComponent,
 });
