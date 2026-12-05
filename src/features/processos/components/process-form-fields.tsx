@@ -34,7 +34,7 @@ export function ProcessFormFields({
           onChange({ ...values, cnjNumber: nextCnj });
         }}
       />
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Cliente vinculado (fictício)</Label>
         <Select
           value={values.clientId}
@@ -45,7 +45,7 @@ export function ProcessFormFields({
             }
           }}
         >
-          <SelectTrigger aria-label="Cliente vinculado">
+          <SelectTrigger aria-label="Cliente vinculado" className="w-full min-w-0">
             <SelectValue placeholder="Selecione um cliente" />
           </SelectTrigger>
           <SelectContent>
@@ -55,10 +55,11 @@ export function ProcessFormFields({
           </SelectContent>
         </Select>
       </div>
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="process-subject">Assunto</Label>
         <Input
           id="process-subject"
+          className="w-full min-w-0"
           value={values.subject}
           placeholder="Ex.: Revisão de contrato bancário"
           onChange={(event) => {
@@ -69,20 +70,22 @@ export function ProcessFormFields({
       <ProcessSelectFields values={values} onChange={onChange} />
       <ProcessCourtSelects values={values} onChange={onChange} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="process-court">Vara / Comarca (fictícia)</Label>
           <Input
             id="process-court"
+            className="w-full min-w-0"
             value={values.court}
             onChange={(event) => {
               onChange({ ...values, court: event.target.value });
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="process-responsible">Responsável</Label>
           <Input
             id="process-responsible"
+            className="w-full min-w-0"
             value={values.responsible}
             onChange={(event) => {
               onChange({ ...values, responsible: event.target.value });

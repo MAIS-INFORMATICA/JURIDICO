@@ -44,7 +44,7 @@ export function ProcessAgendaView({
     <section aria-label="Agenda consolidada de prazos" className="space-y-4">
       <div className="dashboard-card flex flex-wrap items-center justify-between gap-3 p-4">
         <div
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex min-w-0 flex-wrap items-center gap-1.5"
           role="group"
           aria-label="Filtros da agenda de prazos"
         >
@@ -55,6 +55,7 @@ export function ProcessAgendaView({
               size="sm"
               variant={filter === option.id ? "default" : "outline"}
               aria-pressed={filter === option.id}
+              className="tabular-nums"
               onClick={() => {
                 onFilterChange(option.id);
               }}
@@ -63,7 +64,7 @@ export function ProcessAgendaView({
             </Button>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs tabular-nums text-muted-foreground">
           {summary.pending} pendente(s) · {summary.completed} cumprido(s)
         </p>
       </div>

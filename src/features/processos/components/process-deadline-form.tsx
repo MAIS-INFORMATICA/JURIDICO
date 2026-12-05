@@ -43,11 +43,12 @@ export function ProcessDeadlineForm({
       aria-label="Formulário de novo prazo vinculado"
       className="space-y-3 rounded-lg border border-border bg-muted/25 p-3.5"
     >
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="min-w-0 space-y-1 sm:col-span-2">
           <Label htmlFor="deadline-type">Tipo do prazo</Label>
           <Input
             id="deadline-type"
+            className="w-full min-w-0"
             value={type}
             onChange={(event) => {
               setType(event.target.value);
@@ -55,10 +56,11 @@ export function ProcessDeadlineForm({
             }}
           />
         </div>
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <Label htmlFor="deadline-date">Data</Label>
           <Input
             id="deadline-date"
+            className="w-full min-w-0 tabular-nums"
             value={dateLabel}
             placeholder="DD/MM/AAAA"
             onChange={(event) => {
@@ -67,10 +69,11 @@ export function ProcessDeadlineForm({
             }}
           />
         </div>
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <Label htmlFor="deadline-time">Horário</Label>
           <Input
             id="deadline-time"
+            className="w-full min-w-0 tabular-nums"
             value={time}
             placeholder="HH:MM"
             onChange={(event) => {
@@ -80,10 +83,11 @@ export function ProcessDeadlineForm({
         </div>
       </div>
 
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <Label htmlFor="deadline-description">Descrição</Label>
         <Textarea
           id="deadline-description"
+          className="w-full min-w-0"
           rows={2}
           value={description}
           placeholder="Ex.: Protocolo de memorial demonstrativo"
@@ -105,7 +109,7 @@ export function ProcessDeadlineForm({
           onChange={(event) => {
             setFatal(event.target.checked);
           }}
-          className="h-4 w-4 cursor-pointer rounded border-input accent-primary"
+          className="h-4 w-4 shrink-0 cursor-pointer rounded border-input accent-primary"
         />
         <span>Prazo fatal</span>
       </label>
@@ -116,11 +120,11 @@ export function ProcessDeadlineForm({
         </p>
       )}
 
-      <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" size="sm" onClick={onCancel}>
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <Button type="button" variant="outline" size="sm" className="w-full sm:w-auto" onClick={onCancel}>
           Cancelar
         </Button>
-        <Button type="submit" size="sm">
+        <Button type="submit" size="sm" className="w-full sm:w-auto">
           Salvar prazo
         </Button>
       </div>

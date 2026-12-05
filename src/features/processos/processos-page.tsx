@@ -35,6 +35,7 @@ export function ProcessosPage({
         actions={
           <Button
             type="button"
+            className="w-full sm:w-auto"
             onClick={() => {
               state.setEditingProcess(undefined);
               state.setFormOpen(true);

@@ -19,40 +19,44 @@ export interface ProcessDetailMetadataProps {
 export function ProcessDetailMetadata({ process }: ProcessDetailMetadataProps): ReactElement {
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-1 gap-2.5 rounded-lg border border-border bg-muted/30 p-4 text-xs sm:grid-cols-2">
-        <div className="flex items-center gap-2 text-muted-foreground sm:col-span-2">
-          <Building2 size={14} className="shrink-0 text-primary" />
-          <span>{process.court}</span>
+      <div className="grid grid-cols-1 gap-2.5 rounded-lg border border-border bg-muted/30 p-3.5 text-xs sm:grid-cols-2 sm:p-4">
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground sm:col-span-2">
+          <Building2 size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words">{process.court}</span>
         </div>
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Landmark size={14} className="shrink-0 text-primary" />
-          <span>
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground">
+          <Landmark size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words">
             {process.courtSystem} · {process.instance}
           </span>
         </div>
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <CalendarDays size={14} className="shrink-0 text-primary" />
-          <span>Distribuição: {process.distributionDate}</span>
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground">
+          <CalendarDays size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words tabular-nums">
+            Distribuição: {process.distributionDate}
+          </span>
         </div>
-        <div className="flex items-center gap-2 text-muted-foreground sm:col-span-2">
-          <Swords size={14} className="shrink-0 text-primary" />
-          <span>Parte contrária: {process.opposingParty}</span>
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground sm:col-span-2">
+          <Swords size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words">Parte contrária: {process.opposingParty}</span>
         </div>
-        <div className="flex items-center gap-2 text-muted-foreground sm:col-span-2">
-          <FolderOpen size={14} className="shrink-0 text-primary" />
-          <span>Classe: {process.proceduralClass}</span>
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground sm:col-span-2">
+          <FolderOpen size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words">Classe: {process.proceduralClass}</span>
         </div>
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <CircleDollarSign size={14} className="shrink-0 text-primary" />
-          <span>Valor da causa: {formatCaseValueBrl(process.caseValueBrl)}</span>
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground">
+          <CircleDollarSign size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words tabular-nums">
+            Valor da causa: {formatCaseValueBrl(process.caseValueBrl)}
+          </span>
         </div>
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Scale size={14} className="shrink-0 text-primary" />
-          <span>Área: {process.area}</span>
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground">
+          <Scale size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words">Área: {process.area}</span>
         </div>
-        <div className="flex items-center gap-2 text-muted-foreground sm:col-span-2">
-          <UserCheck size={14} className="shrink-0 text-primary" />
-          <span>Responsável: {process.responsible}</span>
+        <div className="flex min-w-0 items-start gap-2 text-muted-foreground sm:col-span-2">
+          <UserCheck size={14} className="mt-0.5 shrink-0 text-primary" />
+          <span className="min-w-0 break-words">Responsável: {process.responsible}</span>
         </div>
       </div>
 
@@ -60,7 +64,7 @@ export function ProcessDetailMetadata({ process }: ProcessDetailMetadataProps): 
         <span className="block text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">
           Última movimentação resumida
         </span>
-        <p className="mt-1 leading-relaxed text-foreground">{process.lastMovement}</p>
+        <p className="mt-1 break-words leading-relaxed text-foreground">{process.lastMovement}</p>
       </div>
     </div>
   );

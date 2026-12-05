@@ -36,8 +36,8 @@ export function ProcessSelectFields({
   onChange,
 }: ProcessSelectFieldsProps): ReactElement {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <div className="space-y-1.5">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="min-w-0 space-y-1.5">
         <Label>Área</Label>
         <Select
           value={values.area}
@@ -48,13 +48,15 @@ export function ProcessSelectFields({
             }
           }}
         >
-          <SelectTrigger aria-label="Área do processo"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Área do processo" className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             {AREA_OPTIONS.map((item) => (<SelectItem key={item} value={item}>{item}</SelectItem>))}
           </SelectContent>
         </Select>
       </div>
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Fase</Label>
         <Select
           value={values.phase}
@@ -65,13 +67,15 @@ export function ProcessSelectFields({
             }
           }}
         >
-          <SelectTrigger aria-label="Fase do processo"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Fase do processo" className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             {PHASE_OPTIONS.map((item) => (<SelectItem key={item} value={item}>{item}</SelectItem>))}
           </SelectContent>
         </Select>
       </div>
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5 sm:col-span-2">
         <Label>Status</Label>
         <Select
           value={values.status}
@@ -82,7 +86,9 @@ export function ProcessSelectFields({
             }
           }}
         >
-          <SelectTrigger aria-label="Status do processo"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Status do processo" className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             {STATUS_OPTIONS.map((item) => (<SelectItem key={item} value={item}>{item}</SelectItem>))}
           </SelectContent>
