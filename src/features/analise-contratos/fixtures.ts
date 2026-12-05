@@ -1,14 +1,17 @@
 import { SILVA_CONTRACT_ANALYSES } from "@/features/analise-contratos/fixtures-silva";
+import { SILVA_EXTRA_CONTRACT_ANALYSES } from "@/features/analise-contratos/fixtures-silva-extra";
 import { TOCANTINS_CONTRACT_ANALYSES } from "@/features/analise-contratos/fixtures-tocantins";
 import type {
   ClauseAttentionLevel,
   ContractAnalysis,
+  NewContractClauseInput,
   NewContractSimulationInput,
 } from "@/features/analise-contratos/types";
 import type { DemoOfficeId } from "@/features/shared/types";
 
 export const INITIAL_CONTRACT_ANALYSES: ReadonlyArray<ContractAnalysis> = [
   ...SILVA_CONTRACT_ANALYSES,
+  ...SILVA_EXTRA_CONTRACT_ANALYSES,
   ...TOCANTINS_CONTRACT_ANALYSES,
 ];
 
@@ -36,10 +39,15 @@ export function createSimulatedContractAnalysis(
     modality: input.modality,
     appliedMonthlyRate: input.appliedMonthlyRate,
     referenceMonthlyRate: input.referenceMonthlyRate,
+    cetMonthlyRate: input.cetMonthlyRate,
     financedAmountBrl: input.financedAmountBrl,
     revisionPotentialBrl: input.revisionPotentialBrl,
-    installmentsTotal: 48,
-    installmentsPaid: 12,
+    installmentsTotal: input.installmentsTotal,
+    installmentsPaid: input.installmentsPaid,
+    installmentValueBrl: input.installmentValueBrl,
+    contractDate: input.contractDate.trim(),
+    amortizationSystem: input.amortizationSystem,
+    responsible: input.responsible.trim(),
     risk: input.risk,
     analyzedAt: "04/12/2026",
     note: input.note.trim(),
@@ -52,5 +60,58 @@ export function createSimulatedContractAnalysis(
         estimatedImpactBrl: input.revisionPotentialBrl,
       },
     ],
+  };
+}
+
+export function applyContractEdit(
+  analysis: ContractAnalysis,
+  input: NewContractSimulationInput,
+): ContractAnalysis {
+  const firstClause = analysis.clauses[0];
+  const updatedClauses =
+    firstClause === undefined
+      ? analysis.clauses
+      : [{ ...firstClause, title: input.clauseTitle.trim() }, ...analysis.clauses.slice(1)];
+  return {
+    ...analysis,
+    contractCode: input.contractCode.trim(),
+    clientName: input.clientName.trim(),
+    bankName: input.bankName.trim(),
+    modality: input.modality,
+    appliedMonthlyRate: input.appliedMonthlyRate,
+    referenceMonthlyRate: input.referenceMonthlyRate,
+    cetMonthlyRate: input.cetMonthlyRate,
+    financedAmountBrl: input.financedAmountBrl,
+    revisionPotentialBrl: input.revisionPotentialBrl,
+    installmentsTotal: input.installmentsTotal,
+    installmentsPaid: input.installmentsPaid,
+    installmentValueBrl: input.installmentValueBrl,
+    contractDate: input.contractDate.trim(),
+    amortizationSystem: input.amortizationSystem,
+    responsible: input.responsible.trim(),
+    risk: input.risk,
+    note: input.note.trim(),
+    clauses: updatedClauses,
+  };
+}
+
+export function addContractClauseToAnalysis(
+  analysis: ContractAnalysis,
+  clauseInput: NewContractClauseInput,
+): ContractAnalysis {
+  const suffix = `${Date.now().toString().slice(-5)}-${analysis.clauses.length + 1}`;
+  const nextClause = {
+    id: `cl-add-${suffix}`,
+    title: clauseInput.title.trim(),
+    attention: clauseInput.attention,
+    summary: clauseInput.summary.trim(),
+    estimatedImpactBrl: clauseInput.estimatedImpactBrl,
+  };
+  const updatedPotential =
+    Math.round((analysis.revisionPotentialBrl + clauseInput.estimatedImpactBrl) * 100) / 100;
+  return {
+    ...analysis,
+    revisionPotentialBrl: updatedPotential,
+    clauses: [...analysis.clauses, nextClause],
   };
 }

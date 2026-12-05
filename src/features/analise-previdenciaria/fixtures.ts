@@ -49,19 +49,27 @@ export function createSimulatedPrevAnalysis(
 ): PrevAnalysis {
   const timestamp = Date.now().toString().slice(-6);
   const eligible = input.status === "Apto à concessão";
-  return {
+  const trimmedNb = (input.nbNumber ?? "").trim();
+  const created: PrevAnalysis = {
     id: `prev-sim-${timestamp}`,
     officeId,
     protocolCode: `PREV-SIM-${timestamp}`,
     insuredName: input.insuredName.trim(),
-    maskedCpf: "***.000.111-**",
+    maskedCpf: input.maskedCpf.trim(),
+    birthDate: input.birthDate.trim(),
+    ageYears: input.ageYears,
+    gender: input.gender,
+    nitPis: input.nitPis.trim(),
     species: input.species,
     status: input.status,
     contributionYears: input.contributionYears,
     contributionMonths: input.contributionMonths,
     carenciaMonths: input.carenciaMonths,
     estimatedRmiBrl: input.estimatedRmiBrl,
-    simulatedDer: "04/12/2026",
+    simulatedDer: input.simulatedDer.trim(),
+    dibSimulated: input.dibSimulated.trim(),
+    specialActivityTime: input.specialActivityTime.trim(),
+    responsible: input.responsible.trim(),
     note: input.note.trim(),
     checklist: buildDefaultChecklist(timestamp, input.species),
     rules: [
@@ -74,4 +82,40 @@ export function createSimulatedPrevAnalysis(
       },
     ],
   };
+  if (trimmedNb.length > 0) {
+    return { ...created, nbNumber: trimmedNb };
+  }
+  return created;
+}
+
+export function applyPrevEdit(
+  analysis: PrevAnalysis,
+  input: NewPrevAnalysisInput,
+): PrevAnalysis {
+  const { nbNumber: _previousNb, ...base } = analysis;
+  const trimmedNb = (input.nbNumber ?? "").trim();
+  const updated: PrevAnalysis = {
+    ...base,
+    insuredName: input.insuredName.trim(),
+    maskedCpf: input.maskedCpf.trim(),
+    birthDate: input.birthDate.trim(),
+    ageYears: input.ageYears,
+    gender: input.gender,
+    nitPis: input.nitPis.trim(),
+    species: input.species,
+    status: input.status,
+    contributionYears: input.contributionYears,
+    contributionMonths: input.contributionMonths,
+    carenciaMonths: input.carenciaMonths,
+    estimatedRmiBrl: input.estimatedRmiBrl,
+    simulatedDer: input.simulatedDer.trim(),
+    dibSimulated: input.dibSimulated.trim(),
+    specialActivityTime: input.specialActivityTime.trim(),
+    responsible: input.responsible.trim(),
+    note: input.note.trim(),
+  };
+  if (trimmedNb.length > 0) {
+    return { ...updated, nbNumber: trimmedNb };
+  }
+  return updated;
 }

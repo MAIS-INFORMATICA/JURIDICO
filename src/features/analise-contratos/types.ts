@@ -6,8 +6,17 @@ export type ContractRisk = "Alto" | "Médio" | "Baixo";
 
 export type ClauseAttentionLevel = "Crítico" | "Moderado" | "Informativo";
 
+export type AmortizationSystem = "Price" | "SAC" | "Simples";
+
 export interface ContractClauseFlag {
   readonly id: string;
+  readonly title: string;
+  readonly attention: ClauseAttentionLevel;
+  readonly summary: string;
+  readonly estimatedImpactBrl: number;
+}
+
+export interface NewContractClauseInput {
   readonly title: string;
   readonly attention: ClauseAttentionLevel;
   readonly summary: string;
@@ -23,10 +32,15 @@ export interface ContractAnalysis {
   readonly modality: ContractModality;
   readonly appliedMonthlyRate: number;
   readonly referenceMonthlyRate: number;
+  readonly cetMonthlyRate: number;
   readonly financedAmountBrl: number;
   readonly revisionPotentialBrl: number;
   readonly installmentsTotal: number;
   readonly installmentsPaid: number;
+  readonly installmentValueBrl: number;
+  readonly contractDate: string;
+  readonly amortizationSystem: AmortizationSystem;
+  readonly responsible: string;
   readonly risk: ContractRisk;
   readonly analyzedAt: string;
   readonly clauses: ReadonlyArray<ContractClauseFlag>;
@@ -40,8 +54,15 @@ export interface NewContractSimulationInput {
   readonly modality: ContractModality;
   readonly appliedMonthlyRate: number;
   readonly referenceMonthlyRate: number;
+  readonly cetMonthlyRate: number;
   readonly financedAmountBrl: number;
   readonly revisionPotentialBrl: number;
+  readonly installmentsTotal: number;
+  readonly installmentsPaid: number;
+  readonly installmentValueBrl: number;
+  readonly contractDate: string;
+  readonly amortizationSystem: AmortizationSystem;
+  readonly responsible: string;
   readonly risk: ContractRisk;
   readonly clauseTitle: string;
   readonly note: string;
@@ -55,6 +76,14 @@ export const CONTRACT_MODALITIES: ReadonlyArray<ContractModality> = [
 ];
 
 export const CONTRACT_RISKS: ReadonlyArray<ContractRisk> = ["Alto", "Médio", "Baixo"];
+
+export const AMORTIZATION_SYSTEMS: ReadonlyArray<AmortizationSystem> = ["Price", "SAC", "Simples"];
+
+export const CLAUSE_ATTENTION_LEVELS: ReadonlyArray<ClauseAttentionLevel> = [
+  "Crítico",
+  "Moderado",
+  "Informativo",
+];
 
 export const RISK_BADGE_CLASSES: Record<ContractRisk, string> = {
   Alto: "border-destructive/30 bg-destructive/10 text-destructive",

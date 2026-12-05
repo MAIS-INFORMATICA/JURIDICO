@@ -6,11 +6,18 @@ export type BenefitSpecies =
 export type PrevAnalysisStatus =
   "Apto à concessão" | "Pendência documental" | "Em revisão" | "Indeferido / Recurso";
 
+export type InsuredGender = "Feminino" | "Masculino";
+
 export interface ChecklistDocItem {
   readonly id: string;
   readonly label: string;
   readonly required: boolean;
   readonly checked: boolean;
+}
+
+export interface NewChecklistDocInput {
+  readonly label: string;
+  readonly required: boolean;
 }
 
 export interface PrevRuleComparison {
@@ -27,6 +34,11 @@ export interface PrevAnalysis {
   readonly protocolCode: string;
   readonly insuredName: string;
   readonly maskedCpf: string;
+  readonly birthDate: string;
+  readonly ageYears: number;
+  readonly gender: InsuredGender;
+  readonly nitPis: string;
+  readonly nbNumber?: string | undefined;
   readonly species: BenefitSpecies;
   readonly status: PrevAnalysisStatus;
   readonly contributionYears: number;
@@ -34,6 +46,9 @@ export interface PrevAnalysis {
   readonly carenciaMonths: number;
   readonly estimatedRmiBrl: number;
   readonly simulatedDer: string;
+  readonly dibSimulated: string;
+  readonly specialActivityTime: string;
+  readonly responsible: string;
   readonly checklist: ReadonlyArray<ChecklistDocItem>;
   readonly rules: ReadonlyArray<PrevRuleComparison>;
   readonly note: string;
@@ -41,12 +56,22 @@ export interface PrevAnalysis {
 
 export interface NewPrevAnalysisInput {
   readonly insuredName: string;
+  readonly maskedCpf: string;
+  readonly birthDate: string;
+  readonly ageYears: number;
+  readonly gender: InsuredGender;
+  readonly nitPis: string;
+  readonly nbNumber?: string | undefined;
   readonly species: BenefitSpecies;
   readonly status: PrevAnalysisStatus;
   readonly contributionYears: number;
   readonly contributionMonths: number;
   readonly carenciaMonths: number;
   readonly estimatedRmiBrl: number;
+  readonly simulatedDer: string;
+  readonly dibSimulated: string;
+  readonly specialActivityTime: string;
+  readonly responsible: string;
   readonly note: string;
 }
 
@@ -64,6 +89,8 @@ export const PREV_STATUSES: ReadonlyArray<PrevAnalysisStatus> = [
   "Em revisão",
   "Indeferido / Recurso",
 ];
+
+export const INSURED_GENDERS: ReadonlyArray<InsuredGender> = ["Feminino", "Masculino"];
 
 export const PREV_STATUS_BADGE_CLASSES: Record<PrevAnalysisStatus, string> = {
   "Apto à concessão":

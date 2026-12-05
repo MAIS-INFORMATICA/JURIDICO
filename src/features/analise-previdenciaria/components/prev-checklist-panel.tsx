@@ -1,22 +1,47 @@
-import { ClipboardCheck } from "lucide-react";
-import type { ReactElement } from "react";
+import { ClipboardCheck, Plus } from "lucide-react";
+import type { ReactElement, SyntheticEvent } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { getChecklistProgress } from "@/features/analise-previdenciaria/types";
-import type { ChecklistDocItem } from "@/features/analise-previdenciaria/types";
+import type {
+  ChecklistDocItem,
+  NewChecklistDocInput,
+} from "@/features/analise-previdenciaria/types";
 
 export interface PrevChecklistPanelProps {
   readonly analysisId: string;
   readonly checklist: ReadonlyArray<ChecklistDocItem>;
   readonly onToggleItem: (analysisId: string, docId: string) => void;
+  readonly onAddItem: (analysisId: string, doc: NewChecklistDocInput) => void;
 }
 
 export function PrevChecklistPanel({
   analysisId,
   checklist,
   onToggleItem,
+  onAddItem,
 }: PrevChecklistPanelProps): ReactElement {
+  const [newDocLabel, setNewDocLabel] = useState("");
+  const [newDocRequired, setNewDocRequired] = useState(true);
+  const [docError, setDocError] = useState("");
   const progress = getChecklistProgress(checklist);
+
+  function handleAddDoc(event: SyntheticEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    if (newDocLabel.trim().length === 0) {
+      setDocError("Informe o nome do documento para adicionar ao checklist.");
+      return;
+    }
+    onAddItem(analysisId, { label: newDocLabel, required: newDocRequired });
+    setNewDocLabel("");
+    setNewDocRequired(true);
+    setDocError("");
+  }
+
   return (
     <div className="space-y-3 rounded-lg border p-3.5">
       <div className="flex items-center justify-between gap-2 text-xs">
@@ -56,6 +81,41 @@ export function PrevChecklistPanel({
             </label>
           );
         })}
+      </div>
+
+      <div className="space-y-2 border-t pt-2.5 text-xs">
+        <form onSubmit={handleAddDoc} className="space-y-2">
+          <Label htmlFor="prev-new-doc">Adicionar documento personalizado</Label>
+          <div className="flex gap-2">
+            <Input
+              id="prev-new-doc"
+              value={newDocLabel}
+              onChange={(event) => {
+                setNewDocLabel(event.target.value);
+                setDocError("");
+              }}
+              placeholder="Ex.: Perfil Profissiográfico complementar"
+            />
+            <Button type="submit" size="sm" variant="outline">
+              <Plus size={14} />
+              Adicionar
+            </Button>
+          </div>
+        </form>
+        <label
+          htmlFor="prev-new-doc-required"
+          className="flex cursor-pointer items-center gap-2 text-[11px] text-muted-foreground"
+        >
+          <Checkbox
+            id="prev-new-doc-required"
+            checked={newDocRequired}
+            onCheckedChange={(checked) => {
+              setNewDocRequired(checked === true);
+            }}
+          />
+          Documento obrigatório
+        </label>
+        {docError.length > 0 && <p className="font-medium text-destructive">{docError}</p>}
       </div>
     </div>
   );

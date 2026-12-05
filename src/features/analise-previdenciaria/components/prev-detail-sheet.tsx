@@ -1,6 +1,7 @@
-import { AlertCircle, CheckCircle2, Scale } from "lucide-react";
+import { AlertCircle, CheckCircle2, Pencil, Scale } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -9,23 +10,30 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { PrevChecklistPanel } from "@/features/analise-previdenciaria/components/prev-checklist-panel";
-import {
-  PREV_STATUS_BADGE_CLASSES,
-  formatContributionTime,
-  formatPrevBrl,
+import { PrevDetailSummary } from "@/features/analise-previdenciaria/components/prev-detail-summary";
+import { PREV_STATUS_BADGE_CLASSES } from "@/features/analise-previdenciaria/types";
+import type {
+  NewChecklistDocInput,
+  PrevAnalysis,
+  PrevAnalysisStatus,
 } from "@/features/analise-previdenciaria/types";
-import type { PrevAnalysis } from "@/features/analise-previdenciaria/types";
 
 export interface PrevDetailSheetProps {
   readonly analysis: PrevAnalysis | null;
   readonly onOpenChange: (open: boolean) => void;
+  readonly onEdit: (analysis: PrevAnalysis) => void;
+  readonly onStatusChange: (analysisId: string, status: PrevAnalysisStatus) => void;
   readonly onToggleChecklistItem: (analysisId: string, docId: string) => void;
+  readonly onAddChecklistItem: (analysisId: string, doc: NewChecklistDocInput) => void;
 }
 
 export function PrevDetailSheet({
   analysis,
   onOpenChange,
+  onEdit,
+  onStatusChange,
   onToggleChecklistItem,
+  onAddChecklistItem,
 }: PrevDetailSheetProps): ReactElement {
   return (
     <Sheet open={analysis !== null} onOpenChange={onOpenChange}>
@@ -33,11 +41,24 @@ export function PrevDetailSheet({
         {analysis !== null && (
           <div className="space-y-5 pt-2">
             <SheetHeader>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className={PREV_STATUS_BADGE_CLASSES[analysis.status]}>
-                  {analysis.status}
-                </Badge>
-                <Badge variant="secondary">{analysis.species}</Badge>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="outline" className={PREV_STATUS_BADGE_CLASSES[analysis.status]}>
+                    {analysis.status}
+                  </Badge>
+                  <Badge variant="secondary">{analysis.species}</Badge>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    onEdit(analysis);
+                  }}
+                >
+                  <Pencil size={14} />
+                  Editar análise
+                </Button>
               </div>
               <SheetTitle>{analysis.insuredName}</SheetTitle>
               <SheetDescription>
@@ -45,32 +66,13 @@ export function PrevDetailSheet({
               </SheetDescription>
             </SheetHeader>
 
-            <div className="grid grid-cols-2 gap-3 rounded-lg border bg-muted/40 p-3.5 text-xs">
-              <div>
-                <span className="text-muted-foreground">Tempo fictício apurado</span>
-                <p className="font-semibold text-foreground">
-                  {formatContributionTime(analysis.contributionYears, analysis.contributionMonths)}
-                </p>
-              </div>
-              <div>
-                <span className="text-muted-foreground">Carência simulada</span>
-                <p className="font-semibold text-foreground">{analysis.carenciaMonths} meses</p>
-              </div>
-              <div>
-                <span className="text-muted-foreground">RMI estimada fictícia</span>
-                <p className="font-semibold text-gold">{formatPrevBrl(analysis.estimatedRmiBrl)}</p>
-              </div>
-              <div>
-                <span className="text-muted-foreground">DER simulada</span>
-                <p className="font-semibold text-foreground">{analysis.simulatedDer}</p>
-              </div>
-              <p className="col-span-2 text-muted-foreground">{analysis.note}</p>
-            </div>
+            <PrevDetailSummary analysis={analysis} onStatusChange={onStatusChange} />
 
             <PrevChecklistPanel
               analysisId={analysis.id}
               checklist={analysis.checklist}
               onToggleItem={onToggleChecklistItem}
+              onAddItem={onAddChecklistItem}
             />
 
             <div className="space-y-2.5">
