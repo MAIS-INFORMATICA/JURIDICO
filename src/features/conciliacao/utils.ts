@@ -1,37 +1,10 @@
 import type {
+  AgreementFinancialBreakdown,
   AgreementRecord,
   ConciliacaoFilters,
-  ConciliacaoStatus,
-  NewProposalInput,
-  ProposalAuthor,
-  ProposalRound,
 } from "@/features/conciliacao/types";
 import type { MetricStripItem } from "@/features/shared/components/metric-strip";
-import type { AreaJuridica, DemoOfficeId } from "@/features/shared/types";
-
-export const CONCILIACAO_AREAS: ReadonlyArray<AreaJuridica> = [
-  "Direito bancário",
-  "Direito previdenciário",
-];
-
-export const CONCILIACAO_STATUSES: ReadonlyArray<ConciliacaoStatus> = [
-  "Em negociação",
-  "Proposta enviada",
-  "Acordo homologado",
-  "Sem acordo",
-];
-
-export const PROPOSAL_AUTHORS: ReadonlyArray<ProposalAuthor> = [
-  "Escritório",
-  "Parte contrária",
-  "Conciliador",
-];
-
-export const DEFAULT_CONCILIACAO_FILTERS: ConciliacaoFilters = {
-  query: "",
-  area: "todas",
-  status: "todos",
-};
+import type { DemoOfficeId } from "@/features/shared/types";
 
 const CURRENCY_BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -39,30 +12,28 @@ export function formatConciliacaoCurrency(value: number): string {
   return CURRENCY_BRL.format(value);
 }
 
-export function appendProposalInMemory(
-  agreements: ReadonlyArray<AgreementRecord>,
-  agreementId: string,
-  input: NewProposalInput,
-): Array<AgreementRecord> {
-  const newRound: ProposalRound = {
-    id: `rnd-mem-${Date.now()}`,
-    dateLabel: "Agora (em memória)",
-    author: input.author,
-    amount: input.amount,
-    notes: input.notes,
-    resultingStatus: input.resultingStatus,
+export function calculateAgreementBreakdown(
+  claimedAmount: number,
+  currentOfferAmount: number,
+  attorneyFeesPercent: number,
+): AgreementFinancialBreakdown {
+  const safePercent = Math.min(100, Math.max(0, attorneyFeesPercent));
+  const recoveryPercent =
+    claimedAmount > 0 ? Math.round((currentOfferAmount / claimedAmount) * 1000) / 10 : 0;
+  const attorneyFeesAmount = Math.round(currentOfferAmount * (safePercent / 100) * 100) / 100;
+  const clientNetAmount = Math.max(
+    0,
+    Math.round((currentOfferAmount - attorneyFeesAmount) * 100) / 100,
+  );
+  return {
+    recoveryPercent,
+    attorneyFeesAmount,
+    clientNetAmount,
   };
-  return agreements.map((item) => {
-    if (item.id !== agreementId) {
-      return item;
-    }
-    return {
-      ...item,
-      status: input.resultingStatus,
-      currentOfferAmount: input.amount,
-      history: [...item.history, newRound],
-    };
-  });
+}
+
+export function formatRecoveryPercent(value: number): string {
+  return `${value.toFixed(1).replaceAll(".", ",")}%`;
 }
 
 export function filterAgreements(

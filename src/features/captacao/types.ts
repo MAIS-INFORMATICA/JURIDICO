@@ -8,10 +8,21 @@ export type CaptacaoCanal =
 
 export type CaptacaoEtapa = "Novo contato" | "Triagem" | "Proposta" | "Convertido";
 
+export type CaptacaoUrgencia = "Alta" | "Média" | "Baixa";
+
+export type CaptacaoHonorarioModelo = "Êxito (%)" | "Fixo" | "Misto";
+
 export interface ChecklistEntry {
   readonly id: string;
   readonly label: string;
   readonly done: boolean;
+}
+
+export interface LeadNoteEntry {
+  readonly id: string;
+  readonly dateLabel: string;
+  readonly author: string;
+  readonly text: string;
 }
 
 export interface LeadCaptacao {
@@ -19,15 +30,25 @@ export interface LeadCaptacao {
   readonly officeId: DemoOfficeId;
   readonly name: string;
   readonly phone: string;
+  readonly email: string;
+  readonly whatsapp: string;
+  readonly maskedDocument: string;
+  readonly city: string;
   readonly subject: string;
   readonly summary: string;
   readonly area: AreaJuridica;
   readonly channel: CaptacaoCanal;
   readonly stage: CaptacaoEtapa;
+  readonly urgency: CaptacaoUrgencia;
+  readonly referredBy: string;
   readonly estimatedValue: number;
   readonly createdAtLabel: string;
+  readonly nextFollowUpLabel: string;
   readonly responsible: string;
+  readonly feeModel: CaptacaoHonorarioModelo;
+  readonly feeProposalNote: string;
   readonly checklist: ReadonlyArray<ChecklistEntry>;
+  readonly notesHistory: ReadonlyArray<LeadNoteEntry>;
 }
 
 export interface CaptacaoFilters {
@@ -35,14 +56,27 @@ export interface CaptacaoFilters {
   readonly area: AreaJuridica | "todas";
   readonly channel: CaptacaoCanal | "todos";
   readonly stage: CaptacaoEtapa | "todas";
+  readonly urgency: CaptacaoUrgencia | "todas";
 }
 
-export interface NewLeadInput {
+export interface LeadFormValues {
   readonly name: string;
   readonly phone: string;
+  readonly email: string;
+  readonly whatsapp: string;
+  readonly maskedDocument: string;
+  readonly city: string;
   readonly subject: string;
   readonly summary: string;
   readonly area: AreaJuridica;
   readonly channel: CaptacaoCanal;
+  readonly urgency: CaptacaoUrgencia;
+  readonly referredBy: string;
+  readonly responsible: string;
+  readonly nextFollowUpLabel: string;
   readonly estimatedValue: number;
+  readonly feeModel: CaptacaoHonorarioModelo;
+  readonly feeProposalNote: string;
 }
+
+export type NewLeadInput = LeadFormValues;

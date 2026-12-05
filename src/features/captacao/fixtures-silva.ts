@@ -1,0 +1,78 @@
+import type { LeadCaptacao } from "@/features/captacao/types";
+
+export const SILVA_CAPTACAO_PRIMARY: ReadonlyArray<LeadCaptacao> = [
+  {
+    id: "lead-sa-1",
+    officeId: "silva-associados",
+    name: "Renata Almeida Moura",
+    phone: "(11) 99000-1122",
+    email: "renata.moura@exemplo.test",
+    whatsapp: "(11) 99000-1122 · Manhã",
+    maskedDocument: "***.412.890-**",
+    city: "São Paulo/SP",
+    subject: "Revisão de empréstimo consignado",
+    summary:
+      "Lead fictício relatando descontos em folha acima da margem prevista e cobrança de seguro não solicitado.",
+    area: "Direito bancário",
+    channel: "Indicação",
+    stage: "Novo contato",
+    urgency: "Alta",
+    referredBy: "Cliente João Carlos (indicação interna)",
+    estimatedValue: 18_400,
+    createdAtLabel: "Hoje, 09:20",
+    nextFollowUpLabel: "Amanhã · 10:00",
+    responsible: "Dra. Camila Duarte",
+    feeModel: "Êxito (%)",
+    feeProposalNote: "30% ao final sobre proveito econômico recuperado (simulação).",
+    checklist: [
+      { id: "chk-1", label: "Confirmar documento pessoal fictício", done: true },
+      { id: "chk-2", label: "Solicitar contrato e extratos bancários", done: false },
+      { id: "chk-3", label: "Validar viabilidade de tutela inicial", done: false },
+    ],
+    notesHistory: [
+      {
+        id: "note-sa-1",
+        dateLabel: "Hoje, 09:30",
+        author: "Dra. Camila Duarte",
+        text: "Primeiro contato por WhatsApp; aguarda envio do extrato de descontos.",
+      },
+    ],
+  },
+  {
+    id: "lead-sa-2",
+    officeId: "silva-associados",
+    name: "Eduardo Teixeira Nogueira",
+    phone: "(11) 99000-2233",
+    email: "eduardo.nogueira@exemplo.test",
+    whatsapp: "(11) 99000-2233 · Comercial",
+    maskedDocument: "12.***.340/0001-**",
+    city: "Campinas/SP",
+    subject: "Tarifas indevidas em conta jurídica",
+    summary:
+      "Simulação de microempresário com pacote de tarifas duplicadas e cobrança de cesta empresarial sem adesão.",
+    area: "Direito bancário",
+    channel: "Site institucional",
+    stage: "Triagem",
+    urgency: "Média",
+    referredBy: "Formulário do site — página bancário",
+    estimatedValue: 24_000,
+    createdAtLabel: "Ontem, 16:45",
+    nextFollowUpLabel: "10/12/2026 · 14:30",
+    responsible: "Dr. Rafael Monteiro",
+    feeModel: "Misto",
+    feeProposalNote: "Entrada fixa R$ 1.800,00 + 20% sobre restituição em dobro.",
+    checklist: [
+      { id: "chk-1", label: "Confirmar documento pessoal fictício", done: true },
+      { id: "chk-2", label: "Solicitar contrato e extratos bancários", done: true },
+      { id: "chk-3", label: "Validar viabilidade de tutela inicial", done: false },
+    ],
+    notesHistory: [
+      {
+        id: "note-sa-2",
+        dateLabel: "Ontem, 17:10",
+        author: "Dr. Rafael Monteiro",
+        text: "Extratos dos últimos 24 meses recebidos para conferência inicial.",
+      },
+    ],
+  },
+];
