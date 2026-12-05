@@ -1,15 +1,9 @@
-<<<<<<< HEAD
 import { applyPrevEdit } from "@/features/analise-previdenciaria/fixtures";
 import { formatPrevBrl } from "@/features/analise-previdenciaria/types";
 import type {
   BenefitSpecies,
   NewChecklistDocInput,
   NewPrevAnalysisInput,
-=======
-import { formatPrevBrl } from "@/features/analise-previdenciaria/types";
-import type {
-  BenefitSpecies,
->>>>>>> feat/estrutura-e-telas-front
   PrevAnalysis,
   PrevAnalysisStatus,
 } from "@/features/analise-previdenciaria/types";
@@ -113,7 +107,6 @@ export function toggleChecklistInList(
       : item,
   );
 }
-<<<<<<< HEAD
 
 export function addChecklistDocInList(
   items: ReadonlyArray<PrevAnalysis>,
@@ -149,5 +142,3 @@ export function updatePrevInList(
 ): ReadonlyArray<PrevAnalysis> {
   return items.map((item) => (item.id === analysisId ? applyPrevEdit(item, input) : item));
 }
-=======
->>>>>>> feat/estrutura-e-telas-front

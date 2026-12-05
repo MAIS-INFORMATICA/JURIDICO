@@ -3,18 +3,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-<<<<<<< HEAD
     ports:
       - "127.0.0.1:${JURISFLOW_PORT:-5173}:5173"
     volumes:
       - ./:/app
-=======
-    container_name: jurisflow-frontend-dev
-    ports:
-      - "5173:5173"
-    volumes:
-      - .:/app
->>>>>>> feat/estrutura-e-telas-front
       - jurisflow_node_modules:/app/node_modules
     environment:
       NODE_ENV: development

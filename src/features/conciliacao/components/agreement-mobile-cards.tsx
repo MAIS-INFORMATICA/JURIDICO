@@ -1,10 +1,7 @@
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-<<<<<<< HEAD
 import { RecoveryIndicator } from "@/features/conciliacao/components/recovery-indicator";
-=======
->>>>>>> feat/estrutura-e-telas-front
 import type { AgreementRecord, ConciliacaoStatus } from "@/features/conciliacao/types";
 import { formatConciliacaoCurrency } from "@/features/conciliacao/utils";
 
@@ -45,14 +42,11 @@ export function AgreementMobileCards({
             </span>
           </div>
 
-<<<<<<< HEAD
           <RecoveryIndicator
             claimedAmount={item.claimedAmount}
             currentOfferAmount={item.currentOfferAmount}
           />
 
-=======
->>>>>>> feat/estrutura-e-telas-front
           <div className="flex items-center gap-2 pt-1">
             <Button
               type="button"

@@ -6,11 +6,8 @@ export type ContractRisk = "Alto" | "Médio" | "Baixo";
 
 export type ClauseAttentionLevel = "Crítico" | "Moderado" | "Informativo";
 
-<<<<<<< HEAD
 export type AmortizationSystem = "Price" | "SAC" | "Simples";
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export interface ContractClauseFlag {
   readonly id: string;
   readonly title: string;
@@ -19,7 +16,6 @@ export interface ContractClauseFlag {
   readonly estimatedImpactBrl: number;
 }
 
-<<<<<<< HEAD
 export interface NewContractClauseInput {
   readonly title: string;
   readonly attention: ClauseAttentionLevel;
@@ -27,8 +23,6 @@ export interface NewContractClauseInput {
   readonly estimatedImpactBrl: number;
 }
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export interface ContractAnalysis {
   readonly id: string;
   readonly officeId: DemoOfficeId;
@@ -38,21 +32,15 @@ export interface ContractAnalysis {
   readonly modality: ContractModality;
   readonly appliedMonthlyRate: number;
   readonly referenceMonthlyRate: number;
-<<<<<<< HEAD
   readonly cetMonthlyRate: number;
-=======
->>>>>>> feat/estrutura-e-telas-front
   readonly financedAmountBrl: number;
   readonly revisionPotentialBrl: number;
   readonly installmentsTotal: number;
   readonly installmentsPaid: number;
-<<<<<<< HEAD
   readonly installmentValueBrl: number;
   readonly contractDate: string;
   readonly amortizationSystem: AmortizationSystem;
   readonly responsible: string;
-=======
->>>>>>> feat/estrutura-e-telas-front
   readonly risk: ContractRisk;
   readonly analyzedAt: string;
   readonly clauses: ReadonlyArray<ContractClauseFlag>;
@@ -66,7 +54,6 @@ export interface NewContractSimulationInput {
   readonly modality: ContractModality;
   readonly appliedMonthlyRate: number;
   readonly referenceMonthlyRate: number;
-<<<<<<< HEAD
   readonly cetMonthlyRate: number;
   readonly financedAmountBrl: number;
   readonly revisionPotentialBrl: number;
@@ -76,10 +63,6 @@ export interface NewContractSimulationInput {
   readonly contractDate: string;
   readonly amortizationSystem: AmortizationSystem;
   readonly responsible: string;
-=======
-  readonly financedAmountBrl: number;
-  readonly revisionPotentialBrl: number;
->>>>>>> feat/estrutura-e-telas-front
   readonly risk: ContractRisk;
   readonly clauseTitle: string;
   readonly note: string;
@@ -94,7 +77,6 @@ export const CONTRACT_MODALITIES: ReadonlyArray<ContractModality> = [
 
 export const CONTRACT_RISKS: ReadonlyArray<ContractRisk> = ["Alto", "Médio", "Baixo"];
 
-<<<<<<< HEAD
 export const AMORTIZATION_SYSTEMS: ReadonlyArray<AmortizationSystem> = ["Price", "SAC", "Simples"];
 
 export const CLAUSE_ATTENTION_LEVELS: ReadonlyArray<ClauseAttentionLevel> = [
@@ -103,8 +85,6 @@ export const CLAUSE_ATTENTION_LEVELS: ReadonlyArray<ClauseAttentionLevel> = [
   "Informativo",
 ];
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export const RISK_BADGE_CLASSES: Record<ContractRisk, string> = {
   Alto: "border-destructive/30 bg-destructive/10 text-destructive",
   Médio: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",

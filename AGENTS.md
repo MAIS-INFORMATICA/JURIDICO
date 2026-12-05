@@ -58,7 +58,6 @@ them unused.
 - Use the root layout for the shared sidebar and header; secondary routes remain title-only until their screens are requested.
 - Calculate the displayed workweek from the current local date and keep mock calendar records only in the current week to avoid implying future records exist.
 
-<<<<<<< HEAD
 ## JurisFlow | regras de desenvolvimento
 
 ### Antes de editar
@@ -91,11 +90,3 @@ them unused.
 ### Autoria e integração
 - Sem autoria, coautoria, assinatura, logotipo, trailer ou rodapé de plataforma/agente em código, commits ou PRs. Usar a identidade humana autorizada de cada responsável, preservando créditos e licenças obrigatórios.
 - Thomas e seus agentes: apenas front aprovado com dados fictícios, em branch própria e PR. Mateus: revisão final e único responsável por integrar. Não fazer push direto na `main`, auto-merge, migração ou deploy. Acordo operacional não é prova de proteção técnica de branch.
-=======
-## Arquitetura modular e limite de 150 linhas
-- Organize novos módulos do portal JurisFlow Escritório em `src/features/*` (por domínio, com `src/features/shared/` para primitivos transversais) e mantenha `src/routes/*` apenas como composição de rota.
-- Regra obrigatória de tamanho: todo arquivo autoral `.ts` e `.tsx` em `src/` deve ter **no máximo 150 linhas** (contagem física total). Exceções verificáveis apenas para arquivos gerados (`src/routeTree.gen.ts`), UI vendorizada (`src/components/ui/**`), integrações geradas pelo Lovable (`src/integrations/**`, `src/routes/lovable/**`, `src/routes/email/**`, `src/lib/email-templates/**`) e `src/styles.css`.
-- Proibido criar barrel files (`index.ts` / `index.tsx` de reexportação); importe diretamente o módulo alvo.
-- Escopo estrito front-only: nesta fase é proibido usar dados reais de clientes/processos, conectar APIs externas, adicionar backend ou persistência em servidor; use exclusivamente fixtures 100% fictícias em memória.
-
->>>>>>> feat/estrutura-e-telas-front

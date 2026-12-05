@@ -49,39 +49,27 @@ export function createSimulatedPrevAnalysis(
 ): PrevAnalysis {
   const timestamp = Date.now().toString().slice(-6);
   const eligible = input.status === "Apto à concessão";
-<<<<<<< HEAD
   const trimmedNb = (input.nbNumber ?? "").trim();
   const created: PrevAnalysis = {
-=======
-  return {
->>>>>>> feat/estrutura-e-telas-front
     id: `prev-sim-${timestamp}`,
     officeId,
     protocolCode: `PREV-SIM-${timestamp}`,
     insuredName: input.insuredName.trim(),
-<<<<<<< HEAD
     maskedCpf: input.maskedCpf.trim(),
     birthDate: input.birthDate.trim(),
     ageYears: input.ageYears,
     gender: input.gender,
     nitPis: input.nitPis.trim(),
-=======
-    maskedCpf: "***.000.111-**",
->>>>>>> feat/estrutura-e-telas-front
     species: input.species,
     status: input.status,
     contributionYears: input.contributionYears,
     contributionMonths: input.contributionMonths,
     carenciaMonths: input.carenciaMonths,
     estimatedRmiBrl: input.estimatedRmiBrl,
-<<<<<<< HEAD
     simulatedDer: input.simulatedDer.trim(),
     dibSimulated: input.dibSimulated.trim(),
     specialActivityTime: input.specialActivityTime.trim(),
     responsible: input.responsible.trim(),
-=======
-    simulatedDer: "04/12/2026",
->>>>>>> feat/estrutura-e-telas-front
     note: input.note.trim(),
     checklist: buildDefaultChecklist(timestamp, input.species),
     rules: [
@@ -94,7 +82,6 @@ export function createSimulatedPrevAnalysis(
       },
     ],
   };
-<<<<<<< HEAD
   if (trimmedNb.length > 0) {
     return { ...created, nbNumber: trimmedNb };
   }
@@ -131,6 +118,4 @@ export function applyPrevEdit(
     return { ...updated, nbNumber: trimmedNb };
   }
   return updated;
-=======
->>>>>>> feat/estrutura-e-telas-front
 }
