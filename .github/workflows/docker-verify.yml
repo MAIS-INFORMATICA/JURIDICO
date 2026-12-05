@@ -16,7 +16,7 @@ permissions:
 jobs:
   docker-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -34,16 +34,8 @@ jobs:
         run: docker run --rm jurisflow-front-verify sh -c "bun --version && node --version"
 
       - name: Run lint in container
-        timeout-minutes: 4
-        run: |
-          docker run --rm jurisflow-front-verify sh -c '
-            node node_modules/oxlint/bin/oxlint > /tmp/ox.log 2>&1 &
-            sleep 30
-            for p in /proc/[0-9]*; do if tr "\0" " " < $p/cmdline 2>/dev/null | grep -q "linux-x64/tsgolint headless"; then echo "kill -QUIT $(basename $p)"; kill -QUIT $(basename $p); fi; done
-            sleep 5
-            wc -l /tmp/ox.log; head -c 6000 /tmp/ox.log
-            echo ...; grep -n "tsgolint\|checker\|program\|compiler" /tmp/ox.log | head -40
-          ' || true
+        run: docker run --rm jurisflow-front-verify bun run lint
+
       - name: Run typecheck in container
         run: docker run --rm jurisflow-front-verify bunx tsc --noEmit
 
