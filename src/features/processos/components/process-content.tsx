@@ -1,24 +1,44 @@
 import { FolderKanban } from "lucide-react";
 import type { ReactElement } from "react";
+import { ProcessAgendaView } from "@/features/processos/components/process-agenda-view";
 import { ProcessList } from "@/features/processos/components/process-list";
-import type { LegalProcess } from "@/features/processos/types";
+import type {
+  ConsolidatedDeadline,
+  DeadlineAgendaFilter,
+  LegalProcess,
+  ProcessViewMode,
+} from "@/features/processos/types";
 import { ScreenState } from "@/features/shared/components/screen-state";
 import type { ScreenViewState } from "@/features/shared/types";
 
 export interface ProcessContentProps {
   readonly viewState: ScreenViewState;
+  readonly viewMode: ProcessViewMode;
   readonly processes: ReadonlyArray<LegalProcess>;
+  readonly deadlines: ReadonlyArray<ConsolidatedDeadline>;
+  readonly agendaFilter: DeadlineAgendaFilter;
+  readonly onAgendaFilterChange: (filter: DeadlineAgendaFilter) => void;
   readonly onResetViewState: () => void;
   readonly onClearAllFilters: () => void;
   readonly onSelectProcess: (process: LegalProcess) => void;
+  readonly onOpenProcessById: (processId: string) => void;
+  readonly onToggleDeadline: (processId: string, deadlineId: string) => void;
+  readonly onCopyCnj: (cnjNumber: string) => void;
 }
 
 export function ProcessContent({
   viewState,
+  viewMode,
   processes,
+  deadlines,
+  agendaFilter,
+  onAgendaFilterChange,
   onResetViewState,
   onClearAllFilters,
   onSelectProcess,
+  onOpenProcessById,
+  onToggleDeadline,
+  onCopyCnj,
 }: ProcessContentProps): ReactElement {
   if (viewState !== "normal") {
     return (
@@ -27,6 +47,18 @@ export function ProcessContent({
         emptyActionLabel="Voltar para visão normal"
         onEmptyAction={onResetViewState}
         onRetry={onResetViewState}
+      />
+    );
+  }
+  if (viewMode === "agenda") {
+    return (
+      <ProcessAgendaView
+        deadlines={deadlines}
+        filter={agendaFilter}
+        onFilterChange={onAgendaFilterChange}
+        onToggleDeadline={onToggleDeadline}
+        onOpenProcess={onOpenProcessById}
+        onCopyCnj={onCopyCnj}
       />
     );
   }
@@ -42,5 +74,11 @@ export function ProcessContent({
       />
     );
   }
-  return <ProcessList processes={processes} onSelectProcess={onSelectProcess} />;
+  return (
+    <ProcessList
+      processes={processes}
+      onSelectProcess={onSelectProcess}
+      onCopyCnj={onCopyCnj}
+    />
+  );
 }

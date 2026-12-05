@@ -1,4 +1,4 @@
-import { Clock3, Eye } from "lucide-react";
+import { Clock3, Copy, Eye } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,9 +20,14 @@ import type { LegalProcess } from "@/features/processos/types";
 export interface ProcessListProps {
   readonly processes: ReadonlyArray<LegalProcess>;
   readonly onSelectProcess: (process: LegalProcess) => void;
+  readonly onCopyCnj: (cnjNumber: string) => void;
 }
 
-export function ProcessList({ processes, onSelectProcess }: ProcessListProps): ReactElement {
+export function ProcessList({
+  processes,
+  onSelectProcess,
+  onCopyCnj,
+}: ProcessListProps): ReactElement {
   return (
     <>
       <div className="dashboard-card hidden overflow-hidden md:block">
@@ -80,18 +85,32 @@ export function ProcessList({ processes, onSelectProcess }: ProcessListProps): R
                     event.stopPropagation();
                   }}
                 >
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    aria-label={`Abrir ficha do processo ${process.cnjNumber}`}
-                    onClick={() => {
-                      onSelectProcess(process);
-                    }}
-                  >
-                    <Eye size={13} />
-                    Abrir ficha
-                  </Button>
+                  <div className="flex items-center justify-end gap-1.5">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      aria-label={`Copiar CNJ ${process.cnjNumber}`}
+                      onClick={() => {
+                        onCopyCnj(process.cnjNumber);
+                      }}
+                    >
+                      <Copy size={13} />
+                      Copiar CNJ
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      aria-label={`Abrir ficha do processo ${process.cnjNumber}`}
+                      onClick={() => {
+                        onSelectProcess(process);
+                      }}
+                    >
+                      <Eye size={13} />
+                      Abrir ficha
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
@@ -99,7 +118,11 @@ export function ProcessList({ processes, onSelectProcess }: ProcessListProps): R
         </Table>
       </div>
 
-      <ProcessCards processes={processes} onSelectProcess={onSelectProcess} />
+      <ProcessCards
+        processes={processes}
+        onSelectProcess={onSelectProcess}
+        onCopyCnj={onCopyCnj}
+      />
     </>
   );
 }

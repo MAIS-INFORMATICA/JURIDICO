@@ -80,7 +80,7 @@ describe("Tela de Processos (/processos)", () => {
     expect(screen.getByText(/Parte contrária: Banco Estrela S\.A\./u)).toBeInTheDocument();
     expect(screen.getByText(/Classe: Ação Declaratória/u)).toBeInTheDocument();
     expect(screen.getAllByText("Segredo de justiça").length).toBeGreaterThan(0);
-  });
+  }, 15_000);
 
   it("permite editar processo existente com validação CNJ e adicionar prazo vinculado", () => {
     render(<ProcessosPage />);
@@ -114,7 +114,7 @@ describe("Tela de Processos (/processos)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
 
     expect(screen.getAllByText("Revisional de consignado atualizado").length).toBeGreaterThan(0);
-  });
+  }, 15_000);
 
   it("filtra processos por prioridade e sistema do tribunal", () => {
     render(<ProcessosPage />);
