@@ -51,16 +51,16 @@ export function AgreementInstallmentSimulator({
   return (
     <section
       aria-label="Simulador de parcelamento e honorários"
-      className="space-y-3 rounded-lg border border-border bg-muted/20 p-3.5 text-xs"
+      className="min-w-0 space-y-3 rounded-lg border border-border bg-muted/20 p-3 text-xs sm:p-3.5"
     >
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="font-semibold tracking-wide text-muted-foreground uppercase">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="min-w-0 font-semibold tracking-wide text-muted-foreground uppercase">
           Simulador de parcelamento e honorários
         </h3>
-        <span className="text-[11px] text-muted-foreground">Simulação ao vivo</span>
+        <span className="shrink-0 text-[11px] text-muted-foreground">Simulação ao vivo</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
         <SimulatorRangeField
           id="sim-parcelas"
           label="Parcelas (1 a 36)"
@@ -85,7 +85,10 @@ export function AgreementInstallmentSimulator({
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {metrics.map((metric) => (
-          <div key={metric.label} className="rounded-md border border-border bg-background p-2.5">
+          <div
+            key={metric.label}
+            className="min-w-0 rounded-md border border-border bg-background p-2.5"
+          >
             <span className="text-[11px] text-muted-foreground">{metric.label}</span>
             <p
               className={`mt-0.5 text-sm font-bold tabular-nums ${metric.highlight ? "text-primary" : "text-foreground"}`}
@@ -97,11 +100,12 @@ export function AgreementInstallmentSimulator({
       </div>
 
       {hasChanges && (
-        <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
           <Button
             type="button"
             variant="ghost"
             size="sm"
+            className="w-full sm:w-auto"
             onClick={() => {
               setInstallments(initialInstallments);
               setFeesPercent(initialFeesPercent);
@@ -114,6 +118,7 @@ export function AgreementInstallmentSimulator({
               type="button"
               variant="secondary"
               size="sm"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onApplySimulation(simulation.installmentsCount, simulation.attorneyFeesPercent);
               }}

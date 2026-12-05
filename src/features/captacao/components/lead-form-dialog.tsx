@@ -76,11 +76,11 @@ function LeadFormBody({
         </p>
       )}
 
-      <DialogFooter className="pt-2">
-        <Button type="button" variant="outline" onClick={onClose}>
+      <DialogFooter className="gap-2 pt-2">
+        <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={onClose}>
           Cancelar
         </Button>
-        <Button type="submit">
+        <Button type="submit" className="w-full sm:w-auto">
           {editingLead === undefined ? "Adicionar em memória" : "Salvar alterações"}
         </Button>
       </DialogFooter>
@@ -100,8 +100,8 @@ export function LeadFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1rem)] overflow-y-auto p-4 sm:w-full sm:max-w-2xl sm:p-6">
+        <DialogHeader className="pr-6 text-left">
           <DialogTitle>
             {editingLead === undefined ? "Nova captação fictícia" : "Editar captação fictícia"}
           </DialogTitle>

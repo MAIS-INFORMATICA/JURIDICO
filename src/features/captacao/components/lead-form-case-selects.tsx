@@ -31,7 +31,7 @@ function resolveUrgency(value: string): CaptacaoUrgencia {
 export function LeadFormCaseSelects({ draft, onChange }: LeadFormSectionProps): ReactElement {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Área</Label>
         <Select
           value={draft.area}
@@ -39,7 +39,7 @@ export function LeadFormCaseSelects({ draft, onChange }: LeadFormSectionProps): 
             onChange({ area: resolveArea(value) });
           }}
         >
-          <SelectTrigger aria-label="Área da nova captação" className="text-xs">
+          <SelectTrigger aria-label="Área da nova captação" className="w-full min-w-0 text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -52,7 +52,7 @@ export function LeadFormCaseSelects({ draft, onChange }: LeadFormSectionProps): 
         </Select>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Canal</Label>
         <Select
           value={draft.channel}
@@ -60,7 +60,7 @@ export function LeadFormCaseSelects({ draft, onChange }: LeadFormSectionProps): 
             onChange({ channel: resolveChannel(value) });
           }}
         >
-          <SelectTrigger aria-label="Canal da nova captação" className="text-xs">
+          <SelectTrigger aria-label="Canal da nova captação" className="w-full min-w-0 text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -73,7 +73,7 @@ export function LeadFormCaseSelects({ draft, onChange }: LeadFormSectionProps): 
         </Select>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Urgência</Label>
         <Select
           value={draft.urgency}
@@ -81,7 +81,7 @@ export function LeadFormCaseSelects({ draft, onChange }: LeadFormSectionProps): 
             onChange({ urgency: resolveUrgency(value) });
           }}
         >
-          <SelectTrigger aria-label="Urgência da captação" className="text-xs">
+          <SelectTrigger aria-label="Urgência da captação" className="w-full min-w-0 text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

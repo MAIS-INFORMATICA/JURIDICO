@@ -46,9 +46,9 @@ export function AgreementFilters({
   return (
     <section
       aria-label="Filtros de conciliação"
-      className="dashboard-card mb-5 grid grid-cols-1 gap-3 p-4 md:grid-cols-2 xl:grid-cols-4"
+      className="dashboard-card mb-5 grid min-w-0 grid-cols-1 gap-3 p-3.5 sm:p-4 md:grid-cols-2 xl:grid-cols-4"
     >
-      <div className="relative xl:col-span-2">
+      <div className="relative min-w-0 md:col-span-2 xl:col-span-2">
         <Search
           size={15}
           className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
@@ -56,7 +56,7 @@ export function AgreementFilters({
         <Input
           aria-label="Buscar conciliação por cliente, processo ou parte contrária"
           placeholder="Buscar por cliente, processo CNJ ou parte contrária..."
-          className="pl-9 text-xs"
+          className="w-full min-w-0 pl-9 text-xs"
           value={filters.query}
           onChange={(event) => {
             onChange({ ...filters, query: event.target.value });
@@ -70,7 +70,7 @@ export function AgreementFilters({
           onChange({ ...filters, area: findArea(value) });
         }}
       >
-        <SelectTrigger aria-label="Filtrar conciliação por área" className="text-xs">
+        <SelectTrigger aria-label="Filtrar conciliação por área" className="w-full min-w-0 text-xs">
           <SelectValue placeholder="Área jurídica" />
         </SelectTrigger>
         <SelectContent>
@@ -85,14 +85,17 @@ export function AgreementFilters({
         </SelectContent>
       </Select>
 
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2">
         <Select
           value={filters.status}
           onValueChange={(value) => {
             onChange({ ...filters, status: findStatus(value) });
           }}
         >
-          <SelectTrigger aria-label="Filtrar conciliação por status" className="text-xs">
+          <SelectTrigger
+            aria-label="Filtrar conciliação por status"
+            className="w-full min-w-0 flex-1 text-xs"
+          >
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -112,6 +115,7 @@ export function AgreementFilters({
             type="button"
             variant="ghost"
             size="icon"
+            className="shrink-0"
             aria-label="Limpar filtros de conciliação"
             title="Limpar filtros"
             onClick={onReset}

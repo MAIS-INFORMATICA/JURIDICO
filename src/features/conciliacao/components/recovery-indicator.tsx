@@ -21,17 +21,17 @@ export function RecoveryIndicator({
   const label = formatRecoveryPercent(recoveryPercent);
 
   return (
-    <div className="space-y-1">
+    <div className="min-w-0 space-y-1">
       {showText && (
-        <div className="flex items-center justify-between gap-2 text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
           <span className="text-muted-foreground">Recuperação</span>
-          <span className="font-semibold text-foreground tabular-nums">{label}</span>
+          <span className="shrink-0 font-semibold text-foreground tabular-nums">{label}</span>
         </div>
       )}
       <Progress
         value={clampedPercent}
         aria-label={`Percentual de recuperação: ${label}`}
-        className="h-1.5"
+        className="h-1.5 w-full"
       />
     </div>
   );

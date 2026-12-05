@@ -50,9 +50,9 @@ export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): R
   return (
     <section
       aria-label="Filtros de captação"
-      className="dashboard-card mb-5 grid grid-cols-1 gap-3 p-4 md:grid-cols-2 xl:grid-cols-6"
+      className="dashboard-card mb-5 grid min-w-0 grid-cols-1 gap-3 p-3.5 sm:p-4 md:grid-cols-2 xl:grid-cols-6"
     >
-      <div className="relative xl:col-span-2">
+      <div className="relative min-w-0 md:col-span-2 xl:col-span-2">
         <Search
           size={15}
           className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
@@ -60,7 +60,7 @@ export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): R
         <Input
           aria-label="Buscar captação por nome ou assunto"
           placeholder="Buscar por nome, assunto, cidade ou indicação..."
-          className="pl-9 text-xs"
+          className="w-full min-w-0 pl-9 text-xs"
           value={filters.query}
           onChange={(event) => {
             onChange({ ...filters, query: event.target.value });
@@ -104,7 +104,7 @@ export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): R
         }}
       />
 
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2">
         <LeadFilterSelect
           value={filters.urgency}
           ariaLabel="Filtrar por urgência"
@@ -121,6 +121,7 @@ export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): R
             type="button"
             variant="ghost"
             size="icon"
+            className="shrink-0"
             aria-label="Limpar filtros de captação"
             title="Limpar filtros"
             onClick={onReset}

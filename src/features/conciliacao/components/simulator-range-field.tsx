@@ -31,18 +31,18 @@ export function SimulatorRangeField({
   }
 
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-xs">
+    <div className="min-w-0 space-y-2">
+      <Label htmlFor={id} className="block leading-snug text-xs">
         {label}
       </Label>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         <input
           type="range"
           min={min}
           max={max}
           value={value}
           aria-label={rangeAriaLabel}
-          className="h-1.5 w-full cursor-pointer accent-primary"
+          className="h-2 min-w-0 flex-1 cursor-pointer accent-primary"
           onChange={(event) => {
             handleRawChange(event.target.value);
           }}
@@ -54,7 +54,7 @@ export function SimulatorRangeField({
           max={max}
           value={value}
           aria-label={inputAriaLabel}
-          className="h-8 w-16 px-2 text-right text-xs tabular-nums"
+          className="h-8 w-16 shrink-0 px-2 text-right text-xs tabular-nums"
           onChange={(event) => {
             handleRawChange(event.target.value);
           }}

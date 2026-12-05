@@ -16,15 +16,15 @@ export function LeadChecklistProgress({
   const progressPercent = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
   return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+    <div className="min-w-0 space-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-muted-foreground">
         <span>Triagem</span>
-        <span className="font-medium text-foreground">{`${doneCount}/${totalCount} concluídos`}</span>
+        <span className="font-medium text-foreground tabular-nums">{`${doneCount}/${totalCount} concluídos`}</span>
       </div>
       <Progress
         value={progressPercent}
         aria-label={`Progresso do checklist de ${leadName}`}
-        className="h-1.5"
+        className="h-1.5 w-full"
       />
     </div>
   );
