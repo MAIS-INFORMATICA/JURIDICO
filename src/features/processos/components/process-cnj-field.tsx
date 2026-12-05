@@ -15,7 +15,7 @@ export function ProcessCnjField({ value, onChange }: ProcessCnjFieldProps): Reac
   const isCnjValid = !isCnjEmpty && validateCnjNumber(trimmedCnj);
 
   return (
-    <div className="space-y-1.5">
+    <div className="min-w-0 space-y-1.5">
       <Label htmlFor="process-cnj">Número CNJ (validação módulo 97-10)</Label>
       <Input
         id="process-cnj"
@@ -33,21 +33,21 @@ export function ProcessCnjField({ value, onChange }: ProcessCnjFieldProps): Reac
             onChange(formatCnjNumber(value));
           }
         }}
-        className="font-mono text-xs"
+        className="w-full min-w-0 font-mono text-xs tabular-nums"
       />
       {isCnjEmpty ? (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="break-words text-[11px] text-muted-foreground">
           Informe os 20 dígitos do CNJ com ou sem máscara.
         </p>
       ) : isCnjValid ? (
-        <p className="flex items-center gap-1.5 text-[11px] font-medium text-success">
-          <CheckCircle2 size={13} />
-          CNJ válido (dígito verificador confirmado).
+        <p className="flex items-start gap-1.5 break-words text-[11px] font-medium text-success">
+          <CheckCircle2 size={13} className="mt-0.5 shrink-0" />
+          <span>CNJ válido (dígito verificador confirmado).</span>
         </p>
       ) : (
-        <p className="flex items-center gap-1.5 text-[11px] font-medium text-destructive">
-          <AlertCircle size={13} />
-          Número CNJ inválido. Confira os 20 dígitos e o dígito verificador.
+        <p className="flex items-start gap-1.5 break-words text-[11px] font-medium text-destructive">
+          <AlertCircle size={13} className="mt-0.5 shrink-0" />
+          <span>Número CNJ inválido. Confira os 20 dígitos e o dígito verificador.</span>
         </p>
       )}
     </div>

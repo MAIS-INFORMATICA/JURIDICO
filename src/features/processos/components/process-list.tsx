@@ -30,7 +30,7 @@ export function ProcessList({
 }: ProcessListProps): ReactElement {
   return (
     <>
-      <div className="dashboard-card hidden overflow-hidden md:block">
+      <div className="dashboard-card hidden overflow-x-auto lg:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -52,20 +52,22 @@ export function ProcessList({
                   onSelectProcess(process);
                 }}
               >
-                <TableCell className="pl-5">
-                  <div className="font-mono text-xs font-semibold text-foreground">
+                <TableCell className="min-w-0 pl-5">
+                  <div className="font-mono text-xs font-semibold tabular-nums whitespace-nowrap text-foreground">
                     {process.cnjNumber}
                   </div>
-                  <div className="text-[11px] text-muted-foreground">{process.subject}</div>
+                  <div className="break-words text-[11px] text-muted-foreground">{process.subject}</div>
                 </TableCell>
-                <TableCell>
-                  <div className="text-xs font-medium text-foreground">{process.clientName}</div>
-                  <div className="text-[11px] text-muted-foreground">vs {process.opposingParty}</div>
+                <TableCell className="min-w-0">
+                  <div className="break-words text-xs font-medium text-foreground">{process.clientName}</div>
+                  <div className="break-words text-[11px] text-muted-foreground">vs {process.opposingParty}</div>
                 </TableCell>
-                <TableCell className="text-xs text-muted-foreground">
+                <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
                   {process.courtSystem} · {process.instance}
                 </TableCell>
-                <TableCell className="text-xs text-muted-foreground">{process.phase}</TableCell>
+                <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
+                  {process.phase}
+                </TableCell>
                 <TableCell>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <ProcessStatusBadge status={process.status} />
@@ -73,7 +75,7 @@ export function ProcessList({
                     <ProcessSecretBadge secretJustice={process.secretJustice} />
                   </div>
                 </TableCell>
-                <TableCell className="text-xs text-muted-foreground">
+                <TableCell className="tabular-nums whitespace-nowrap text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
                     <Clock3 size={13} />
                     {process.deadlines.length}

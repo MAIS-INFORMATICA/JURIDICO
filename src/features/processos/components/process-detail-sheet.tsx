@@ -44,10 +44,10 @@ export function ProcessDetailSheet({
         }
       }}
     >
-      <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+      <SheetContent className="max-h-[100dvh] w-full overflow-y-auto p-4 sm:max-w-xl sm:p-6">
         {process !== undefined && (
           <div className="flex flex-col gap-5 pt-2">
-            <SheetHeader>
+            <SheetHeader className="pr-8 text-left">
               <div className="flex flex-wrap items-center gap-2">
                 <ProcessStatusBadge status={process.status} />
                 <Badge variant="secondary" className="text-[11px]">
@@ -56,17 +56,20 @@ export function ProcessDetailSheet({
                 <ProcessPriorityBadge priority={process.priority} />
                 <ProcessSecretBadge secretJustice={process.secretJustice} />
               </div>
-              <SheetTitle className="pt-1 font-mono text-lg">{process.cnjNumber}</SheetTitle>
-              <SheetDescription>
+              <SheetTitle className="pt-1 font-mono text-base break-all tabular-nums sm:text-lg">
+                {process.cnjNumber}
+              </SheetTitle>
+              <SheetDescription className="break-words">
                 {process.clientName} · {process.subject}
               </SheetDescription>
             </SheetHeader>
 
-            <div className="flex flex-wrap justify-end gap-2">
+            <div className="flex flex-wrap gap-2 sm:justify-end">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
+                className="flex-1 sm:flex-initial"
                 onClick={() => {
                   onCopyCnj(process.cnjNumber);
                 }}
@@ -78,6 +81,7 @@ export function ProcessDetailSheet({
                 type="button"
                 variant="outline"
                 size="sm"
+                className="flex-1 sm:flex-initial"
                 onClick={() => {
                   onEdit(process);
                 }}
@@ -104,10 +108,10 @@ export function ProcessDetailSheet({
                 </h3>
               </div>
               <div className="rounded-lg border border-border bg-muted/40 p-4">
-                <p className="mb-2 text-xs font-semibold text-foreground">
+                <p className="mb-2 break-words text-xs font-semibold text-foreground">
                   {process.syntheticDocumentTitle}
                 </p>
-                <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-muted-foreground">
+                <pre className="overflow-x-auto whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-muted-foreground">
                   {process.syntheticDocumentPreview}
                 </pre>
               </div>

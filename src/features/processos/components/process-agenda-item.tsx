@@ -21,8 +21,8 @@ export function ProcessAgendaItem({
   const completed = isDeadlineCompleted(item.deadline);
 
   return (
-    <li className="dashboard-card flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
-      <div className="flex items-start gap-3">
+    <li className="dashboard-card flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex min-w-0 flex-1 items-start gap-3">
         <input
           type="checkbox"
           checked={completed}
@@ -30,12 +30,12 @@ export function ProcessAgendaItem({
           onChange={() => {
             onToggleDeadline(item.processId, item.deadline.id);
           }}
-          className="mt-0.5 h-4 w-4 cursor-pointer rounded border-input accent-primary"
+          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-input accent-primary"
         />
-        <div className="space-y-1">
+        <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`text-sm font-semibold ${completed ? "line-through text-muted-foreground" : "text-foreground"}`}
+              className={`break-words text-sm font-semibold ${completed ? "line-through text-muted-foreground" : "text-foreground"}`}
             >
               {item.deadline.type}
             </span>
@@ -48,23 +48,26 @@ export function ProcessAgendaItem({
               {completed && <CheckCircle2 size={11} className="mr-1" />}
               {completed ? "Cumprido" : "Pendente"}
             </Badge>
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-              <Clock3 size={12} />
+            <span className="inline-flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
+              <Clock3 size={12} className="shrink-0" />
               {item.deadline.dateLabel} · {item.deadline.time}
             </span>
           </div>
-          <p className="text-xs text-muted-foreground">{item.deadline.description}</p>
-          <p className="text-[11px] text-muted-foreground">
-            <span className="font-mono font-medium text-foreground">{item.cnjNumber}</span> ·{" "}
-            {item.clientName} · {item.subject} · {item.responsible}
+          <p className="break-words text-xs text-muted-foreground">{item.deadline.description}</p>
+          <p className="break-words text-[11px] text-muted-foreground">
+            <span className="font-mono font-medium tabular-nums break-all text-foreground">
+              {item.cnjNumber}
+            </span>{" "}
+            · {item.clientName} · {item.subject} · {item.responsible}
           </p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto lg:shrink-0">
         <Button
           type="button"
           variant="outline"
           size="sm"
+          className="flex-1 sm:flex-initial"
           aria-label={`Copiar CNJ ${item.cnjNumber}`}
           onClick={() => {
             onCopyCnj(item.cnjNumber);
@@ -77,6 +80,7 @@ export function ProcessAgendaItem({
           type="button"
           variant="outline"
           size="sm"
+          className="flex-1 sm:flex-initial"
           onClick={() => {
             onOpenProcess(item.processId);
           }}
