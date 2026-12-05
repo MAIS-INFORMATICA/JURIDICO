@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 import { buildClientChecklist } from "@/features/clientes/client-helpers";
-=======
->>>>>>> feat/estrutura-e-telas-front
 import type { ClientProfile } from "@/features/clientes/types";
 
 export const TOCANTINS_CLIENTS: ReadonlyArray<ClientProfile> = [
@@ -11,7 +8,6 @@ export const TOCANTINS_CLIENTS: ReadonlyArray<ClientProfile> = [
     name: "Raimundo Nonato Ribeiro",
     personType: "Pessoa Física",
     maskedDocument: "***.312.641-**",
-<<<<<<< HEAD
     rgOrIe: "RG 1.245.890 SSP/TO (fictício)",
     birthOrFoundationDate: "12/03/1958",
     maritalStatus: "Casado(a)",
@@ -33,15 +29,6 @@ export const TOCANTINS_CLIENTS: ReadonlyArray<ClientProfile> = [
       "doc-procuracao",
       "doc-honorarios",
     ]),
-=======
-    email: "raimundo.ribeiro@exemplo.invalid",
-    phone: "(63) 90000-2001",
-    city: "Palmas · TO",
-    area: "Direito previdenciário",
-    status: "Ativo",
-    responsible: "Dra. Beatriz Miranda",
-    linkedProcesses: ["0001011-89.2026.4.01.4300"],
->>>>>>> feat/estrutura-e-telas-front
     notes: "Aposentadoria rural por idade em trâmite na Seção Judiciária do Tocantins (dado fictício).",
   },
   {
@@ -50,7 +37,6 @@ export const TOCANTINS_CLIENTS: ReadonlyArray<ClientProfile> = [
     name: "Antônia Soares da Luz",
     personType: "Pessoa Física",
     maskedDocument: "***.425.771-**",
-<<<<<<< HEAD
     rgOrIe: "RG 1.678.312 SSP/TO (fictício)",
     birthOrFoundationDate: "25/07/1991",
     maritalStatus: "União estável",
@@ -67,15 +53,6 @@ export const TOCANTINS_CLIENTS: ReadonlyArray<ClientProfile> = [
     responsible: "Dr. Tiago Carvalho",
     linkedProcesses: ["0001022-21.2026.4.01.4300"],
     documentsChecklist: buildClientChecklist(["doc-identidade", "doc-procuracao", "doc-honorarios"]),
-=======
-    email: "antonia.luz@exemplo.invalid",
-    phone: "(63) 90000-2002",
-    city: "Araguaína · TO",
-    area: "Direito previdenciário",
-    status: "Ativo",
-    responsible: "Dr. Tiago Carvalho",
-    linkedProcesses: ["0001022-21.2026.4.01.4300"],
->>>>>>> feat/estrutura-e-telas-front
     notes: "Salário-maternidade rural aguardando conclusão para sentença (dado fictício).",
   },
   {
@@ -84,7 +61,6 @@ export const TOCANTINS_CLIENTS: ReadonlyArray<ClientProfile> = [
     name: "Comercial Cerrado Ltda",
     personType: "Pessoa Jurídica",
     maskedDocument: "**.345.678/0001-**",
-<<<<<<< HEAD
     rgOrIe: "IE 29.012.345-6 (fictício)",
     birthOrFoundationDate: "10/04/2017",
     maritalStatus: "Não aplicável",
@@ -103,45 +79,4 @@ export const TOCANTINS_CLIENTS: ReadonlyArray<ClientProfile> = [
     documentsChecklist: buildClientChecklist(["doc-identidade", "doc-procuracao"]),
     notes: "Revisão de cédula de crédito bancário empresarial em análise documental (dado fictício).",
   },
-=======
-    email: "financeiro.cerrado@exemplo.invalid",
-    phone: "(63) 90000-2003",
-    city: "Gurupi · TO",
-    area: "Direito bancário",
-    status: "Em triagem",
-    responsible: "Dra. Beatriz Miranda",
-    linkedProcesses: ["0002033-73.2026.8.27.2701"],
-    notes: "Revisão de cédula de crédito bancário empresarial em análise documental (dado fictício).",
-  },
-  {
-    id: "cli-to-francisca",
-    officeId: "nucleo-tocantins",
-    name: "Francisca Borges Martins",
-    personType: "Pessoa Física",
-    maskedDocument: "***.598.131-**",
-    email: "francisca.martins@exemplo.invalid",
-    phone: "(63) 90000-2004",
-    city: "Porto Nacional · TO",
-    area: "Direito previdenciário",
-    status: "Ativo",
-    responsible: "Dr. Tiago Carvalho",
-    linkedProcesses: ["0001044-79.2026.4.01.4300"],
-    notes: "Benefício de prestação continuada (BPC/LOAS) com perícia social realizada (dado fictício).",
-  },
-  {
-    id: "cli-to-edson",
-    officeId: "nucleo-tocantins",
-    name: "Edson Pereira Gomes",
-    personType: "Pessoa Física",
-    maskedDocument: "***.804.951-**",
-    email: "edson.gomes@exemplo.invalid",
-    phone: "(63) 90000-2005",
-    city: "Paraíso do Tocantins · TO",
-    area: "Direito bancário",
-    status: "Inativo",
-    responsible: "Dra. Beatriz Miranda",
-    linkedProcesses: ["0002055-34.2026.8.27.2701"],
-    notes: "Ação declaratória de inexistência de débito finalizada em arquivo (dado fictício).",
-  },
->>>>>>> feat/estrutura-e-telas-front
 ];

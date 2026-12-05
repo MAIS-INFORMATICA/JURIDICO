@@ -50,9 +50,8 @@ Apenas arquivos não autorais ou artefatos específicos gerenciados por ferramen
 
 1. **Arquivos gerados automaticamente:** `src/routeTree.gen.ts` (gerado pelo TanStack Router).
 2. **Componentes vendorizados do shadcn/ui:** `src/components/ui/**`.
-3. **Arquivos gerados por integrações Lovable:** `src/integrations/**`, `src/routes/lovable/**`, `src/routes/email/**` e `src/lib/email-templates/**`.
-4. **Folha de estilos global:** `src/styles.css` (design system Tailwind v4 e classes base compartilhadas).
-5. **Lockfiles e configurações na raiz:** `bun.lock`, `oxlint.config.ts`, `tools/oxlint/**`.
+3. **Folha de estilos global:** `src/styles.css` (design system Tailwind v4 e classes base compartilhadas).
+4. **Lockfiles e configurações na raiz:** `bun.lock`, `oxlint.config.ts`, `tools/oxlint/**`.
 
 ## Contratos de fixtures sem persistência
 

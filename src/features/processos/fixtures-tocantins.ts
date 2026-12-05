@@ -7,7 +7,6 @@ export const TOCANTINS_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "0001011-89.2026.4.01.4300",
     clientId: "cli-to-raimundo",
     clientName: "Raimundo Nonato Ribeiro",
-<<<<<<< HEAD
     opposingParty: "INSS · Instituto Nacional do Seguro Social",
     area: "Direito previdenciário",
     subject: "Aposentadoria por idade rural",
@@ -20,11 +19,6 @@ export const TOCANTINS_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Idoso (60+)",
     secretJustice: false,
     lastMovement: "Designada audiência de instrução para oitiva de testemunhas.",
-=======
-    area: "Direito previdenciário",
-    subject: "Aposentadoria por idade rural",
-    court: "2ª Vara Federal · Seção Judiciária TO (fictício)",
->>>>>>> feat/estrutura-e-telas-front
     phase: "Instrução",
     status: "Em andamento",
     responsible: "Dra. Beatriz Miranda",
@@ -49,7 +43,6 @@ export const TOCANTINS_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "0001022-21.2026.4.01.4300",
     clientId: "cli-to-antonia",
     clientName: "Antônia Soares da Luz",
-<<<<<<< HEAD
     opposingParty: "INSS · Instituto Nacional do Seguro Social",
     area: "Direito previdenciário",
     subject: "Salário-maternidade rural",
@@ -62,11 +55,6 @@ export const TOCANTINS_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Urgente / Liminar",
     secretJustice: false,
     lastMovement: "Autos conclusos para prolação de sentença.",
-=======
-    area: "Direito previdenciário",
-    subject: "Salário-maternidade rural",
-    court: "Vara Federal · Araguaína TO (fictício)",
->>>>>>> feat/estrutura-e-telas-front
     phase: "Instrução",
     status: "Concluso",
     responsible: "Dr. Tiago Carvalho",
@@ -91,7 +79,6 @@ export const TOCANTINS_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "0002033-73.2026.8.27.2701",
     clientId: "cli-to-cerrado",
     clientName: "Comercial Cerrado Ltda",
-<<<<<<< HEAD
     opposingParty: "Banco AgroSul S.A. (fictício)",
     area: "Direito bancário",
     subject: "Revisão de cédula de crédito bancário",
@@ -104,11 +91,6 @@ export const TOCANTINS_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Normal",
     secretJustice: true,
     lastMovement: "Determinada emenda à inicial com planilha contábil.",
-=======
-    area: "Direito bancário",
-    subject: "Revisão de cédula de crédito bancário",
-    court: "1ª Vara Cível · Gurupi TO (fictício)",
->>>>>>> feat/estrutura-e-telas-front
     phase: "Inicial",
     status: "Suspenso",
     responsible: "Dra. Beatriz Miranda",
@@ -127,43 +109,4 @@ export const TOCANTINS_PROCESSES: ReadonlyArray<LegalProcess> = [
     syntheticDocumentPreview:
       "PETIÇÃO DEMONSTRATIVA · Processo 0002033-73.2026.8.27.2701.\nAutora: Comercial Cerrado Ltda.\nAdequação fictícia do valor da causa e demonstrativo contábil simulado.\n\n[Prévia textual sintética sem valor jurídico ou anexo externo.]",
   },
-<<<<<<< HEAD
-=======
-  {
-    id: "proc-to-1044",
-    officeId: "nucleo-tocantins",
-    cnjNumber: "0001044-79.2026.4.01.4300",
-    clientId: "cli-to-francisca",
-    clientName: "Francisca Borges Martins",
-    area: "Direito previdenciário",
-    subject: "Benefício assistencial BPC/LOAS",
-    court: "1ª Vara Federal · Palmas TO (fictício)",
-    phase: "Perícia",
-    status: "Sentenciado",
-    responsible: "Dr. Tiago Carvalho",
-    updatedAt: "01/12/2026",
-    deadlines: [],
-    syntheticDocumentTitle: "Peça sintética · Estudo Social e Sentença",
-    syntheticDocumentPreview:
-      "LAUDO E SENTENÇA DEMONSTRATIVOS · Processo 0001044-79.2026.4.01.4300.\nAutora: Francisca Borges Martins.\nReconhecimento fictício de vulnerabilidade socioeconômica.\n\n[Prévia textual sintética sem valor jurídico ou anexo externo.]",
-  },
-  {
-    id: "proc-to-2055",
-    officeId: "nucleo-tocantins",
-    cnjNumber: "0002055-34.2026.8.27.2701",
-    clientId: "cli-to-edson",
-    clientName: "Edson Pereira Gomes",
-    area: "Direito bancário",
-    subject: "Declaratória de inexistência de débito",
-    court: "Juizado Especial · Paraíso TO (fictício)",
-    phase: "Execução",
-    status: "Finalizado",
-    responsible: "Dra. Beatriz Miranda",
-    updatedAt: "26/11/2026",
-    deadlines: [],
-    syntheticDocumentTitle: "Peça sintética · Certidão de Trânsito",
-    syntheticDocumentPreview:
-      "CERTIDÃO DEMONSTRATIVA · Processo 0002055-34.2026.8.27.2701.\nAutor: Edson Pereira Gomes.\nBaixa definitiva simulada após cumprimento integral.\n\n[Prévia textual sintética sem valor jurídico ou anexo externo.]",
-  },
->>>>>>> feat/estrutura-e-telas-front
 ];

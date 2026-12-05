@@ -1,13 +1,9 @@
-<<<<<<< HEAD
 import type {
   ClientDocumentCheck,
   ClientFilters,
   ClientFormValues,
   ClientProfile,
 } from "@/features/clientes/types";
-=======
-import type { ClientFilters, ClientFormValues, ClientProfile } from "@/features/clientes/types";
->>>>>>> feat/estrutura-e-telas-front
 import type { MetricStripItem } from "@/features/shared/components/metric-strip";
 import type { DemoOfficeId } from "@/features/shared/types";
 
@@ -15,7 +11,6 @@ export const EMPTY_CLIENT_FILTERS: ClientFilters = {
   search: "",
   area: "all",
   status: "all",
-<<<<<<< HEAD
   powerOfAttorneyStatus: "all",
 };
 
@@ -83,26 +78,18 @@ export function buildInitialClientFormValues(
   };
 }
 
-=======
-};
-
->>>>>>> feat/estrutura-e-telas-front
 export function createClientFromForm(
   values: ClientFormValues,
   officeId: DemoOfficeId,
   indexSeed: number,
 ): ClientProfile {
-<<<<<<< HEAD
   const initialDocs =
     values.powerOfAttorneyStatus === "Assinada" ? ["doc-procuracao", "doc-honorarios"] : [];
-=======
->>>>>>> feat/estrutura-e-telas-front
   return {
     ...values,
     id: `cli-local-${indexSeed}`,
     officeId,
     linkedProcesses: [],
-<<<<<<< HEAD
     documentsChecklist: buildClientChecklist(initialDocs),
   };
 }
@@ -125,11 +112,6 @@ export function toggleClientChecklistItem(
   });
 }
 
-=======
-  };
-}
-
->>>>>>> feat/estrutura-e-telas-front
 export function matchesClientFilters(client: ClientProfile, filters: ClientFilters): boolean {
   if (filters.area !== "all" && client.area !== filters.area) {
     return false;
@@ -137,24 +119,17 @@ export function matchesClientFilters(client: ClientProfile, filters: ClientFilte
   if (filters.status !== "all" && client.status !== filters.status) {
     return false;
   }
-<<<<<<< HEAD
   if (
     filters.powerOfAttorneyStatus !== "all" &&
     client.powerOfAttorneyStatus !== filters.powerOfAttorneyStatus
   ) {
     return false;
   }
-=======
->>>>>>> feat/estrutura-e-telas-front
   const term = filters.search.trim().toLocaleLowerCase("pt-BR");
   if (term.length === 0) {
     return true;
   }
-<<<<<<< HEAD
   const haystack = `${client.name} ${client.maskedDocument} ${client.city} ${client.responsible} ${client.email} ${client.professionOrSegment}`
-=======
-  const haystack = `${client.name} ${client.maskedDocument} ${client.city} ${client.responsible}`
->>>>>>> feat/estrutura-e-telas-front
     .toLocaleLowerCase("pt-BR");
   return haystack.includes(term);
 }

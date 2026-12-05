@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 import { buildClientChecklist } from "@/features/clientes/client-helpers";
-=======
->>>>>>> feat/estrutura-e-telas-front
 import type { ClientProfile } from "@/features/clientes/types";
 
 export const SILVA_CLIENTS_BANKING: ReadonlyArray<ClientProfile> = [
@@ -11,7 +8,6 @@ export const SILVA_CLIENTS_BANKING: ReadonlyArray<ClientProfile> = [
     name: "Maria Aparecida Silva",
     personType: "Pessoa Física",
     maskedDocument: "***.241.808-**",
-<<<<<<< HEAD
     rgOrIe: "RG 28.419.602-X (fictício)",
     birthOrFoundationDate: "14/05/1964",
     maritalStatus: "Viúvo(a)",
@@ -33,15 +29,6 @@ export const SILVA_CLIENTS_BANKING: ReadonlyArray<ClientProfile> = [
       "doc-procuracao",
       "doc-honorarios",
     ]),
-=======
-    email: "maria.silva@exemplo.invalid",
-    phone: "(11) 90000-1001",
-    city: "São Paulo · SP",
-    area: "Direito bancário",
-    status: "Ativo",
-    responsible: "Dra. Helena Vasconcelos",
-    linkedProcesses: ["1002345-67.2026.8.26.0100"],
->>>>>>> feat/estrutura-e-telas-front
     notes: "Ação revisional de empréstimo consignado com contestação em andamento (dado fictício).",
   },
   {
@@ -50,7 +37,6 @@ export const SILVA_CLIENTS_BANKING: ReadonlyArray<ClientProfile> = [
     name: "Ana Paula Santos",
     personType: "Pessoa Física",
     maskedDocument: "***.734.118-**",
-<<<<<<< HEAD
     rgOrIe: "RG 34.112.905-X (fictício)",
     birthOrFoundationDate: "22/09/1981",
     maritalStatus: "Casado(a)",
@@ -71,15 +57,6 @@ export const SILVA_CLIENTS_BANKING: ReadonlyArray<ClientProfile> = [
       "doc-procuracao",
       "doc-honorarios",
     ]),
-=======
-    email: "ana.santos@exemplo.invalid",
-    phone: "(11) 90000-1003",
-    city: "Santo André · SP",
-    area: "Direito bancário",
-    status: "Ativo",
-    responsible: "Dra. Helena Vasconcelos",
-    linkedProcesses: ["1005678-12.2026.8.26.0100"],
->>>>>>> feat/estrutura-e-telas-front
     notes: "Demanda de tarifa bancária indevida com audiência marcada (dado fictício).",
   },
   {
@@ -88,7 +65,6 @@ export const SILVA_CLIENTS_BANKING: ReadonlyArray<ClientProfile> = [
     name: "Fernanda Costa",
     personType: "Pessoa Física",
     maskedDocument: "***.913.458-**",
-<<<<<<< HEAD
     rgOrIe: "RG 41.908.331-X (fictício)",
     birthOrFoundationDate: "03/11/1979",
     maritalStatus: "Divorciado(a)",
@@ -107,60 +83,4 @@ export const SILVA_CLIENTS_BANKING: ReadonlyArray<ClientProfile> = [
     documentsChecklist: buildClientChecklist(["doc-identidade"]),
     notes: "Conferência de extrato de cartão consignado para audiência de conciliação (dado fictício).",
   },
-=======
-    email: "fernanda.costa@exemplo.invalid",
-    phone: "(11) 90000-1005",
-    city: "São Bernardo · SP",
-    area: "Direito bancário",
-    status: "Em triagem",
-    responsible: "Dra. Camila Duarte",
-    linkedProcesses: ["1007890-34.2026.8.26.0100"],
-    notes: "Conferência de extrato de cartão consignado para audiência de conciliação (dado fictício).",
-  },
-  {
-    id: "cli-lucia-pereira",
-    officeId: "silva-associados",
-    name: "Lucia Helena Pereira",
-    personType: "Pessoa Física",
-    maskedDocument: "***.365.918-**",
-    email: "lucia.pereira@exemplo.invalid",
-    phone: "(11) 90000-1007",
-    city: "São Paulo · SP",
-    area: "Direito bancário",
-    status: "Ativo",
-    responsible: "Dra. Helena Vasconcelos",
-    linkedProcesses: ["1008901-45.2026.8.26.0100"],
-    notes: "Contestação em contrato de financiamento bancário (dado fictício).",
-  },
-  {
-    id: "cli-marcia-ferreira",
-    officeId: "silva-associados",
-    name: "Marcia Regina Ferreira",
-    personType: "Pessoa Física",
-    maskedDocument: "***.629.538-**",
-    email: "marcia.ferreira@exemplo.invalid",
-    phone: "(11) 90000-1009",
-    city: "São Paulo · SP",
-    area: "Direito bancário",
-    status: "Ativo",
-    responsible: "Dra. Helena Vasconcelos",
-    linkedProcesses: ["1009012-56.2026.8.26.0100"],
-    notes: "Réplica sobre juros remuneratórios em conta garantida (dado fictício).",
-  },
-  {
-    id: "cli-elisabete-rodrigues",
-    officeId: "silva-associados",
-    name: "Elisabete Rodrigues",
-    personType: "Pessoa Física",
-    maskedDocument: "***.890.318-**",
-    email: "elisabete.rodrigues@exemplo.invalid",
-    phone: "(11) 90000-1011",
-    city: "São Paulo · SP",
-    area: "Direito bancário",
-    status: "Inativo",
-    responsible: "Dra. Camila Duarte",
-    linkedProcesses: ["1001234-78.2026.8.26.0100"],
-    notes: "Demanda sentenciada sem pendências urgentes no momento (dado fictício).",
-  },
->>>>>>> feat/estrutura-e-telas-front
 ];

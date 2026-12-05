@@ -10,15 +10,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ClientCards } from "@/features/clientes/components/client-cards";
-<<<<<<< HEAD
 import { ClientCompletenessIndicator } from "@/features/clientes/components/client-completeness-indicator";
 import {
   ClientPowerOfAttorneyBadge,
   ClientStatusBadge,
 } from "@/features/clientes/components/client-status-badge";
-=======
-import { ClientStatusBadge } from "@/features/clientes/components/client-status-badge";
->>>>>>> feat/estrutura-e-telas-front
 import type { ClientProfile } from "@/features/clientes/types";
 
 export interface ClientListProps {
@@ -41,12 +37,8 @@ export function ClientList({
               <TableHead className="pl-5 text-xs">Cliente</TableHead>
               <TableHead className="text-xs">Documento</TableHead>
               <TableHead className="text-xs">Área</TableHead>
-<<<<<<< HEAD
               <TableHead className="text-xs">Status / Procuração</TableHead>
               <TableHead className="text-xs">Completude</TableHead>
-=======
-              <TableHead className="text-xs">Status</TableHead>
->>>>>>> feat/estrutura-e-telas-front
               <TableHead className="text-xs">Responsável</TableHead>
               <TableHead className="text-xs">Processos</TableHead>
               <TableHead className="pr-5 text-right text-xs">Ações</TableHead>
@@ -72,7 +64,6 @@ export function ClientList({
                 </TableCell>
                 <TableCell className="text-xs">{client.area}</TableCell>
                 <TableCell>
-<<<<<<< HEAD
                   <div className="flex flex-wrap items-center gap-1.5">
                     <ClientStatusBadge status={client.status} />
                     <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
@@ -80,9 +71,6 @@ export function ClientList({
                 </TableCell>
                 <TableCell>
                   <ClientCompletenessIndicator client={client} variant="compact" />
-=======
-                  <ClientStatusBadge status={client.status} />
->>>>>>> feat/estrutura-e-telas-front
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">{client.responsible}</TableCell>
                 <TableCell className="text-xs font-medium">

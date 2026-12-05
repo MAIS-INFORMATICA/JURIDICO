@@ -6,11 +6,8 @@ export type ConciliacaoStatus =
   | "Acordo homologado"
   | "Sem acordo";
 
-<<<<<<< HEAD
 export type ConciliacaoModalidade = "Presencial" | "Videoconferência" | "Extrajudicial";
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export type ProposalAuthor = "Escritório" | "Parte contrária" | "Conciliador";
 
 export interface ProposalRound {
@@ -18,10 +15,7 @@ export interface ProposalRound {
   readonly dateLabel: string;
   readonly author: ProposalAuthor;
   readonly amount: number;
-<<<<<<< HEAD
   readonly installmentCondition: string;
-=======
->>>>>>> feat/estrutura-e-telas-front
   readonly notes: string;
   readonly resultingStatus: ConciliacaoStatus;
 }
@@ -36,7 +30,6 @@ export interface AgreementRecord {
   readonly status: ConciliacaoStatus;
   readonly claimedAmount: number;
   readonly currentOfferAmount: number;
-<<<<<<< HEAD
   readonly modality: ConciliacaoModalidade;
   readonly mediatorOrChamber: string;
   readonly locationOrRoom: string;
@@ -46,9 +39,6 @@ export interface AgreementRecord {
   readonly attorneyFeesPercent: number;
   readonly responsible: string;
   readonly agreementSummary: string;
-=======
-  readonly nextHearingLabel: string;
->>>>>>> feat/estrutura-e-telas-front
   readonly history: ReadonlyArray<ProposalRound>;
 }
 
@@ -61,7 +51,6 @@ export interface ConciliacaoFilters {
 export interface NewProposalInput {
   readonly author: ProposalAuthor;
   readonly amount: number;
-<<<<<<< HEAD
   readonly installmentCondition: string;
   readonly notes: string;
   readonly resultingStatus: ConciliacaoStatus;
@@ -99,8 +88,3 @@ export interface InstallmentSimulation {
   readonly attorneyFeesAmount: number;
   readonly clientNetAmount: number;
 }
-=======
-  readonly notes: string;
-  readonly resultingStatus: ConciliacaoStatus;
-}
->>>>>>> feat/estrutura-e-telas-front

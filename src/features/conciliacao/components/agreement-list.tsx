@@ -11,10 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AgreementMobileCards } from "@/features/conciliacao/components/agreement-mobile-cards";
-<<<<<<< HEAD
 import { RecoveryIndicator } from "@/features/conciliacao/components/recovery-indicator";
-=======
->>>>>>> feat/estrutura-e-telas-front
 import type { AgreementRecord, ConciliacaoStatus } from "@/features/conciliacao/types";
 import { formatConciliacaoCurrency } from "@/features/conciliacao/utils";
 
@@ -50,10 +47,7 @@ export function AgreementList({
               <TableHead>Área</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">Oferta atual</TableHead>
-<<<<<<< HEAD
               <TableHead className="w-36">Recuperação</TableHead>
-=======
->>>>>>> feat/estrutura-e-telas-front
               <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -72,15 +66,12 @@ export function AgreementList({
                 <TableCell className="text-right font-semibold">
                   {formatConciliacaoCurrency(item.currentOfferAmount)}
                 </TableCell>
-<<<<<<< HEAD
                 <TableCell>
                   <RecoveryIndicator
                     claimedAmount={item.claimedAmount}
                     currentOfferAmount={item.currentOfferAmount}
                   />
                 </TableCell>
-=======
->>>>>>> feat/estrutura-e-telas-front
                 <TableCell className="text-right">
                   <div className="inline-flex items-center gap-1.5">
                     <Button

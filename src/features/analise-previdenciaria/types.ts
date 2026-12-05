@@ -6,11 +6,8 @@ export type BenefitSpecies =
 export type PrevAnalysisStatus =
   "Apto à concessão" | "Pendência documental" | "Em revisão" | "Indeferido / Recurso";
 
-<<<<<<< HEAD
 export type InsuredGender = "Feminino" | "Masculino";
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export interface ChecklistDocItem {
   readonly id: string;
   readonly label: string;
@@ -18,14 +15,11 @@ export interface ChecklistDocItem {
   readonly checked: boolean;
 }
 
-<<<<<<< HEAD
 export interface NewChecklistDocInput {
   readonly label: string;
   readonly required: boolean;
 }
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export interface PrevRuleComparison {
   readonly id: string;
   readonly ruleName: string;
@@ -40,14 +34,11 @@ export interface PrevAnalysis {
   readonly protocolCode: string;
   readonly insuredName: string;
   readonly maskedCpf: string;
-<<<<<<< HEAD
   readonly birthDate: string;
   readonly ageYears: number;
   readonly gender: InsuredGender;
   readonly nitPis: string;
   readonly nbNumber?: string | undefined;
-=======
->>>>>>> feat/estrutura-e-telas-front
   readonly species: BenefitSpecies;
   readonly status: PrevAnalysisStatus;
   readonly contributionYears: number;
@@ -55,12 +46,9 @@ export interface PrevAnalysis {
   readonly carenciaMonths: number;
   readonly estimatedRmiBrl: number;
   readonly simulatedDer: string;
-<<<<<<< HEAD
   readonly dibSimulated: string;
   readonly specialActivityTime: string;
   readonly responsible: string;
-=======
->>>>>>> feat/estrutura-e-telas-front
   readonly checklist: ReadonlyArray<ChecklistDocItem>;
   readonly rules: ReadonlyArray<PrevRuleComparison>;
   readonly note: string;
@@ -68,28 +56,22 @@ export interface PrevAnalysis {
 
 export interface NewPrevAnalysisInput {
   readonly insuredName: string;
-<<<<<<< HEAD
   readonly maskedCpf: string;
   readonly birthDate: string;
   readonly ageYears: number;
   readonly gender: InsuredGender;
   readonly nitPis: string;
   readonly nbNumber?: string | undefined;
-=======
->>>>>>> feat/estrutura-e-telas-front
   readonly species: BenefitSpecies;
   readonly status: PrevAnalysisStatus;
   readonly contributionYears: number;
   readonly contributionMonths: number;
   readonly carenciaMonths: number;
   readonly estimatedRmiBrl: number;
-<<<<<<< HEAD
   readonly simulatedDer: string;
   readonly dibSimulated: string;
   readonly specialActivityTime: string;
   readonly responsible: string;
-=======
->>>>>>> feat/estrutura-e-telas-front
   readonly note: string;
 }
 
@@ -108,11 +90,8 @@ export const PREV_STATUSES: ReadonlyArray<PrevAnalysisStatus> = [
   "Indeferido / Recurso",
 ];
 
-<<<<<<< HEAD
 export const INSURED_GENDERS: ReadonlyArray<InsuredGender> = ["Feminino", "Masculino"];
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export const PREV_STATUS_BADGE_CLASSES: Record<PrevAnalysisStatus, string> = {
   "Apto à concessão":
     "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",

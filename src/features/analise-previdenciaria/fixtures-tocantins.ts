@@ -7,13 +7,10 @@ export const TOCANTINS_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     protocolCode: "PREV-2026-2015",
     insuredName: "Sebastião Pereira Borges",
     maskedCpf: "***.614.228-**",
-<<<<<<< HEAD
     birthDate: "03/05/1961",
     ageYears: 65,
     gender: "Masculino",
     nitPis: "122.41908.66-3",
-=======
->>>>>>> feat/estrutura-e-telas-front
     species: "Aposentadoria por Idade",
     status: "Apto à concessão",
     contributionYears: 18,
@@ -21,12 +18,9 @@ export const TOCANTINS_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     carenciaMonths: 221,
     estimatedRmiBrl: 2190,
     simulatedDer: "03/12/2026",
-<<<<<<< HEAD
     dibSimulated: "03/12/2026",
     specialActivityTime: "4a 2m (atividade rural)",
     responsible: "Dra. Beatriz Miranda",
-=======
->>>>>>> feat/estrutura-e-telas-front
     note: "Segurado urbano/rural misto com requisito etário e carência atingidos.",
     checklist: [
       { id: "d-4a", label: "CNIS atualizado", required: true, checked: true },
@@ -49,13 +43,10 @@ export const TOCANTINS_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     protocolCode: "PREV-2026-2041",
     insuredName: "Terezinha Lopes Gama",
     maskedCpf: "***.330.819-**",
-<<<<<<< HEAD
     birthDate: "19/09/1958",
     ageYears: 68,
     gender: "Feminino",
     nitPis: "120.77431.19-0",
-=======
->>>>>>> feat/estrutura-e-telas-front
     species: "BPC/LOAS",
     status: "Pendência documental",
     contributionYears: 3,
@@ -63,12 +54,9 @@ export const TOCANTINS_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     carenciaMonths: 36,
     estimatedRmiBrl: 1518,
     simulatedDer: "01/12/2026",
-<<<<<<< HEAD
     dibSimulated: "01/12/2026",
     specialActivityTime: "Não aplicável",
     responsible: "Dr. Tiago Carvalho",
-=======
->>>>>>> feat/estrutura-e-telas-front
     note: "Aguardando atualização do CadÚnico familiar e relatório socioeconômico.",
     checklist: [
       { id: "d-5a", label: "Folha resumo CadÚnico", required: true, checked: false },
@@ -96,14 +84,11 @@ export const TOCANTINS_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     protocolCode: "PREV-2026-2088",
     insuredName: "Manoel Messias Duarte",
     maskedCpf: "***.119.473-**",
-<<<<<<< HEAD
     birthDate: "28/02/1960",
     ageYears: 66,
     gender: "Masculino",
     nitPis: "125.63014.90-7",
     nbNumber: "41/198.442.110-5",
-=======
->>>>>>> feat/estrutura-e-telas-front
     species: "Aposentadoria por Idade",
     status: "Em revisão",
     contributionYears: 16,
@@ -111,12 +96,9 @@ export const TOCANTINS_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     carenciaMonths: 194,
     estimatedRmiBrl: 2450,
     simulatedDer: "30/11/2026",
-<<<<<<< HEAD
     dibSimulated: "12/06/2025",
     specialActivityTime: "Não aplicável",
     responsible: "Dra. Beatriz Miranda",
-=======
->>>>>>> feat/estrutura-e-telas-front
     note: "Revisão de salários de contribuição pós-1994 para apuração de RMI fictícia.",
     checklist: [
       { id: "d-6a", label: "CNIS atualizado", required: true, checked: true },

@@ -56,7 +56,6 @@ describe("Tela de Clientes (/clientes)", () => {
     expect(screen.getAllByText("João Carlos de Oliveira").length).toBeGreaterThan(0);
   });
 
-<<<<<<< HEAD
   it("exibe ficha jurídica completa e alterna checklist documental em memória", async () => {
     await renderClientesPage();
 
@@ -76,19 +75,6 @@ describe("Tela de Clientes (/clientes)", () => {
   });
 
   it("expõe email, telefone e novos campos PF/PJ ao cadastrar e editar em memória", async () => {
-=======
-  it("abre a ficha lateral com processos vinculados e link para /processos", async () => {
-    await renderClientesPage();
-
-    fireEvent.click(screen.getByRole("button", { name: "Ver ficha de Maria Aparecida Silva" }));
-
-    expect(screen.getByText(/1002345-67\.2026\.8\.26\.0100/u)).toBeInTheDocument();
-    const link = screen.getByRole("link", { name: /Ver processos do cliente/u });
-    expect(link).toHaveAttribute("href", "/processos?cliente=cli-maria-silva");
-  });
-
-  it("permite cadastrar e editar cliente em memória com aviso de simulação", async () => {
->>>>>>> feat/estrutura-e-telas-front
     await renderClientesPage();
 
     fireEvent.click(screen.getByRole("button", { name: /Novo cliente/u }));
@@ -97,7 +83,6 @@ describe("Tela de Clientes (/clientes)", () => {
     ).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Nome completo ou razão social"), {
-<<<<<<< HEAD
       target: { value: "Empresa Alfa Fictícia Ltda" },
     });
     fireEvent.change(screen.getByLabelText("E-mail"), {
@@ -149,18 +134,5 @@ describe("Tela de Clientes (/clientes)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Ver ficha de Comercial Cerrado Ltda" }));
     expect(screen.getByText(/IE 29\.012\.345-6/u)).toBeInTheDocument();
     expect(screen.getByText(/Estado civil: Não aplicável/u)).toBeInTheDocument();
-=======
-      target: { value: "Juliana Ferreira Lima" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Cadastrar em memória" }));
-    expect(screen.getAllByText("Juliana Ferreira Lima").length).toBeGreaterThan(0);
-
-    fireEvent.click(screen.getByRole("button", { name: /Editar cadastro/u }));
-    fireEvent.change(screen.getByLabelText("Nome completo ou razão social"), {
-      target: { value: "Juliana Ferreira Atualizada" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
-    expect(screen.getAllByText("Juliana Ferreira Atualizada").length).toBeGreaterThan(0);
->>>>>>> feat/estrutura-e-telas-front
   });
 });

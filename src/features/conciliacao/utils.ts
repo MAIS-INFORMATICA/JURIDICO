@@ -1,5 +1,4 @@
 import type {
-<<<<<<< HEAD
   AgreementFinancialBreakdown,
   AgreementRecord,
   ConciliacaoFilters,
@@ -7,41 +6,6 @@ import type {
 } from "@/features/conciliacao/types";
 import type { MetricStripItem } from "@/features/shared/components/metric-strip";
 import type { DemoOfficeId } from "@/features/shared/types";
-=======
-  AgreementRecord,
-  ConciliacaoFilters,
-  ConciliacaoStatus,
-  NewProposalInput,
-  ProposalAuthor,
-  ProposalRound,
-} from "@/features/conciliacao/types";
-import type { MetricStripItem } from "@/features/shared/components/metric-strip";
-import type { AreaJuridica, DemoOfficeId } from "@/features/shared/types";
-
-export const CONCILIACAO_AREAS: ReadonlyArray<AreaJuridica> = [
-  "Direito bancário",
-  "Direito previdenciário",
-];
-
-export const CONCILIACAO_STATUSES: ReadonlyArray<ConciliacaoStatus> = [
-  "Em negociação",
-  "Proposta enviada",
-  "Acordo homologado",
-  "Sem acordo",
-];
-
-export const PROPOSAL_AUTHORS: ReadonlyArray<ProposalAuthor> = [
-  "Escritório",
-  "Parte contrária",
-  "Conciliador",
-];
-
-export const DEFAULT_CONCILIACAO_FILTERS: ConciliacaoFilters = {
-  query: "",
-  area: "todas",
-  status: "todos",
-};
->>>>>>> feat/estrutura-e-telas-front
 
 const CURRENCY_BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -49,7 +13,6 @@ export function formatConciliacaoCurrency(value: number): string {
   return CURRENCY_BRL.format(value);
 }
 
-<<<<<<< HEAD
 export function calculateAgreementBreakdown(
   claimedAmount: number,
   currentOfferAmount: number,
@@ -92,32 +55,6 @@ export function simulateAgreementInstallment(
     attorneyFeesAmount,
     clientNetAmount,
   };
-=======
-export function appendProposalInMemory(
-  agreements: ReadonlyArray<AgreementRecord>,
-  agreementId: string,
-  input: NewProposalInput,
-): Array<AgreementRecord> {
-  const newRound: ProposalRound = {
-    id: `rnd-mem-${Date.now()}`,
-    dateLabel: "Agora (em memória)",
-    author: input.author,
-    amount: input.amount,
-    notes: input.notes,
-    resultingStatus: input.resultingStatus,
-  };
-  return agreements.map((item) => {
-    if (item.id !== agreementId) {
-      return item;
-    }
-    return {
-      ...item,
-      status: input.resultingStatus,
-      currentOfferAmount: input.amount,
-      history: [...item.history, newRound],
-    };
-  });
->>>>>>> feat/estrutura-e-telas-front
 }
 
 export function filterAgreements(

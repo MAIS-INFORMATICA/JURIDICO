@@ -1,25 +1,15 @@
-<<<<<<< HEAD
 import { Download, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { ReactElement } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { downloadClientsCsv } from "@/features/clientes/client-csv";
-=======
-import { Plus } from "lucide-react";
-import { useMemo, useState } from "react";
-import type { ReactElement } from "react";
-import { Button } from "@/components/ui/button";
->>>>>>> feat/estrutura-e-telas-front
 import {
   EMPTY_CLIENT_FILTERS,
   buildClientMetrics,
   createClientFromForm,
   matchesClientFilters,
-<<<<<<< HEAD
   toggleClientChecklistItem,
-=======
->>>>>>> feat/estrutura-e-telas-front
 } from "@/features/clientes/client-helpers";
 import { ClientContent } from "@/features/clientes/components/client-content";
 import { ClientDetailSheet } from "@/features/clientes/components/client-detail-sheet";
@@ -63,17 +53,13 @@ export function ClientesPage(): ReactElement {
       );
       setFormOpen(false);
       setEditingClient(undefined);
-<<<<<<< HEAD
       toast.success(`Cadastro de ${values.name} atualizado em memória.`);
-=======
->>>>>>> feat/estrutura-e-telas-front
       return;
     }
     const created = createClientFromForm(values, officeId, clients.length + 1);
     setClients((current) => [created, ...current]);
     setFormOpen(false);
     setSelectedClientId(created.id);
-<<<<<<< HEAD
     toast.success(`Cliente ${created.name} cadastrado em memória.`);
   }
 
@@ -94,19 +80,12 @@ export function ClientesPage(): ReactElement {
     toast.success(`${filteredClients.length} cliente(s) exportado(s) em CSV (simulação local).`);
   }
 
-  function handleToggleDocument(clientId: string, docId: string): void {
-    setClients((current) => toggleClientChecklistItem(current, clientId, docId));
-=======
->>>>>>> feat/estrutura-e-telas-front
-  }
-
   return (
     <div className="pb-12">
       <PageHeader
         title="Clientes"
         subtitle={`${office.name} · ${office.city} · Carteira demonstrativa`}
         actions={
-<<<<<<< HEAD
           <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"
@@ -122,12 +101,6 @@ export function ClientesPage(): ReactElement {
               Novo cliente
             </Button>
           </div>
-=======
-          <Button type="button" onClick={() => { setEditingClient(undefined); setFormOpen(true); }}>
-            <Plus size={15} />
-            Novo cliente
-          </Button>
->>>>>>> feat/estrutura-e-telas-front
         }
       />
       <DemoBanner
@@ -154,10 +127,7 @@ export function ClientesPage(): ReactElement {
         client={selectedClient}
         onClose={() => { setSelectedClientId(undefined); }}
         onEdit={(client) => { setEditingClient(client); setFormOpen(true); }}
-<<<<<<< HEAD
         onToggleDocument={handleToggleDocument}
-=======
->>>>>>> feat/estrutura-e-telas-front
       />
       <ClientFormDialog
         open={formOpen}

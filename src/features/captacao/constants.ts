@@ -2,11 +2,8 @@ import type {
   CaptacaoCanal,
   CaptacaoEtapa,
   CaptacaoFilters,
-<<<<<<< HEAD
   CaptacaoHonorarioModelo,
   CaptacaoUrgencia,
-=======
->>>>>>> feat/estrutura-e-telas-front
 } from "@/features/captacao/types";
 import type { AreaJuridica } from "@/features/shared/types";
 
@@ -29,7 +26,6 @@ export const CAPTACAO_ETAPAS: ReadonlyArray<CaptacaoEtapa> = [
   "Convertido",
 ];
 
-<<<<<<< HEAD
 export const CAPTACAO_URGENCIAS: ReadonlyArray<CaptacaoUrgencia> = ["Alta", "Média", "Baixa"];
 
 export const CAPTACAO_FEE_MODELS: ReadonlyArray<CaptacaoHonorarioModelo> = [
@@ -38,14 +34,11 @@ export const CAPTACAO_FEE_MODELS: ReadonlyArray<CaptacaoHonorarioModelo> = [
   "Misto",
 ];
 
-=======
->>>>>>> feat/estrutura-e-telas-front
 export const DEFAULT_CAPTACAO_FILTERS: CaptacaoFilters = {
   query: "",
   area: "todas",
   channel: "todos",
   stage: "todas",
-<<<<<<< HEAD
   urgency: "todas",
 };
 
@@ -63,6 +56,4 @@ export const URGENCY_BADGE_VARIANTS: Record<
   Alta: "destructive",
   Média: "default",
   Baixa: "outline",
-=======
->>>>>>> feat/estrutura-e-telas-front
 };
