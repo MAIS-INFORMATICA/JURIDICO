@@ -34,18 +34,13 @@ jobs:
         run: docker run --rm jurisflow-front-verify sh -c "bun --version && node --version"
 
       - name: Run lint in container
+        timeout-minutes: 8
         run: |
           docker run --rm jurisflow-front-verify sh -c '
-            T=node_modules/@oxlint-tsgolint/linux-x64
-            ls -la $T; timeout 10 $T/tsgolint --version 2>&1 | head -3; echo "tsgolint exit=$?"
-            echo "--- P: oxlint bg + proc dump"
-            node node_modules/oxlint/bin/oxlint > /tmp/ox.log 2>&1 &
-            sleep 20
-            for p in /proc/[0-9]*; do printf "%s %s | " "$(basename $p)" "$(cat $p/stat 2>/dev/null | cut -d" " -f3)"; tr "\0" " " < $p/cmdline 2>/dev/null | cut -c1-160; echo; done
-            echo "--- ox.log"; tail -20 /tmp/ox.log
-            echo "--- Q: threads=1 timings"; timeout 30 node node_modules/oxlint/bin/oxlint --threads=1 -f stylish 2>&1 | tail -5
+            ls -a /app | head -40
+            find /app -path /app/node_modules -prune -o -type f -print | wc -l
+            S=$(date +%s); timeout 400 node node_modules/oxlint/bin/oxlint 2>&1 | tail -8; echo "oxlint secs=$(( $(date +%s) - S ))"
           ' || true
-
       - name: Run typecheck in container
         run: docker run --rm jurisflow-front-verify bunx tsc --noEmit
 
