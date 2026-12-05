@@ -1,8 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Pencil, UsersRound } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -10,12 +7,12 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { LeadDetailActions } from "@/features/captacao/components/lead-detail-actions";
 import { LeadDetailChecklist } from "@/features/captacao/components/lead-detail-checklist";
 import { LeadDetailInfo } from "@/features/captacao/components/lead-detail-info";
 import { LeadDetailNotes } from "@/features/captacao/components/lead-detail-notes";
 import { LeadStageSelect } from "@/features/captacao/components/lead-stage-select";
 import type { CaptacaoEtapa, LeadCaptacao } from "@/features/captacao/types";
-import { getNextCaptacaoStage } from "@/features/captacao/utils";
 
 export interface LeadDetailSheetProps {
   readonly lead: LeadCaptacao | undefined;
@@ -27,6 +24,9 @@ export interface LeadDetailSheetProps {
   readonly onAddChecklistItem: (leadId: string, label: string) => void;
   readonly onAddNote: (leadId: string, text: string, author: string) => void;
   readonly onEditLead: (lead: LeadCaptacao) => void;
+  readonly onConvertToClient: (lead: LeadCaptacao) => void;
+  readonly onDuplicateLead: (lead: LeadCaptacao) => void;
+  readonly onArchiveLead: (lead: LeadCaptacao) => void;
 }
 
 export function LeadDetailSheet({
@@ -39,9 +39,10 @@ export function LeadDetailSheet({
   onAddChecklistItem,
   onAddNote,
   onEditLead,
+  onConvertToClient,
+  onDuplicateLead,
+  onArchiveLead,
 }: LeadDetailSheetProps): ReactElement {
-  const nextStage = lead === undefined ? null : getNextCaptacaoStage(lead.stage);
-
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="overflow-y-auto sm:max-w-lg">
@@ -79,38 +80,14 @@ export function LeadDetailSheet({
                 notesHistory={lead.notesHistory}
                 onAddNote={onAddNote}
               />
-
-              <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    onEditLead(lead);
-                  }}
-                >
-                  <Pencil size={14} />
-                  Editar captação
-                </Button>
-                {nextStage !== null && (
-                  <Button
-                    type="button"
-                    size="sm"
-                    onClick={() => {
-                      onAdvanceStage(lead.id);
-                    }}
-                  >
-                    {`Avançar para ${nextStage}`}
-                    <ArrowRight size={14} />
-                  </Button>
-                )}
-                <Button asChild variant="outline" size="sm">
-                  <Link to="/clientes">
-                    <UsersRound size={14} />
-                    Abrir clientes
-                  </Link>
-                </Button>
-              </div>
+              <LeadDetailActions
+                lead={lead}
+                onEditLead={onEditLead}
+                onAdvanceStage={onAdvanceStage}
+                onConvertToClient={onConvertToClient}
+                onDuplicateLead={onDuplicateLead}
+                onArchiveLead={onArchiveLead}
+              />
             </div>
           </>
         )}

@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { RecoveryIndicator } from "@/features/conciliacao/components/recovery-indicator";
 import type { AgreementRecord, ConciliacaoStatus } from "@/features/conciliacao/types";
 import { formatConciliacaoCurrency } from "@/features/conciliacao/utils";
 
@@ -40,6 +41,11 @@ export function AgreementMobileCards({
               {formatConciliacaoCurrency(item.currentOfferAmount)}
             </span>
           </div>
+
+          <RecoveryIndicator
+            claimedAmount={item.claimedAmount}
+            currentOfferAmount={item.currentOfferAmount}
+          />
 
           <div className="flex items-center gap-2 pt-1">
             <Button

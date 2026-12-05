@@ -41,3 +41,19 @@ export const DEFAULT_CAPTACAO_FILTERS: CaptacaoFilters = {
   stage: "todas",
   urgency: "todas",
 };
+
+export const STAGE_BADGE_VARIANTS: Record<CaptacaoEtapa, "default" | "secondary" | "outline"> = {
+  "Novo contato": "outline",
+  Triagem: "secondary",
+  Proposta: "default",
+  Convertido: "secondary",
+};
+
+export const URGENCY_BADGE_VARIANTS: Record<
+  CaptacaoUrgencia,
+  "destructive" | "default" | "outline"
+> = {
+  Alta: "destructive",
+  Média: "default",
+  Baixa: "outline",
+};

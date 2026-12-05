@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AgreementMobileCards } from "@/features/conciliacao/components/agreement-mobile-cards";
+import { RecoveryIndicator } from "@/features/conciliacao/components/recovery-indicator";
 import type { AgreementRecord, ConciliacaoStatus } from "@/features/conciliacao/types";
 import { formatConciliacaoCurrency } from "@/features/conciliacao/utils";
 
@@ -46,6 +47,7 @@ export function AgreementList({
               <TableHead>Área</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">Oferta atual</TableHead>
+              <TableHead className="w-36">Recuperação</TableHead>
               <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -63,6 +65,12 @@ export function AgreementList({
                 </TableCell>
                 <TableCell className="text-right font-semibold">
                   {formatConciliacaoCurrency(item.currentOfferAmount)}
+                </TableCell>
+                <TableCell>
+                  <RecoveryIndicator
+                    claimedAmount={item.claimedAmount}
+                    currentOfferAmount={item.currentOfferAmount}
+                  />
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="inline-flex items-center gap-1.5">

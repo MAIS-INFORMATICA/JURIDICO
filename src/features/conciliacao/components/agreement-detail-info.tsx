@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { RecoveryIndicator } from "@/features/conciliacao/components/recovery-indicator";
 import type { AgreementRecord } from "@/features/conciliacao/types";
 import {
   calculateAgreementBreakdown,
@@ -25,6 +26,13 @@ export function AgreementDetailInfo({ agreement }: AgreementDetailInfoProps): Re
           <p className="mt-0.5 text-sm font-bold text-primary">
             {formatRecoveryPercent(breakdown.recoveryPercent)}
           </p>
+          <div className="mt-1.5">
+            <RecoveryIndicator
+              claimedAmount={agreement.claimedAmount}
+              currentOfferAmount={agreement.currentOfferAmount}
+              showText={false}
+            />
+          </div>
         </div>
         <div>
           <span className="text-muted-foreground">Líquido ao cliente</span>

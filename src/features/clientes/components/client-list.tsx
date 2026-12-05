@@ -10,6 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ClientCards } from "@/features/clientes/components/client-cards";
+import { ClientCompletenessIndicator } from "@/features/clientes/components/client-completeness-indicator";
 import {
   ClientPowerOfAttorneyBadge,
   ClientStatusBadge,
@@ -37,6 +38,7 @@ export function ClientList({
               <TableHead className="text-xs">Documento</TableHead>
               <TableHead className="text-xs">Área</TableHead>
               <TableHead className="text-xs">Status / Procuração</TableHead>
+              <TableHead className="text-xs">Completude</TableHead>
               <TableHead className="text-xs">Responsável</TableHead>
               <TableHead className="text-xs">Processos</TableHead>
               <TableHead className="pr-5 text-right text-xs">Ações</TableHead>
@@ -66,6 +68,9 @@ export function ClientList({
                     <ClientStatusBadge status={client.status} />
                     <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
                   </div>
+                </TableCell>
+                <TableCell>
+                  <ClientCompletenessIndicator client={client} variant="compact" />
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">{client.responsible}</TableCell>
                 <TableCell className="text-xs font-medium">

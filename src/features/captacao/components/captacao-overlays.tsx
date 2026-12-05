@@ -1,4 +1,5 @@
 import type { Dispatch, ReactElement, SetStateAction } from "react";
+import { toast } from "sonner";
 import { LeadDetailSheet } from "@/features/captacao/components/lead-detail-sheet";
 import { LeadFormDialog } from "@/features/captacao/components/lead-form-dialog";
 import {
@@ -8,6 +9,11 @@ import {
   setLeadStageInMemory,
   toggleLeadChecklistInMemory,
 } from "@/features/captacao/lead-mutations";
+import {
+  archiveLeadInMemory,
+  buildDuplicatedLeadInMemory,
+  convertLeadToClientInMemory,
+} from "@/features/captacao/lead-quick-actions";
 import type { LeadCaptacao, LeadFormValues } from "@/features/captacao/types";
 import type { AreaJuridica } from "@/features/shared/types";
 
@@ -18,6 +24,7 @@ export interface CaptacaoOverlaysProps {
   readonly defaultResponsible: string;
   readonly defaultArea: AreaJuridica;
   readonly setLeads: Dispatch<SetStateAction<ReadonlyArray<LeadCaptacao>>>;
+  readonly onSelectLeadId: (leadId: string | null) => void;
   readonly onCloseDetail: () => void;
   readonly onEditLead: (lead: LeadCaptacao) => void;
   readonly onDialogOpenChange: (open: boolean) => void;
@@ -31,6 +38,7 @@ export function CaptacaoOverlays({
   defaultResponsible,
   defaultArea,
   setLeads,
+  onSelectLeadId,
   onCloseDetail,
   onEditLead,
   onDialogOpenChange,
@@ -62,6 +70,23 @@ export function CaptacaoOverlays({
           setLeads((current) => addLeadNoteInMemory(current, leadId, text, author));
         }}
         onEditLead={onEditLead}
+        onConvertToClient={(lead) => {
+          setLeads((current) => convertLeadToClientInMemory(current, lead.id));
+          toast.success(
+            `${lead.name} convertido em cliente (simulação em memória, sem persistência).`,
+          );
+        }}
+        onDuplicateLead={(lead) => {
+          const duplicatedLead = buildDuplicatedLeadInMemory(lead);
+          setLeads((current) => [duplicatedLead, ...current]);
+          onSelectLeadId(duplicatedLead.id);
+          toast.success(`Cópia "${duplicatedLead.name}" criada em memória para edição.`);
+        }}
+        onArchiveLead={(lead) => {
+          setLeads((current) => archiveLeadInMemory(current, lead.id));
+          onCloseDetail();
+          toast.info(`Captação "${lead.name}" arquivada da lista ativa em memória.`);
+        }}
       />
       <LeadFormDialog
         open={isDialogOpen}

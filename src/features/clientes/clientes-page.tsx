@@ -1,7 +1,9 @@
-import { Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { ReactElement } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { downloadClientsCsv } from "@/features/clientes/client-csv";
 import {
   EMPTY_CLIENT_FILTERS,
   buildClientMetrics,
@@ -51,16 +53,31 @@ export function ClientesPage(): ReactElement {
       );
       setFormOpen(false);
       setEditingClient(undefined);
+      toast.success(`Cadastro de ${values.name} atualizado em memória.`);
       return;
     }
     const created = createClientFromForm(values, officeId, clients.length + 1);
     setClients((current) => [created, ...current]);
     setFormOpen(false);
     setSelectedClientId(created.id);
+    toast.success(`Cliente ${created.name} cadastrado em memória.`);
   }
 
   function handleToggleDocument(clientId: string, docId: string): void {
+    const targetClient = clients.find((item) => item.id === clientId);
+    const targetDoc = targetClient?.documentsChecklist.find((doc) => doc.id === docId);
     setClients((current) => toggleClientChecklistItem(current, clientId, docId));
+    if (targetDoc !== undefined) {
+      const nextStatusLabel = targetDoc.checked ? "marcado como pendente" : "conferido";
+      toast.success(`${targetDoc.label} ${nextStatusLabel} em memória.`);
+      return;
+    }
+    toast.success("Checklist documental atualizado em memória.");
+  }
+
+  function handleExportCsv(): void {
+    downloadClientsCsv(filteredClients, officeId);
+    toast.success(`${filteredClients.length} cliente(s) exportado(s) em CSV (simulação local).`);
   }
 
   return (
@@ -69,10 +86,21 @@ export function ClientesPage(): ReactElement {
         title="Clientes"
         subtitle={`${office.name} · ${office.city} · Carteira demonstrativa`}
         actions={
-          <Button type="button" onClick={() => { setEditingClient(undefined); setFormOpen(true); }}>
-            <Plus size={15} />
-            Novo cliente
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={filteredClients.length === 0}
+              onClick={handleExportCsv}
+            >
+              <Download size={15} />
+              Exportar CSV (fictício)
+            </Button>
+            <Button type="button" onClick={() => { setEditingClient(undefined); setFormOpen(true); }}>
+              <Plus size={15} />
+              Novo cliente
+            </Button>
+          </div>
         }
       />
       <DemoBanner
