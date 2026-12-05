@@ -44,7 +44,7 @@ bun run build
 
 ## Execução em contêiner individual (Docker)
 
-O projeto possui configuração isolada (`Dockerfile` baseado em `node:22.14.0-slim` Debian `glibc` com Bun `1.4.2` pinado, usuário non-root `jurisflow` e `bunfig.toml`, `docker-compose.yml` com serviço `jurisflow-frontend` sem `container_name` fixo para isolamento por checkout e publicação restrita a `127.0.0.1:${JURISFLOW_PORT:-5173}`, sem segredos e sem montagem do Docker socket).
+O projeto possui configuração isolada (`Dockerfile` baseado em `node:22.23.5-slim` Debian `glibc` com Bun `1.4.2` pinado, usuário non-root `jurisflow` e `bunfig.toml`, `docker-compose.yml` com serviço `jurisflow-frontend` sem `container_name` fixo para isolamento por checkout e publicação restrita a `127.0.0.1:${JURISFLOW_PORT:-5173}`, sem segredos e sem montagem do Docker socket).
 
 ```sh
 # Preparar a imagem do contêiner
