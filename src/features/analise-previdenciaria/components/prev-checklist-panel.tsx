@@ -44,12 +44,12 @@ export function PrevChecklistPanel({
 
   return (
     <div className="space-y-3 rounded-lg border p-3.5">
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="flex items-center gap-1.5 font-semibold text-foreground">
-          <ClipboardCheck size={14} />
-          Checklist documental (memória local)
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="flex min-w-0 items-center gap-1.5 font-semibold text-foreground">
+          <ClipboardCheck size={14} className="shrink-0" />
+          <span className="min-w-0 break-words">Checklist documental (memória local)</span>
         </span>
-        <span className="font-medium text-muted-foreground">
+        <span className="font-medium text-muted-foreground tabular-nums">
           {progress.completed} de {progress.total} ({progress.percentage}%)
         </span>
       </div>
@@ -61,21 +61,24 @@ export function PrevChecklistPanel({
             <label
               key={doc.id}
               htmlFor={checkboxId}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-md border px-3 py-2 text-xs hover:bg-muted/40"
+              className="flex cursor-pointer flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 text-xs hover:bg-muted/40 sm:flex-nowrap sm:gap-3"
             >
-              <span className="flex items-center gap-2.5">
+              <span className="flex min-w-0 flex-1 items-start gap-2.5">
                 <Checkbox
                   id={checkboxId}
                   checked={doc.checked}
+                  className="mt-0.5 shrink-0"
                   onCheckedChange={() => {
                     onToggleItem(analysisId, doc.id);
                   }}
                 />
-                <span className={doc.checked ? "line-through text-muted-foreground" : ""}>
+                <span
+                  className={`min-w-0 break-words ${doc.checked ? "line-through text-muted-foreground" : ""}`}
+                >
                   {doc.label}
                 </span>
               </span>
-              <span className="text-[10px] text-muted-foreground">
+              <span className="shrink-0 text-[10px] text-muted-foreground">
                 {doc.required ? "Obrigatório" : "Complementar"}
               </span>
             </label>
@@ -86,17 +89,18 @@ export function PrevChecklistPanel({
       <div className="space-y-2 border-t pt-2.5 text-xs">
         <form onSubmit={handleAddDoc} className="space-y-2">
           <Label htmlFor="prev-new-doc">Adicionar documento personalizado</Label>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <Input
               id="prev-new-doc"
               value={newDocLabel}
+              className="w-full min-w-0 flex-1"
               onChange={(event) => {
                 setNewDocLabel(event.target.value);
                 setDocError("");
               }}
               placeholder="Ex.: Perfil Profissiográfico complementar"
             />
-            <Button type="submit" size="sm" variant="outline">
+            <Button type="submit" size="sm" variant="outline" className="w-full shrink-0 sm:w-auto">
               <Plus size={14} />
               Adicionar
             </Button>

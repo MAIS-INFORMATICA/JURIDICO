@@ -35,7 +35,7 @@ export function PrevBenefitFields({
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <Label>Espécie do benefício</Label>
           <Select
             value={values.species}
@@ -46,7 +46,7 @@ export function PrevBenefitFields({
               }
             }}
           >
-            <SelectTrigger aria-label="Espécie do benefício">
+            <SelectTrigger aria-label="Espécie do benefício" className="w-full min-w-0">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -59,7 +59,7 @@ export function PrevBenefitFields({
           </Select>
         </div>
 
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <Label>Status da análise</Label>
           <Select
             value={values.status}
@@ -70,7 +70,7 @@ export function PrevBenefitFields({
               }
             }}
           >
-            <SelectTrigger aria-label="Status da análise">
+            <SelectTrigger aria-label="Status da análise" className="w-full min-w-0">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -84,34 +84,37 @@ export function PrevBenefitFields({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+        <div className="min-w-0 space-y-1">
           <Label htmlFor="prev-der">DER simulada</Label>
           <Input
             id="prev-der"
             value={values.simulatedDer}
+            className="w-full min-w-0 tabular-nums"
             onChange={(event) => {
               onFieldChange("simulatedDer", event.target.value);
             }}
             placeholder="DD/MM/AAAA"
           />
         </div>
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <Label htmlFor="prev-dib">DIB estimada</Label>
           <Input
             id="prev-dib"
             value={values.dibSimulated}
+            className="w-full min-w-0 tabular-nums"
             onChange={(event) => {
               onFieldChange("dibSimulated", event.target.value);
             }}
             placeholder="DD/MM/AAAA"
           />
         </div>
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1 sm:col-span-2 md:col-span-1">
           <Label htmlFor="prev-special">Tempo especial</Label>
           <Input
             id="prev-special"
             value={values.specialActivityTime}
+            className="w-full min-w-0"
             onChange={(event) => {
               onFieldChange("specialActivityTime", event.target.value);
             }}

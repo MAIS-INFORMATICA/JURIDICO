@@ -50,9 +50,9 @@ export function ContractFilters({
   return (
     <section
       aria-label="Filtros de análise contratual"
-      className="dashboard-card mb-5 flex flex-col gap-3 p-4 lg:flex-row lg:items-center"
+      className="dashboard-card mb-5 flex flex-col gap-3 p-3 sm:p-4 lg:flex-row lg:items-center"
     >
-      <div className="relative flex-1">
+      <div className="relative w-full min-w-0 flex-1">
         <Search
           size={15}
           className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
@@ -64,11 +64,11 @@ export function ContractFilters({
             onSearchChange(event.target.value);
           }}
           placeholder="Buscar por cliente, banco ou código do contrato..."
-          className="pl-9"
+          className="w-full min-w-0 pl-9"
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <Select
           value={riskFilter}
           onValueChange={(value) => {
@@ -78,7 +78,7 @@ export function ContractFilters({
             }
           }}
         >
-          <SelectTrigger aria-label="Filtrar por risco" className="w-[155px]">
+          <SelectTrigger aria-label="Filtrar por risco" className="w-full min-w-0 sm:w-[165px]">
             <SelectValue placeholder="Risco" />
           </SelectTrigger>
           <SelectContent>
@@ -100,7 +100,10 @@ export function ContractFilters({
             }
           }}
         >
-          <SelectTrigger aria-label="Filtrar por modalidade" className="w-[185px]">
+          <SelectTrigger
+            aria-label="Filtrar por modalidade"
+            className="w-full min-w-0 sm:w-[195px]"
+          >
             <SelectValue placeholder="Modalidade" />
           </SelectTrigger>
           <SelectContent>
@@ -114,7 +117,13 @@ export function ContractFilters({
         </Select>
 
         {hasActiveFilters && (
-          <Button type="button" variant="ghost" size="sm" onClick={onClearFilters}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="w-full sm:w-auto"
+            onClick={onClearFilters}
+          >
             <X size={14} />
             Limpar
           </Button>

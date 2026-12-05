@@ -28,14 +28,15 @@ export function ContractSimulator({
       className="space-y-3 rounded-lg border bg-card p-3.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-          <Calculator size={14} className="text-gold" />
-          Simulador interativo de revisão contratual
+        <div className="flex min-w-0 items-center gap-2 text-xs font-semibold text-foreground">
+          <Calculator size={14} className="shrink-0 text-gold" />
+          <span className="min-w-0 break-words">Simulador interativo de revisão contratual</span>
         </div>
         <Button
           type="button"
           variant="ghost"
           size="sm"
+          className="w-full sm:w-auto"
           onClick={() => {
             onSimulatedRateChange(analysis.referenceMonthlyRate);
           }}
@@ -45,8 +46,8 @@ export function ContractSimulator({
         </Button>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-[1fr_140px] sm:items-end">
-        <div className="space-y-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_140px] sm:items-end">
+        <div className="min-w-0 space-y-2">
           <Label htmlFor="contract-sim-rate-input" className="text-xs">
             Taxa de referência mensal simulada (% a.m.)
           </Label>
@@ -74,6 +75,7 @@ export function ContractSimulator({
           min="0"
           max="25"
           value={simulatedRate}
+          className="w-full min-w-0 tabular-nums"
           onChange={(event) => {
             const parsed = Number(event.target.value);
             onSimulatedRateChange(Number.isFinite(parsed) && parsed >= 0 ? parsed : 0);
@@ -82,23 +84,29 @@ export function ContractSimulator({
       </div>
 
       <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
-        <div className="rounded-md bg-muted/60 p-2.5">
+        <div className="min-w-0 rounded-md bg-muted/60 p-2.5">
           <span className="block text-[11px] text-muted-foreground">Diferença de juros</span>
-          <strong className="text-gold" data-testid="contract-sim-rate-diff">
+          <strong className="block break-words text-gold tabular-nums" data-testid="contract-sim-rate-diff">
             {diffFormatted}
           </strong>
         </div>
-        <div className="rounded-md bg-muted/60 p-2.5">
+        <div className="min-w-0 rounded-md bg-muted/60 p-2.5">
           <span className="block text-[11px] text-muted-foreground">Economia mensal estimada</span>
-          <strong className="text-foreground" data-testid="contract-sim-monthly-savings">
+          <strong
+            className="block break-words text-foreground tabular-nums"
+            data-testid="contract-sim-monthly-savings"
+          >
             {formatContractBrl(revision.monthlySavingsBrl)}
           </strong>
         </div>
-        <div className="rounded-md bg-muted/60 p-2.5">
+        <div className="min-w-0 rounded-md bg-muted/60 p-2.5">
           <span className="block text-[11px] text-muted-foreground">
             Economia total ({revision.remainingInstallments} parcelas restantes)
           </span>
-          <strong className="text-emerald-700 dark:text-emerald-300" data-testid="contract-sim-total-savings">
+          <strong
+            className="block break-words text-emerald-700 tabular-nums dark:text-emerald-300"
+            data-testid="contract-sim-total-savings"
+          >
             {formatContractBrl(revision.totalRemainingSavingsBrl)}
           </strong>
         </div>
