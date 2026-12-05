@@ -1,13 +1,16 @@
-FROM oven/bun:1.4.2-alpine
+FROM node:22.23.5-slim
 
-RUN addgroup -S jurisflow && adduser -S -G jurisflow jurisflow
+COPY --from=oven/bun:1.4.2-slim /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
+
+RUN groupadd --system jurisflow && useradd --system --gid jurisflow --create-home jurisflow
 
 WORKDIR /app
 RUN chown -R jurisflow:jurisflow /app
 
 USER jurisflow
 
-COPY --chown=jurisflow:jurisflow package.json bun.lock ./
+COPY --chown=jurisflow:jurisflow package.json bun.lock bunfig.toml ./
 RUN bun install --frozen-lockfile
 
 COPY --chown=jurisflow:jurisflow . .

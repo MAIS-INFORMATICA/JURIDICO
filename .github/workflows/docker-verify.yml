@@ -1,0 +1,66 @@
+name: Docker Verify
+
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - ".dockerignore"
+      - ".devcontainer/**"
+      - ".github/workflows/docker-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t jurisflow-front-verify .
+
+      - name: Verify bun.lock unchanged in image
+        run: |
+          docker run --rm jurisflow-front-verify cat /app/bun.lock > /tmp/container-bun.lock
+          diff -u bun.lock /tmp/container-bun.lock
+          rm -f /tmp/container-bun.lock
+
+      - name: Check runtime versions in container
+        run: docker run --rm jurisflow-front-verify sh -c "bun --version && node --version"
+
+      - name: Run lint in container
+        run: docker run --rm jurisflow-front-verify bun run lint
+
+      - name: Run typecheck in container
+        run: docker run --rm jurisflow-front-verify bunx tsc --noEmit
+
+      - name: Run tests in container
+        run: docker run --rm jurisflow-front-verify bun run test -- --pool=threads --no-file-parallelism
+
+      - name: Run build in container
+        run: docker run --rm jurisflow-front-verify bun run build
+
+      - name: Start smoke container on loopback
+        run: docker run -d --name jurisflow-smoke -p 127.0.0.1:5173:5173 jurisflow-front-verify
+
+      - name: Wait for Vite smoke check
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5173/ | grep -q "JurisFlow"; then
+              echo "Smoke check passed on attempt $i"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Smoke check failed; container logs:"
+          docker logs jurisflow-smoke || true
+          exit 1
+
+      - name: Remove smoke container
+        if: always()
+        run: docker rm -f jurisflow-smoke || true
