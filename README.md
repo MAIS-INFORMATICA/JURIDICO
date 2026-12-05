@@ -3,16 +3,6 @@
 > [!IMPORTANT]
 > **Escopo demonstrativo:** este repositório implementa exclusivamente o **front-end** do portal **JurisFlow Escritório** com **dados 100% fictícios em memória**. Não há backend, persistência em servidor, autenticação real ou integração com APIs externas.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8cfb11ca-c19e-41f8-8e51-6d6db32dda30).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Arquitetura e branch de trabalho
 
 - **Fluxo de trabalho:** uma branch e uma PR por entrega, ligadas a uma issue; integração na `main` somente após revisão de Mateus.

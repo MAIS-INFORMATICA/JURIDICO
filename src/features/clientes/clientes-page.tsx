@@ -80,10 +80,6 @@ export function ClientesPage(): ReactElement {
     toast.success(`${filteredClients.length} cliente(s) exportado(s) em CSV (simulação local).`);
   }
 
-  function handleToggleDocument(clientId: string, docId: string): void {
-    setClients((current) => toggleClientChecklistItem(current, clientId, docId));
-  }
-
   return (
     <div className="pb-12">
       <PageHeader
