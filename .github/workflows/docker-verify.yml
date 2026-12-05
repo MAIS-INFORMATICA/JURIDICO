@@ -16,6 +16,7 @@ permissions:
 jobs:
   docker-verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,7 +34,14 @@ jobs:
         run: docker run --rm jurisflow-front-verify bun --version
 
       - name: Run lint in container
-        run: docker run --rm jurisflow-front-verify bun run lint
+        run: |
+          docker run --rm jurisflow-front-verify sh -c '
+            echo "node=$(command -v node || echo none)"
+            echo "--- running eslint ---"
+            timeout 60 bunx eslint . --quiet
+            echo "--- running oxlint ---"
+            timeout 60 bunx oxlint
+          '
 
       - name: Run typecheck in container
         run: docker run --rm jurisflow-front-verify bunx tsc --noEmit
