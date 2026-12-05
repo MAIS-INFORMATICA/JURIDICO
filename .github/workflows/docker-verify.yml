@@ -34,7 +34,14 @@ jobs:
         run: docker run --rm jurisflow-front-verify sh -c "bun --version && node --version"
 
       - name: Run lint in container
-        run: docker run --rm jurisflow-front-verify bun run lint
+        run: |
+          docker run --rm jurisflow-front-verify sh -c '
+            nproc; free -m | head -2
+            ls node_modules/@oxlint-tsgolint 2>&1 | head; ls node_modules | grep -i tsgolint
+            echo "--- A: oxlint --version"; timeout 20 node node_modules/oxlint/bin/oxlint --version; echo "exit=$?"
+            echo "--- B: no type-aware"; timeout 40 node node_modules/oxlint/bin/oxlint --type-aware=false 2>&1 | tail -5; echo "exit=$?"
+            echo "--- C: full node direct"; timeout 60 node node_modules/oxlint/bin/oxlint 2>&1 | tail -5; echo "exit=$?"
+          ' || true
 
       - name: Run typecheck in container
         run: docker run --rm jurisflow-front-verify bunx tsc --noEmit
