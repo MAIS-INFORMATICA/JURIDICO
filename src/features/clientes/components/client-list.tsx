@@ -10,7 +10,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ClientCards } from "@/features/clientes/components/client-cards";
-import { ClientStatusBadge } from "@/features/clientes/components/client-status-badge";
+import {
+  ClientPowerOfAttorneyBadge,
+  ClientStatusBadge,
+} from "@/features/clientes/components/client-status-badge";
 import type { ClientProfile } from "@/features/clientes/types";
 
 export interface ClientListProps {
@@ -33,7 +36,7 @@ export function ClientList({
               <TableHead className="pl-5 text-xs">Cliente</TableHead>
               <TableHead className="text-xs">Documento</TableHead>
               <TableHead className="text-xs">Área</TableHead>
-              <TableHead className="text-xs">Status</TableHead>
+              <TableHead className="text-xs">Status / Procuração</TableHead>
               <TableHead className="text-xs">Responsável</TableHead>
               <TableHead className="text-xs">Processos</TableHead>
               <TableHead className="pr-5 text-right text-xs">Ações</TableHead>
@@ -59,7 +62,10 @@ export function ClientList({
                 </TableCell>
                 <TableCell className="text-xs">{client.area}</TableCell>
                 <TableCell>
-                  <ClientStatusBadge status={client.status} />
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <ClientStatusBadge status={client.status} />
+                    <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
+                  </div>
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">{client.responsible}</TableCell>
                 <TableCell className="text-xs font-medium">

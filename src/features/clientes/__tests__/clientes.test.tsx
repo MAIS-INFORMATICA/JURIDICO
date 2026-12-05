@@ -56,17 +56,25 @@ describe("Tela de Clientes (/clientes)", () => {
     expect(screen.getAllByText("João Carlos de Oliveira").length).toBeGreaterThan(0);
   });
 
-  it("abre a ficha lateral com processos vinculados e link para /processos", async () => {
+  it("exibe ficha jurídica completa e alterna checklist documental em memória", async () => {
     await renderClientesPage();
 
-    fireEvent.click(screen.getByRole("button", { name: "Ver ficha de Maria Aparecida Silva" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ver ficha de Fernanda Costa" }));
 
-    expect(screen.getByText(/1002345-67\.2026\.8\.26\.0100/u)).toBeInTheDocument();
+    expect(screen.getByText(/1007890-34\.2026\.8\.26\.0100/u)).toBeInTheDocument();
+    expect(screen.getByText(/RG 41\.908\.331-X/u)).toBeInTheDocument();
+    expect(screen.getByText(/Checklist documental \(1\/4\)/u)).toBeInTheDocument();
+    expect(screen.getAllByText("Procuração: Pendente").length).toBeGreaterThan(0);
+
+    const residenceCheckbox = screen.getByLabelText(/Comprovante de residência/u);
+    fireEvent.click(residenceCheckbox);
+    expect(screen.getByText(/Checklist documental \(2\/4\)/u)).toBeInTheDocument();
+
     const link = screen.getByRole("link", { name: /Ver processos do cliente/u });
-    expect(link).toHaveAttribute("href", "/processos?cliente=cli-maria-silva");
+    expect(link).toHaveAttribute("href", "/processos?cliente=cli-fernanda-costa");
   });
 
-  it("permite cadastrar e editar cliente em memória com aviso de simulação", async () => {
+  it("expõe email, telefone e novos campos PF/PJ ao cadastrar e editar em memória", async () => {
     await renderClientesPage();
 
     fireEvent.click(screen.getByRole("button", { name: /Novo cliente/u }));
@@ -75,16 +83,56 @@ describe("Tela de Clientes (/clientes)", () => {
     ).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Nome completo ou razão social"), {
-      target: { value: "Juliana Ferreira Lima" },
+      target: { value: "Empresa Alfa Fictícia Ltda" },
     });
+    fireEvent.change(screen.getByLabelText("E-mail"), {
+      target: { value: "juridico.alfa@exemplo.invalid" },
+    });
+    fireEvent.change(screen.getByLabelText("Telefone"), {
+      target: { value: "(11) 3333-4444" },
+    });
+    fireEvent.change(screen.getByLabelText("WhatsApp"), {
+      target: { value: "(11) 98888-7777" },
+    });
+    fireEvent.change(screen.getByLabelText("RG / Inscrição Estadual (sintético)"), {
+      target: { value: "IE 110.220.330.440" },
+    });
+    fireEvent.change(screen.getByLabelText("Profissão / Ramo de atuação"), {
+      target: { value: "Transportes rodoviários" },
+    });
+    fireEvent.change(screen.getByLabelText("Endereço completo (fictício)"), {
+      target: { value: "Av. Paulista Simulada, 1500 · CEP 01310-200" },
+    });
+    fireEvent.change(screen.getByLabelText("Origem do cliente"), {
+      target: { value: "Parceria empresarial" },
+    });
+
     fireEvent.click(screen.getByRole("button", { name: "Cadastrar em memória" }));
-    expect(screen.getAllByText("Juliana Ferreira Lima").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Empresa Alfa Fictícia Ltda").length).toBeGreaterThan(0);
+    expect(screen.getByText("juridico.alfa@exemplo.invalid")).toBeInTheDocument();
+    expect(screen.getByText(/\(11\) 3333-4444/u)).toBeInTheDocument();
+    expect(screen.getByText(/IE 110\.220\.330\.440/u)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Editar cadastro/u }));
     fireEvent.change(screen.getByLabelText("Nome completo ou razão social"), {
-      target: { value: "Juliana Ferreira Atualizada" },
+      target: { value: "Empresa Alfa Atualizada Ltda" },
+    });
+    fireEvent.change(screen.getByLabelText("E-mail"), {
+      target: { value: "contato.alfa@exemplo.invalid" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
-    expect(screen.getAllByText("Juliana Ferreira Atualizada").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Empresa Alfa Atualizada Ltda").length).toBeGreaterThan(0);
+    expect(screen.getByText("contato.alfa@exemplo.invalid")).toBeInTheDocument();
+  }, 15_000);
+
+  it("exibe cliente PJ nas fixtures do segundo escritório (Núcleo Tocantins)", async () => {
+    await renderClientesPage();
+
+    fireEvent.click(screen.getByRole("combobox", { name: "Selecionar escritório fictício" }));
+    fireEvent.click(screen.getByRole("option", { name: /Núcleo Previdenciário Tocantins/u }));
+    expect(screen.getAllByText("Comercial Cerrado Ltda").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Ver ficha de Comercial Cerrado Ltda" }));
+    expect(screen.getByText(/IE 29\.012\.345-6/u)).toBeInTheDocument();
+    expect(screen.getByText(/Estado civil: Não aplicável/u)).toBeInTheDocument();
   });
 });

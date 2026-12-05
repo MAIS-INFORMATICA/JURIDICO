@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Mail, MapPin, Pencil, Phone, Scale, UserCheck } from "lucide-react";
+import { ArrowUpRight, Pencil } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,19 +9,26 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { ClientStatusBadge } from "@/features/clientes/components/client-status-badge";
+import { ClientChecklistPanel } from "@/features/clientes/components/client-checklist-panel";
+import { ClientDetailInfo } from "@/features/clientes/components/client-detail-info";
+import {
+  ClientPowerOfAttorneyBadge,
+  ClientStatusBadge,
+} from "@/features/clientes/components/client-status-badge";
 import type { ClientProfile } from "@/features/clientes/types";
 
 export interface ClientDetailSheetProps {
   readonly client: ClientProfile | undefined;
   readonly onClose: () => void;
   readonly onEdit: (client: ClientProfile) => void;
+  readonly onToggleDocument: (clientId: string, docId: string) => void;
 }
 
 export function ClientDetailSheet({
   client,
   onClose,
   onEdit,
+  onToggleDocument,
 }: ClientDetailSheetProps): ReactElement {
   return (
     <Sheet
@@ -38,6 +45,7 @@ export function ClientDetailSheet({
             <SheetHeader>
               <div className="flex flex-wrap items-center gap-2">
                 <ClientStatusBadge status={client.status} />
+                <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
                 <span className="rounded bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                   {client.personType}
                 </span>
@@ -48,28 +56,14 @@ export function ClientDetailSheet({
               </SheetDescription>
             </SheetHeader>
 
-            <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-muted/30 p-4 text-xs">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Mail size={14} className="shrink-0 text-primary" />
-                <span>{client.email}</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Phone size={14} className="shrink-0 text-primary" />
-                <span>{client.phone}</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <MapPin size={14} className="shrink-0 text-primary" />
-                <span>{client.city}</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Scale size={14} className="shrink-0 text-primary" />
-                <span>Área predominante: {client.area}</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <UserCheck size={14} className="shrink-0 text-primary" />
-                <span>Responsável: {client.responsible}</span>
-              </div>
-            </div>
+            <ClientDetailInfo client={client} />
+
+            <ClientChecklistPanel
+              clientId={client.id}
+              powerOfAttorneyStatus={client.powerOfAttorneyStatus}
+              checklist={client.documentsChecklist}
+              onToggleDocument={onToggleDocument}
+            />
 
             <div className="space-y-2">
               <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
