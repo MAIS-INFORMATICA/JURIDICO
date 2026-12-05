@@ -1,9 +1,11 @@
-import { FileCheck2, Plus } from "lucide-react";
+import { Download, FileCheck2, Plus } from "lucide-react";
 import type { ReactElement } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PrevFilters } from "@/features/analise-previdenciaria/components/prev-filters";
 import { PrevList } from "@/features/analise-previdenciaria/components/prev-list";
 import { PrevOverlays } from "@/features/analise-previdenciaria/components/prev-overlays";
+import { exportPrevCsv } from "@/features/analise-previdenciaria/prev-export";
 import { usePrevScreen } from "@/features/analise-previdenciaria/use-prev-screen";
 import { DemoBanner } from "@/features/shared/components/demo-banner";
 import { MetricStrip } from "@/features/shared/components/metric-strip";
@@ -13,16 +15,39 @@ import { ScreenState } from "@/features/shared/components/screen-state";
 export function AnalisePrevidenciariaPage(): ReactElement {
   const screenState = usePrevScreen();
 
+  function handleExportCsv(): void {
+    const exported = exportPrevCsv(screenState.filteredItems);
+    if (exported) {
+      toast.success(
+        `CSV fictício exportado (${screenState.filteredItems.length} análises filtradas).`,
+      );
+      return;
+    }
+    toast.error("Não foi possível exportar o CSV fictício.");
+  }
+
   return (
     <div>
       <PageHeader
         title="Análise Previdenciária"
         subtitle="Simulação visual de tempo de contribuição, checklist documental e regras em memória."
         actions={
-          <Button type="button" size="sm" onClick={screenState.openCreateForm}>
-            <Plus size={15} />
-            Nova análise
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={screenState.filteredItems.length === 0}
+              onClick={handleExportCsv}
+            >
+              <Download size={15} />
+              Exportar CSV (fictício)
+            </Button>
+            <Button type="button" size="sm" onClick={screenState.openCreateForm}>
+              <Plus size={15} />
+              Nova análise
+            </Button>
+          </div>
         }
       />
       <DemoBanner

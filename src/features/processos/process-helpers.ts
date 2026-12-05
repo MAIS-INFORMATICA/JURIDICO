@@ -47,8 +47,14 @@ export function matchesProcessFilters(
 
 export function buildProcessMetrics(processes: ReadonlyArray<LegalProcess>): Array<MetricStripItem> {
   const activeCount = processes.filter((item) => item.status === "Em andamento").length;
-  const fatalDeadlines = processes.reduce(
-    (sum, item) => sum + item.deadlines.filter((deadline) => deadline.fatal).length,
+  const fatalPending = processes.reduce(
+    (sum, item) =>
+      sum +
+      item.deadlines.filter((deadline) => deadline.fatal && deadline.completed !== true).length,
+    0,
+  );
+  const completedCount = processes.reduce(
+    (sum, item) => sum + item.deadlines.filter((deadline) => deadline.completed === true).length,
     0,
   );
   const closedCount = processes.filter(
@@ -57,7 +63,13 @@ export function buildProcessMetrics(processes: ReadonlyArray<LegalProcess>): Arr
   return [
     { id: "total", label: "Processos no acervo", value: String(processes.length), hint: "Base 100% fictícia" },
     { id: "active", label: "Em andamento", value: String(activeCount), tone: "success" },
-    { id: "deadlines", label: "Prazos fatais vinculados", value: String(fatalDeadlines), tone: "danger" },
+    {
+      id: "deadlines",
+      label: "Prazos fatais pendentes",
+      value: String(fatalPending),
+      hint: `${completedCount} prazo(s) cumprido(s)`,
+      tone: "danger",
+    },
     { id: "closed", label: "Sentenciados / Finalizados", value: String(closedCount), tone: "gold" },
   ];
 }

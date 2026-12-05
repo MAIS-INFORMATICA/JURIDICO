@@ -22,6 +22,20 @@ export interface LinkedDeadline {
   readonly time: string;
   readonly description: string;
   readonly fatal: boolean;
+  readonly completed?: boolean | undefined;
+}
+
+export type ProcessViewMode = "processos" | "agenda";
+
+export type DeadlineAgendaFilter = "all" | "fatal" | "pending" | "completed";
+
+export interface ConsolidatedDeadline {
+  readonly processId: string;
+  readonly cnjNumber: string;
+  readonly clientName: string;
+  readonly subject: string;
+  readonly responsible: string;
+  readonly deadline: LinkedDeadline;
 }
 
 export interface NewDeadlineInput {

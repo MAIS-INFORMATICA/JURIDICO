@@ -1,3 +1,4 @@
+import { Copy } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,9 +11,14 @@ import type { LegalProcess } from "@/features/processos/types";
 export interface ProcessCardsProps {
   readonly processes: ReadonlyArray<LegalProcess>;
   readonly onSelectProcess: (process: LegalProcess) => void;
+  readonly onCopyCnj: (cnjNumber: string) => void;
 }
 
-export function ProcessCards({ processes, onSelectProcess }: ProcessCardsProps): ReactElement {
+export function ProcessCards({
+  processes,
+  onSelectProcess,
+  onCopyCnj,
+}: ProcessCardsProps): ReactElement {
   return (
     <div className="grid grid-cols-1 gap-3 md:hidden">
       {processes.map((process) => (
@@ -47,20 +53,34 @@ export function ProcessCards({ processes, onSelectProcess }: ProcessCardsProps):
               <span className="font-medium text-foreground">{process.phase}</span>
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-border pt-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
             <span className="text-[11px] text-muted-foreground">
               {process.deadlines.length} prazo(s) · {process.court}
             </span>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                onSelectProcess(process);
-              }}
-            >
-              Abrir ficha
-            </Button>
+            <div className="flex items-center gap-1.5">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-label={`Copiar CNJ ${process.cnjNumber} no cartão`}
+                onClick={() => {
+                  onCopyCnj(process.cnjNumber);
+                }}
+              >
+                <Copy size={13} />
+                Copiar CNJ
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  onSelectProcess(process);
+                }}
+              >
+                Abrir ficha
+              </Button>
+            </div>
           </div>
         </article>
       ))}

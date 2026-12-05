@@ -1,4 +1,4 @@
-import { FileText, Pencil } from "lucide-react";
+import { Copy, FileText, Pencil } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,14 +22,18 @@ export interface ProcessDetailSheetProps {
   readonly process: LegalProcess | undefined;
   readonly onClose: () => void;
   readonly onEdit: (process: LegalProcess) => void;
+  readonly onCopyCnj: (cnjNumber: string) => void;
   readonly onAddDeadline: (processId: string, input: NewDeadlineInput) => void;
+  readonly onToggleDeadline: (processId: string, deadlineId: string) => void;
 }
 
 export function ProcessDetailSheet({
   process,
   onClose,
   onEdit,
+  onCopyCnj,
   onAddDeadline,
+  onToggleDeadline,
 }: ProcessDetailSheetProps): ReactElement {
   return (
     <Sheet
@@ -58,7 +62,18 @@ export function ProcessDetailSheet({
               </SheetDescription>
             </SheetHeader>
 
-            <div className="flex justify-end">
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  onCopyCnj(process.cnjNumber);
+                }}
+              >
+                <Copy size={13} />
+                Copiar CNJ
+              </Button>
               <Button
                 type="button"
                 variant="outline"
@@ -78,6 +93,7 @@ export function ProcessDetailSheet({
               processId={process.id}
               deadlines={process.deadlines}
               onAddDeadline={onAddDeadline}
+              onToggleDeadline={onToggleDeadline}
             />
 
             <section aria-label="Documento sintético" className="space-y-2.5">
