@@ -21,18 +21,18 @@ export function DemoRoleBadge({ officeId, role, className }: DemoRoleBadgeProps)
     <div
       aria-label="Escritório e papel demonstrativo ativos"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs text-foreground",
+        "inline-flex max-w-full min-w-0 flex-wrap items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs text-foreground",
         className,
       )}
     >
       <Building2 size={13} className="shrink-0 text-muted-foreground" aria-hidden="true" />
-      <span className="font-medium">{activeOffice.name}</span>
-      <span className="text-muted-foreground" aria-hidden="true">
+      <span className="min-w-0 break-words font-medium">{activeOffice.name}</span>
+      <span className="shrink-0 text-muted-foreground" aria-hidden="true">
         ·
       </span>
-      <Badge variant="secondary" className="gap-1 px-1.5 py-0 text-[11px] font-medium">
-        <ShieldCheck size={11} aria-hidden="true" />
-        <span>{activeRole}</span>
+      <Badge variant="secondary" className="max-w-full shrink-0 gap-1 px-1.5 py-0 text-[11px] font-medium">
+        <ShieldCheck size={11} className="shrink-0" aria-hidden="true" />
+        <span className="truncate">{activeRole}</span>
       </Badge>
     </div>
   );

@@ -43,6 +43,7 @@ export function Header(): ReactElement {
         <Input
           aria-label="Buscar processo ou cliente"
           placeholder="Buscar processo ou cliente"
+          className="min-w-0"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -61,8 +62,8 @@ export function Header(): ReactElement {
                     setQuery("");
                   }}
                 >
-                  <strong>{item.client}</strong>
-                  <span>{item.process}</span>
+                  <strong className="break-words">{item.client}</strong>
+                  <span className="break-words">{item.process}</span>
                 </Link>
               ))
             )}
@@ -75,14 +76,14 @@ export function Header(): ReactElement {
             <Button
               size="icon"
               variant="ghost"
-              className="notification-button"
+              className="notification-button shrink-0"
               aria-label="Notificações"
             >
               <Bell size={20} />
               <span className="notification-dot" />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end">
+          <PopoverContent align="end" className="w-[min(18rem,calc(100vw-24px))]">
             <h3 className="font-semibold">Notificações</h3>
             <div className="notification-content">
               <Clock3 size={19} className="text-danger" />
@@ -101,16 +102,16 @@ export function Header(): ReactElement {
         <div className="header-divider" />
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="ghost" className="profile-button">
-              <span className="avatar">DA</span>
+            <Button variant="ghost" className="profile-button shrink-0">
+              <span className="avatar shrink-0">DA</span>
               <span className="profile-name">
                 <strong>Dr(a). Advogado</strong>
                 <small>Administrador</small>
               </span>
-              <ChevronDown size={14} />
+              <ChevronDown size={14} className="shrink-0" />
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end">
+          <PopoverContent align="end" className="w-[min(18rem,calc(100vw-24px))]">
             <div className="flex items-center gap-3">
               <UserRound className="text-primary" />
               <div>
