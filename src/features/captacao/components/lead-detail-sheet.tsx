@@ -45,10 +45,10 @@ export function LeadDetailSheet({
 }: LeadDetailSheetProps): ReactElement {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="overflow-y-auto sm:max-w-lg">
+      <SheetContent className="max-h-[100dvh] w-[calc(100vw-1rem)] overflow-y-auto p-4 sm:w-full sm:max-w-lg sm:p-6">
         {lead !== undefined && (
           <>
-            <SheetHeader>
+            <SheetHeader className="pr-6 text-left">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">{lead.stage}</Badge>
                 <Badge variant={lead.urgency === "Alta" ? "destructive" : "default"}>
@@ -56,11 +56,11 @@ export function LeadDetailSheet({
                 </Badge>
                 <Badge variant="outline">{lead.channel}</Badge>
               </div>
-              <SheetTitle className="mt-1">{lead.name}</SheetTitle>
-              <SheetDescription>{lead.subject}</SheetDescription>
+              <SheetTitle className="mt-1 break-words">{lead.name}</SheetTitle>
+              <SheetDescription className="break-words">{lead.subject}</SheetDescription>
             </SheetHeader>
 
-            <div className="mt-5 space-y-5 text-sm">
+            <div className="mt-5 min-w-0 space-y-5 text-sm">
               <LeadStageSelect
                 leadId={lead.id}
                 stage={lead.stage}

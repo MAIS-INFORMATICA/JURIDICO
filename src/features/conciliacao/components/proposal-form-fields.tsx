@@ -48,7 +48,7 @@ export function ProposalFormFields({
   return (
     <>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label>Proponente</Label>
           <Select
             value={author}
@@ -56,7 +56,7 @@ export function ProposalFormFields({
               onAuthorChange(resolveAuthor(value));
             }}
           >
-            <SelectTrigger aria-label="Proponente da rodada" className="text-xs">
+            <SelectTrigger aria-label="Proponente da rodada" className="w-full min-w-0 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -69,13 +69,14 @@ export function ProposalFormFields({
           </Select>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="proposal-amount">Valor da proposta (R$)</Label>
           <Input
             id="proposal-amount"
             type="number"
             min="0"
             step="any"
+            className="w-full min-w-0"
             value={amountText}
             onChange={(event) => {
               onAmountTextChange(event.target.value);
@@ -85,10 +86,11 @@ export function ProposalFormFields({
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="proposal-installment">Parcelamento / condição</Label>
           <Input
             id="proposal-installment"
+            className="w-full min-w-0"
             placeholder="Ex.: Parcela única ou 3x mensais"
             value={installmentCondition}
             onChange={(event) => {
@@ -97,7 +99,7 @@ export function ProposalFormFields({
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label>Status resultante</Label>
           <Select
             value={resultingStatus}
@@ -105,7 +107,10 @@ export function ProposalFormFields({
               onResultingStatusChange(resolveStatus(value));
             }}
           >
-            <SelectTrigger aria-label="Status resultante da rodada" className="text-xs">
+            <SelectTrigger
+              aria-label="Status resultante da rodada"
+              className="w-full min-w-0 text-xs"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -119,11 +124,12 @@ export function ProposalFormFields({
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="proposal-notes">Observações da rodada</Label>
         <Textarea
           id="proposal-notes"
           rows={3}
+          className="w-full min-w-0"
           placeholder="Condições simuladas de pagamento ou justificativa..."
           value={notes}
           onChange={(event) => {

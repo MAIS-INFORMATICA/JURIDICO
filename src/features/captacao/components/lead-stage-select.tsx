@@ -26,7 +26,7 @@ export function LeadStageSelect({
   onSelectStage,
 }: LeadStageSelectProps): ReactElement {
   return (
-    <div className="space-y-1.5 rounded-lg border border-border p-3 text-xs">
+    <div className="min-w-0 space-y-1.5 rounded-lg border border-border p-3 text-xs">
       <Label>Etapa do funil</Label>
       <Select
         value={stage}
@@ -34,7 +34,7 @@ export function LeadStageSelect({
           onSelectStage(leadId, resolveStage(value));
         }}
       >
-        <SelectTrigger aria-label="Alterar etapa da captação" className="h-8 text-xs">
+        <SelectTrigger aria-label="Alterar etapa da captação" className="h-8 w-full min-w-0 text-xs">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

@@ -31,7 +31,7 @@ export function LeadDetailChecklist({
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
         Checklist de triagem
       </h3>
@@ -39,11 +39,12 @@ export function LeadDetailChecklist({
         {checklist.map((entry) => (
           <li
             key={entry.id}
-            className="flex items-center gap-2.5 rounded-md border border-border px-3 py-2 text-xs"
+            className="flex min-w-0 items-start gap-2.5 rounded-md border border-border px-3 py-2 text-xs"
           >
             <Checkbox
               id={`lead-check-${entry.id}`}
               checked={entry.done}
+              className="mt-0.5 shrink-0"
               onCheckedChange={() => {
                 onToggleChecklist(leadId, entry.id);
               }}
@@ -52,8 +53,8 @@ export function LeadDetailChecklist({
               htmlFor={`lead-check-${entry.id}`}
               className={
                 entry.done
-                  ? "cursor-pointer text-muted-foreground line-through"
-                  : "cursor-pointer text-foreground"
+                  ? "min-w-0 flex-1 cursor-pointer break-words text-muted-foreground line-through"
+                  : "min-w-0 flex-1 cursor-pointer break-words text-foreground"
               }
             >
               {entry.label}
@@ -62,17 +63,25 @@ export function LeadDetailChecklist({
         ))}
       </ul>
 
-      <form onSubmit={handleAddSubmit} className="mt-2.5 flex items-center gap-2">
+      <form
+        onSubmit={handleAddSubmit}
+        className="mt-2.5 flex flex-col gap-2 sm:flex-row sm:items-center"
+      >
         <Input
           aria-label="Novo item do checklist"
           placeholder="Novo item do checklist..."
-          className="h-8 text-xs"
+          className="h-8 w-full min-w-0 text-xs"
           value={newItemLabel}
           onChange={(event) => {
             setNewItemLabel(event.target.value);
           }}
         />
-        <Button type="submit" size="sm" variant="outline" className="h-8 shrink-0 text-xs">
+        <Button
+          type="submit"
+          size="sm"
+          variant="outline"
+          className="h-8 w-full shrink-0 text-xs sm:w-auto"
+        >
           <Plus size={13} />
           Adicionar item
         </Button>

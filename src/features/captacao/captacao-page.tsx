@@ -58,7 +58,7 @@ export function CaptacaoPage(): ReactElement {
   }
 
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <PageHeader
         title="Captação"
         subtitle={`Funil demonstrativo de triagem inicial — ${office.name}`}

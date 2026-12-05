@@ -42,10 +42,11 @@ export function LeadFormFields({
   return (
     <>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="lead-name">Nome fictício</Label>
           <Input
             id="lead-name"
+            className="w-full min-w-0"
             placeholder="Ex.: Mariana Lopes Silva"
             value={name}
             onChange={(event) => {
@@ -53,10 +54,11 @@ export function LeadFormFields({
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="lead-phone">Telefone fictício</Label>
           <Input
             id="lead-phone"
+            className="w-full min-w-0"
             placeholder="(11) 99000-0000"
             value={phone}
             onChange={(event) => {
@@ -66,10 +68,11 @@ export function LeadFormFields({
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="lead-subject">Assunto</Label>
         <Input
           id="lead-subject"
+          className="w-full min-w-0"
           placeholder="Ex.: Revisão de contrato de financiamento"
           value={subject}
           onChange={(event) => {
@@ -87,11 +90,12 @@ export function LeadFormFields({
         onEstimatedTextChange={onEstimatedTextChange}
       />
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="lead-summary">Resumo inicial</Label>
         <Textarea
           id="lead-summary"
           rows={3}
+          className="w-full min-w-0"
           placeholder="Síntese demonstrativa do atendimento..."
           value={summary}
           onChange={(event) => {
