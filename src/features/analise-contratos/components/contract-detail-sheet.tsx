@@ -1,6 +1,7 @@
-import { AlertCircle, Percent, ShieldAlert } from "lucide-react";
+import { AlertCircle, Pencil } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -8,22 +9,23 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import {
-  ATTENTION_BADGE_CLASSES,
-  RISK_BADGE_CLASSES,
-  formatContractBrl,
-  formatMonthlyRate,
-} from "@/features/analise-contratos/types";
-import type { ContractAnalysis } from "@/features/analise-contratos/types";
+import { ContractClausesSection } from "@/features/analise-contratos/components/contract-clauses-section";
+import { ContractDetailSummary } from "@/features/analise-contratos/components/contract-detail-summary";
+import { RISK_BADGE_CLASSES } from "@/features/analise-contratos/types";
+import type { ContractAnalysis, NewContractClauseInput } from "@/features/analise-contratos/types";
 
 export interface ContractDetailSheetProps {
   readonly analysis: ContractAnalysis | null;
   readonly onOpenChange: (open: boolean) => void;
+  readonly onEdit: (analysis: ContractAnalysis) => void;
+  readonly onAddClause: (analysisId: string, clause: NewContractClauseInput) => void;
 }
 
 export function ContractDetailSheet({
   analysis,
   onOpenChange,
+  onEdit,
+  onAddClause,
 }: ContractDetailSheetProps): ReactElement {
   return (
     <Sheet open={analysis !== null} onOpenChange={onOpenChange}>
@@ -31,11 +33,25 @@ export function ContractDetailSheet({
         {analysis !== null && (
           <div className="space-y-5 pt-2">
             <SheetHeader>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className={RISK_BADGE_CLASSES[analysis.risk]}>
-                  Risco {analysis.risk}
-                </Badge>
-                <Badge variant="secondary">{analysis.modality}</Badge>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="outline" className={RISK_BADGE_CLASSES[analysis.risk]}>
+                    Risco {analysis.risk}
+                  </Badge>
+                  <Badge variant="secondary">{analysis.modality}</Badge>
+                  <Badge variant="outline">{analysis.amortizationSystem}</Badge>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    onEdit(analysis);
+                  }}
+                >
+                  <Pencil size={14} />
+                  Editar análise
+                </Button>
               </div>
               <SheetTitle>{analysis.clientName}</SheetTitle>
               <SheetDescription>
@@ -43,86 +59,13 @@ export function ContractDetailSheet({
               </SheetDescription>
             </SheetHeader>
 
-            <div className="rounded-lg border bg-muted/40 p-3.5 text-xs">
-              <p className="font-medium text-foreground">Resumo contratual fictício</p>
-              <div className="mt-2.5 grid grid-cols-2 gap-3">
-                <div>
-                  <span className="text-muted-foreground">Valor financiado</span>
-                  <p className="font-semibold text-foreground">
-                    {formatContractBrl(analysis.financedAmountBrl)}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Potencial revisional</span>
-                  <p className="font-semibold text-gold">
-                    {formatContractBrl(analysis.revisionPotentialBrl)}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Parcelas pagas</span>
-                  <p className="font-semibold text-foreground">
-                    {analysis.installmentsPaid} de {analysis.installmentsTotal}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-muted-foreground">Data da simulação</span>
-                  <p className="font-semibold text-foreground">{analysis.analyzedAt}</p>
-                </div>
-              </div>
-              <p className="mt-3 text-muted-foreground">{analysis.note}</p>
-            </div>
+            <ContractDetailSummary analysis={analysis} />
 
-            <div className="rounded-lg border p-3.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                <Percent size={14} />
-                Comparativo taxa aplicada vs. referência fictícia
-              </div>
-              <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-                <div className="rounded-md bg-muted/60 p-2.5">
-                  <span className="block text-[11px] text-muted-foreground">Aplicada</span>
-                  <strong className="text-sm text-destructive">
-                    {formatMonthlyRate(analysis.appliedMonthlyRate)}
-                  </strong>
-                </div>
-                <div className="rounded-md bg-muted/60 p-2.5">
-                  <span className="block text-[11px] text-muted-foreground">Referência</span>
-                  <strong className="text-sm text-foreground">
-                    {formatMonthlyRate(analysis.referenceMonthlyRate)}
-                  </strong>
-                </div>
-                <div className="rounded-md bg-muted/60 p-2.5">
-                  <span className="block text-[11px] text-muted-foreground">Diferença</span>
-                  <strong className="text-sm text-gold">
-                    +
-                    {(analysis.appliedMonthlyRate - analysis.referenceMonthlyRate)
-                      .toFixed(2)
-                      .replace(".", ",")}{" "}
-                    p.p.
-                  </strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                <ShieldAlert size={14} />
-                Cláusulas sinalizadas ({analysis.clauses.length})
-              </div>
-              {analysis.clauses.map((clause) => (
-                <article key={clause.id} className="space-y-1.5 rounded-lg border p-3 text-xs">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-semibold text-foreground">{clause.title}</p>
-                    <Badge variant="outline" className={ATTENTION_BADGE_CLASSES[clause.attention]}>
-                      {clause.attention}
-                    </Badge>
-                  </div>
-                  <p className="text-muted-foreground">{clause.summary}</p>
-                  <p className="font-medium text-foreground">
-                    Impacto estimado fictício: {formatContractBrl(clause.estimatedImpactBrl)}
-                  </p>
-                </article>
-              ))}
-            </div>
+            <ContractClausesSection
+              analysisId={analysis.id}
+              clauses={analysis.clauses}
+              onAddClause={onAddClause}
+            />
 
             <div className="flex items-start gap-2 rounded-md border border-dashed bg-muted/30 p-3 text-[11px] text-muted-foreground">
               <AlertCircle size={14} className="mt-0.5 shrink-0" />
