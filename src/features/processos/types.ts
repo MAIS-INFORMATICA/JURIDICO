@@ -46,6 +46,14 @@ export interface NewDeadlineInput {
   readonly fatal: boolean;
 }
 
+export interface NewDeadlineInput {
+  readonly type: string;
+  readonly dateLabel: string;
+  readonly time: string;
+  readonly description: string;
+  readonly fatal: boolean;
+}
+
 export interface LegalProcess {
   readonly id: string;
   readonly officeId: DemoOfficeId;
