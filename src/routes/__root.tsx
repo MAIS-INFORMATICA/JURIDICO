@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import { DashboardLayout } from "@/components/dashboard/layout";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
+import { DemoOfficeProvider } from "@/features/shared/office-context";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -135,10 +137,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <DashboardLayout>
-        <Outlet />
-      </DashboardLayout>
+      <DemoOfficeProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <DashboardLayout>
+          <Outlet />
+        </DashboardLayout>
+        <Toaster richColors position="bottom-right" />
+      </DemoOfficeProvider>
     </QueryClientProvider>
   );
 }
