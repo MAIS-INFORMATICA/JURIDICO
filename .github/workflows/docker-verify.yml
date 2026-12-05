@@ -30,19 +30,11 @@ jobs:
           diff -u bun.lock /tmp/container-bun.lock
           rm -f /tmp/container-bun.lock
 
-      - name: Check Bun version in container
-        run: docker run --rm jurisflow-front-verify bun --version
+      - name: Check runtime versions in container
+        run: docker run --rm jurisflow-front-verify sh -c "bun --version && node --version"
 
       - name: Run lint in container
-        run: |
-          docker run --rm jurisflow-front-verify sh -c '
-            echo "--- eslint ---"
-            timeout 30 bunx eslint . --quiet
-            echo "--- oxlint debug ---"
-            OXLOG=debug timeout 20 bunx oxlint || echo "oxlint exit=$?"
-            echo "--- oxlint threads=1 ---"
-            timeout 20 bunx oxlint --threads 1 || echo "oxlint-t1 exit=$?"
-          '
+        run: docker run --rm jurisflow-front-verify bun run lint
 
       - name: Run typecheck in container
         run: docker run --rm jurisflow-front-verify bunx tsc --noEmit

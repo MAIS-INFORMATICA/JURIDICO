@@ -1,4 +1,7 @@
-FROM oven/bun:1.4.2-slim
+FROM node:22.14.0-slim
+
+COPY --from=oven/bun:1.4.2-slim /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 
 RUN groupadd --system jurisflow && useradd --system --gid jurisflow --create-home jurisflow
 
