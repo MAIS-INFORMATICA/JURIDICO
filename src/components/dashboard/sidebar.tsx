@@ -33,12 +33,12 @@ export function Sidebar({
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <div className={`sidebar-inner ${collapsed ? "is-collapsed" : ""}`}>
-      <Link to="/" className="brand" aria-label="JurisFlow — Início">
+      <Link to="/" className="brand min-w-0" aria-label="JurisFlow — Início">
         <span className="brand-icon">
           <Scale size={25} strokeWidth={1.7} />
         </span>
         {!collapsed && (
-          <span>
+          <span className="min-w-0 truncate">
             Juris<span className="text-gold">Flow</span>
             <small>GESTÃO JURÍDICA</small>
           </span>
@@ -55,19 +55,19 @@ export function Sidebar({
             title={collapsed ? item.title : undefined}
             className={`nav-item ${pathname === item.to ? "active" : ""}`}
           >
-            <item.icon size={19} strokeWidth={1.7} />
-            {!collapsed && <span>{item.title}</span>}
-            {pathname === item.to && !collapsed && <span className="active-dot" />}
+            <item.icon size={19} strokeWidth={1.7} className="shrink-0" />
+            {!collapsed && <span className="min-w-0 truncate">{item.title}</span>}
+            {pathname === item.to && !collapsed && <span className="active-dot shrink-0" />}
           </Link>
         ))}
       </nav>
       <div className="sidebar-bottom">
         {!collapsed && (
-          <div className="office-label">
-            <Landmark size={19} />
-            <div>
-              <strong>Meu escritório</strong>
-              <small>Seu trabalho, bem organizado.</small>
+          <div className="office-label min-w-0">
+            <Landmark size={19} className="shrink-0" />
+            <div className="min-w-0">
+              <strong className="truncate">Meu escritório</strong>
+              <small className="truncate">Seu trabalho, bem organizado.</small>
             </div>
           </div>
         )}
