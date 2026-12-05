@@ -27,10 +27,12 @@ export function ClientCompletenessIndicator({
 
   if (variant === "compact") {
     return (
-      <div className="flex min-w-[96px] flex-col gap-1">
+      <div className="flex w-full min-w-0 flex-col gap-1 lg:min-w-[96px]">
         <div className="flex items-center justify-between gap-2 text-[11px]">
           <span className="text-muted-foreground">Cadastro</span>
-          <span className={`font-semibold ${toneClass}`}>{completeness.percentage}%</span>
+          <span className={`font-semibold tabular-nums ${toneClass}`}>
+            {completeness.percentage}%
+          </span>
         </div>
         <div
           role="progressbar"
@@ -52,18 +54,22 @@ export function ClientCompletenessIndicator({
   return (
     <section
       aria-label="Completude cadastral e documental"
-      className="space-y-2 rounded-lg border border-border bg-muted/25 p-3.5"
+      className="min-w-0 space-y-2 rounded-lg border border-border bg-muted/25 p-3.5"
     >
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-foreground">Completude cadastral e documental</span>
-        <span className={`font-bold ${toneClass}`}>{completeness.percentage}%</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="min-w-0 break-words font-semibold text-foreground">
+          Completude cadastral e documental
+        </span>
+        <span className={`shrink-0 font-bold tabular-nums ${toneClass}`}>
+          {completeness.percentage}%
+        </span>
       </div>
       <Progress
         value={completeness.percentage}
         aria-label={`Completude cadastral e documental: ${completeness.percentage}%`}
         className="h-2"
       />
-      <p className="text-[11px] text-muted-foreground">
+      <p className="break-words text-[11px] text-muted-foreground">
         {completeness.filledFields}/{completeness.totalFields} campos essenciais preenchidos ·{" "}
         {completeness.checkedDocs}/{completeness.totalDocs} documentos conferidos
       </p>

@@ -30,7 +30,7 @@ export function ClientList({
 }: ClientListProps): ReactElement {
   return (
     <>
-      <div className="dashboard-card hidden overflow-hidden md:block">
+      <div className="dashboard-card hidden overflow-x-auto lg:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -53,36 +53,38 @@ export function ClientList({
                   onSelectClient(client);
                 }}
               >
-                <TableCell className="pl-5">
-                  <div className="font-medium text-foreground">{client.name}</div>
-                  <div className="text-[11px] text-muted-foreground">
+                <TableCell className="min-w-[180px] pl-5">
+                  <div className="min-w-0 break-words font-medium text-foreground">{client.name}</div>
+                  <div className="min-w-0 break-words text-[11px] text-muted-foreground">
                     {client.personType} · {client.city}
                   </div>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-muted-foreground">
+                <TableCell className="min-w-0 whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">
                   {client.maskedDocument}
                 </TableCell>
-                <TableCell className="text-xs">{client.area}</TableCell>
-                <TableCell>
+                <TableCell className="min-w-0 break-words text-xs">{client.area}</TableCell>
+                <TableCell className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <ClientStatusBadge status={client.status} />
                     <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
                   </div>
                 </TableCell>
-                <TableCell>
+                <TableCell className="min-w-0">
                   <ClientCompletenessIndicator client={client} variant="compact" />
                 </TableCell>
-                <TableCell className="text-xs text-muted-foreground">{client.responsible}</TableCell>
-                <TableCell className="text-xs font-medium">
+                <TableCell className="min-w-0 break-words text-xs text-muted-foreground">
+                  {client.responsible}
+                </TableCell>
+                <TableCell className="min-w-0 text-xs font-medium tabular-nums">
                   {client.linkedProcesses.length}
                 </TableCell>
                 <TableCell
-                  className="pr-5 text-right"
+                  className="min-w-0 pr-5 text-right"
                   onClick={(event) => {
                     event.stopPropagation();
                   }}
                 >
-                  <div className="flex justify-end gap-1.5">
+                  <div className="flex flex-wrap justify-end gap-1.5">
                     <Button
                       type="button"
                       variant="outline"

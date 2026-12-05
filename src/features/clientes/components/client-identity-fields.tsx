@@ -34,11 +34,12 @@ export function ClientIdentityFields({
   onChange,
 }: ClientIdentityFieldsProps): ReactElement {
   return (
-    <div className="space-y-3">
-      <div className="space-y-1.5">
+    <div className="min-w-0 space-y-3">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="client-name">Nome completo ou razão social</Label>
         <Input
           id="client-name"
+          className="w-full min-w-0"
           value={values.name}
           placeholder="Ex.: Juliana Ferreira Lima"
           onChange={(event) => {
@@ -47,7 +48,7 @@ export function ClientIdentityFields({
         />
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label>Tipo</Label>
           <Select
             value={values.personType}
@@ -58,7 +59,9 @@ export function ClientIdentityFields({
               }
             }}
           >
-            <SelectTrigger aria-label="Tipo de pessoa"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Tipo de pessoa" className="w-full min-w-0">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {PERSON_TYPES.map((item) => (
                 <SelectItem key={item} value={item}>{item}</SelectItem>
@@ -66,10 +69,11 @@ export function ClientIdentityFields({
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-doc">CPF/CNPJ mascarado (fictício)</Label>
           <Input
             id="client-doc"
+            className="w-full min-w-0"
             value={values.maskedDocument}
             onChange={(event) => {
               onChange({ ...values, maskedDocument: event.target.value });
@@ -78,20 +82,22 @@ export function ClientIdentityFields({
         </div>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-rg-ie">RG / Inscrição Estadual (sintético)</Label>
           <Input
             id="client-rg-ie"
+            className="w-full min-w-0"
             value={values.rgOrIe}
             onChange={(event) => {
               onChange({ ...values, rgOrIe: event.target.value });
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-birth-date">Data de nascimento / constituição</Label>
           <Input
             id="client-birth-date"
+            className="w-full min-w-0"
             value={values.birthOrFoundationDate}
             placeholder="DD/MM/AAAA"
             onChange={(event) => {
@@ -101,7 +107,7 @@ export function ClientIdentityFields({
         </div>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label>Estado civil</Label>
           <Select
             value={values.maritalStatus}
@@ -112,7 +118,9 @@ export function ClientIdentityFields({
               }
             }}
           >
-            <SelectTrigger aria-label="Estado civil"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Estado civil" className="w-full min-w-0">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {MARITAL_OPTIONS.map((item) => (
                 <SelectItem key={item} value={item}>{item}</SelectItem>
@@ -120,10 +128,11 @@ export function ClientIdentityFields({
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-profession">Profissão / Ramo de atuação</Label>
           <Input
             id="client-profession"
+            className="w-full min-w-0"
             value={values.professionOrSegment}
             onChange={(event) => {
               onChange({ ...values, professionOrSegment: event.target.value });

@@ -20,7 +20,7 @@ export interface ClientStatusBadgeProps {
 
 export function ClientStatusBadge({ status }: ClientStatusBadgeProps): ReactElement {
   return (
-    <Badge variant="outline" className={CLIENT_STATUS_CLASS[status]}>
+    <Badge variant="outline" className={`shrink-0 whitespace-nowrap ${CLIENT_STATUS_CLASS[status]}`}>
       {status}
     </Badge>
   );
@@ -34,7 +34,7 @@ export function ClientPowerOfAttorneyBadge({
   status,
 }: ClientPowerOfAttorneyBadgeProps): ReactElement {
   return (
-    <Badge variant="outline" className={POA_STATUS_CLASS[status]}>
+    <Badge variant="outline" className={`shrink-0 whitespace-nowrap ${POA_STATUS_CLASS[status]}`}>
       Procuração: {status}
     </Badge>
   );

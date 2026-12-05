@@ -27,9 +27,9 @@ export interface ClientOfficeFieldsProps {
 
 export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps): ReactElement {
   return (
-    <div className="space-y-3 border-t border-border pt-3">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="space-y-1.5">
+    <div className="min-w-0 space-y-3 border-t border-border pt-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+        <div className="min-w-0 space-y-1.5">
           <Label>Área jurídica</Label>
           <Select
             value={values.area}
@@ -40,7 +40,9 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
               }
             }}
           >
-            <SelectTrigger aria-label="Área jurídica do cliente"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Área jurídica do cliente" className="w-full min-w-0">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {AREA_OPTIONS.map((item) => (
                 <SelectItem key={item} value={item}>{item}</SelectItem>
@@ -48,7 +50,7 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label>Status</Label>
           <Select
             value={values.status}
@@ -59,7 +61,9 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
               }
             }}
           >
-            <SelectTrigger aria-label="Status do cliente"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Status do cliente" className="w-full min-w-0">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {STATUS_OPTIONS.map((item) => (
                 <SelectItem key={item} value={item}>{item}</SelectItem>
@@ -67,7 +71,7 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5 sm:col-span-2 md:col-span-1">
           <Label>Procuração / Contrato</Label>
           <Select
             value={values.powerOfAttorneyStatus}
@@ -78,7 +82,9 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
               }
             }}
           >
-            <SelectTrigger aria-label="Status da procuração"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Status da procuração" className="w-full min-w-0">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {POA_OPTIONS.map((item) => (
                 <SelectItem key={item} value={item}>{item}</SelectItem>
@@ -88,10 +94,11 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
         </div>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-origin">Origem do cliente</Label>
           <Input
             id="client-origin"
+            className="w-full min-w-0"
             value={values.originChannel}
             placeholder="Ex.: Indicação, WhatsApp, Site"
             onChange={(event) => {
@@ -99,10 +106,11 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-responsible">Responsável</Label>
           <Input
             id="client-responsible"
+            className="w-full min-w-0"
             value={values.responsible}
             onChange={(event) => {
               onChange({ ...values, responsible: event.target.value });
@@ -110,11 +118,12 @@ export function ClientOfficeFields({ values, onChange }: ClientOfficeFieldsProps
           />
         </div>
       </div>
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="client-notes">Observações</Label>
         <Textarea
           id="client-notes"
           rows={2}
+          className="w-full min-w-0"
           value={values.notes}
           onChange={(event) => {
             onChange({ ...values, notes: event.target.value });

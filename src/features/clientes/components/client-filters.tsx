@@ -45,9 +45,9 @@ export function ClientFiltersBar({
   return (
     <section
       aria-label="Filtros de clientes"
-      className="dashboard-card mb-5 flex flex-col gap-3 p-4 lg:flex-row lg:items-center"
+      className="dashboard-card mb-5 flex flex-col gap-3 p-3.5 sm:p-4 xl:flex-row xl:items-center"
     >
-      <div className="relative flex-1">
+      <div className="relative w-full min-w-0 xl:flex-1">
         <Search
           size={15}
           className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
@@ -59,18 +59,18 @@ export function ClientFiltersBar({
           onChange={(event) => {
             onFiltersChange({ ...filters, search: event.target.value });
           }}
-          className="pl-9 text-xs"
+          className="w-full min-w-0 pl-9 text-xs"
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid w-full min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:w-auto xl:flex-wrap xl:items-center">
         <ClientFilterSelect
           label="Filtrar por área jurídica"
           placeholder="Área jurídica"
           value={filters.area}
           allLabel="Todas as áreas"
           options={AREA_OPTIONS}
-          widthClass="w-[180px]"
+          widthClass="w-full min-w-0 xl:w-[180px]"
           onChange={(area) => {
             onFiltersChange({ ...filters, area });
           }}
@@ -81,7 +81,7 @@ export function ClientFiltersBar({
           value={filters.status}
           allLabel="Todos os status"
           options={STATUS_OPTIONS}
-          widthClass="w-[150px]"
+          widthClass="w-full min-w-0 xl:w-[150px]"
           onChange={(status) => {
             onFiltersChange({ ...filters, status });
           }}
@@ -92,15 +92,21 @@ export function ClientFiltersBar({
           value={filters.powerOfAttorneyStatus}
           allLabel="Procuração: Todas"
           options={POA_OPTIONS}
-          widthClass="w-[170px]"
+          widthClass="w-full min-w-0 xl:w-[170px]"
           onChange={(powerOfAttorneyStatus) => {
             onFiltersChange({ ...filters, powerOfAttorneyStatus });
           }}
         />
         {hasActiveFilter && (
-          <Button type="button" variant="outline" size="sm" onClick={onReset}>
-            <RotateCcw size={13} />
-            Limpar filtros
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={onReset}
+            className="w-full min-w-0 lg:col-span-3 lg:justify-self-start lg:w-auto xl:col-span-1"
+          >
+            <RotateCcw size={13} className="shrink-0" />
+            <span>Limpar filtros</span>
           </Button>
         )}
       </div>
