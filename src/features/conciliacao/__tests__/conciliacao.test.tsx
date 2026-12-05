@@ -8,8 +8,12 @@ import {
 } from "@tanstack/react-router";
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
+<<<<<<< HEAD
 import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
+=======
+import { describe, expect, it } from "vitest";
+>>>>>>> feat/estrutura-e-telas-front
 import { ConciliacaoPage } from "@/features/conciliacao/conciliacao-page";
 
 function renderConciliacaoPage(): void {
@@ -50,7 +54,11 @@ describe("Módulo Conciliação", () => {
     expect(screen.queryByText("Maria Aparecida Silva")).not.toBeInTheDocument();
   });
 
+<<<<<<< HEAD
   it("abre detalhes com cálculo de recuperação, líquido ao cliente e link com processo", async () => {
+=======
+  it("abre detalhes com histórico cronológico e link para processos", async () => {
+>>>>>>> feat/estrutura-e-telas-front
     renderConciliacaoPage();
 
     const detailButtons = await screen.findAllByRole("button", { name: "Detalhes" });
@@ -60,6 +68,7 @@ describe("Módulo Conciliação", () => {
     }
 
     expect(await screen.findByText("Histórico cronológico de propostas")).toBeInTheDocument();
+<<<<<<< HEAD
     expect(screen.getAllByText("67,2%").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/16\.125,00/u).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/5\.375,00/u).length).toBeGreaterThan(0);
@@ -71,6 +80,15 @@ describe("Módulo Conciliação", () => {
 
   it("registra nova contraproposta com parcelamento e exibe estado vazio ao filtrar sem match", async () => {
     const toastSpy = vi.spyOn(toast, "success");
+=======
+    expect(screen.getByRole("link", { name: "Ver processo vinculado" })).toHaveAttribute(
+      "href",
+      "/processos",
+    );
+  });
+
+  it("registra nova contraproposta em memória e exibe estado vazio ao filtrar sem match", async () => {
+>>>>>>> feat/estrutura-e-telas-front
     renderConciliacaoPage();
 
     const proposalButtons = await screen.findAllByRole("button", { name: "Contraproposta" });
@@ -83,19 +101,25 @@ describe("Módulo Conciliação", () => {
     fireEvent.change(screen.getByLabelText("Valor da proposta (R$)"), {
       target: { value: "25500" },
     });
+<<<<<<< HEAD
     fireEvent.change(screen.getByLabelText("Parcelamento / condição"), {
       target: { value: "3x mensais sem juros" },
     });
+=======
+>>>>>>> feat/estrutura-e-telas-front
     fireEvent.change(screen.getByLabelText("Observações da rodada"), {
       target: { value: "Oferta ajustada em teste unitário." },
     });
     fireEvent.click(screen.getByRole("button", { name: "Registrar rodada" }));
 
     expect(screen.getAllByText(/25\.500,00/u).length).toBeGreaterThan(0);
+<<<<<<< HEAD
     expect(toastSpy).toHaveBeenCalledWith(
       "Contraproposta registrada em memória (simulação fictícia).",
     );
     toastSpy.mockRestore();
+=======
+>>>>>>> feat/estrutura-e-telas-front
 
     fireEvent.change(
       screen.getByLabelText("Buscar conciliação por cliente, processo ou parte contrária"),

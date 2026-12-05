@@ -9,12 +9,15 @@ export type ProcessStatus =
 
 export type ProcessPhase = "Inicial" | "Instrução" | "Perícia" | "Recursal" | "Execução";
 
+<<<<<<< HEAD
 export type CourtSystem = "PJe" | "e-SAJ" | "eproc" | "Projudi";
 
 export type ProcessInstance = "1º Grau" | "2º Grau" | "Superior";
 
 export type ProcessPriority = "Normal" | "Idoso (60+)" | "Doença grave" | "Urgente / Liminar";
 
+=======
+>>>>>>> feat/estrutura-e-telas-front
 export interface LinkedDeadline {
   readonly id: string;
   readonly type: string;
@@ -22,6 +25,7 @@ export interface LinkedDeadline {
   readonly time: string;
   readonly description: string;
   readonly fatal: boolean;
+<<<<<<< HEAD
   readonly completed?: boolean | undefined;
 }
 
@@ -52,6 +56,8 @@ export interface NewDeadlineInput {
   readonly time: string;
   readonly description: string;
   readonly fatal: boolean;
+=======
+>>>>>>> feat/estrutura-e-telas-front
 }
 
 export interface LegalProcess {
@@ -60,6 +66,7 @@ export interface LegalProcess {
   readonly cnjNumber: string;
   readonly clientId: string;
   readonly clientName: string;
+<<<<<<< HEAD
   readonly opposingParty: string;
   readonly area: AreaJuridica;
   readonly subject: string;
@@ -72,6 +79,11 @@ export interface LegalProcess {
   readonly priority: ProcessPriority;
   readonly secretJustice: boolean;
   readonly lastMovement: string;
+=======
+  readonly area: AreaJuridica;
+  readonly subject: string;
+  readonly court: string;
+>>>>>>> feat/estrutura-e-telas-front
   readonly phase: ProcessPhase;
   readonly status: ProcessStatus;
   readonly responsible: string;
@@ -86,14 +98,18 @@ export interface ProcessFilters {
   readonly area: "all" | AreaJuridica;
   readonly phase: "all" | ProcessPhase;
   readonly status: "all" | ProcessStatus;
+<<<<<<< HEAD
   readonly priority: "all" | ProcessPriority;
   readonly courtSystem: "all" | CourtSystem;
+=======
+>>>>>>> feat/estrutura-e-telas-front
 }
 
 export interface ProcessFormValues {
   readonly cnjNumber: string;
   readonly clientId: string;
   readonly clientName: string;
+<<<<<<< HEAD
   readonly opposingParty: string;
   readonly area: AreaJuridica;
   readonly subject: string;
@@ -106,6 +122,11 @@ export interface ProcessFormValues {
   readonly priority: ProcessPriority;
   readonly secretJustice: boolean;
   readonly lastMovement: string;
+=======
+  readonly area: AreaJuridica;
+  readonly subject: string;
+  readonly court: string;
+>>>>>>> feat/estrutura-e-telas-front
   readonly phase: ProcessPhase;
   readonly status: ProcessStatus;
   readonly responsible: string;

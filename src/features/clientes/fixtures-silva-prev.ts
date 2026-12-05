@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { buildClientChecklist } from "@/features/clientes/client-helpers";
+=======
+>>>>>>> feat/estrutura-e-telas-front
 import type { ClientProfile } from "@/features/clientes/types";
 
 export const SILVA_CLIENTS_PREV: ReadonlyArray<ClientProfile> = [
@@ -8,6 +11,7 @@ export const SILVA_CLIENTS_PREV: ReadonlyArray<ClientProfile> = [
     name: "João Carlos de Oliveira",
     personType: "Pessoa Física",
     maskedDocument: "***.518.398-**",
+<<<<<<< HEAD
     rgOrIe: "RG 19.302.441-X (fictício)",
     birthOrFoundationDate: "11/02/1960",
     maritalStatus: "Casado(a)",
@@ -29,6 +33,15 @@ export const SILVA_CLIENTS_PREV: ReadonlyArray<ClientProfile> = [
       "doc-procuracao",
       "doc-honorarios",
     ]),
+=======
+    email: "joao.oliveira@exemplo.invalid",
+    phone: "(11) 90000-1002",
+    city: "Guarulhos · SP",
+    area: "Direito previdenciário",
+    status: "Ativo",
+    responsible: "Dr. Rafael Nogueira",
+    linkedProcesses: ["5001234-89.2026.4.03.6100"],
+>>>>>>> feat/estrutura-e-telas-front
     notes: "Concessão de aposentadoria por tempo de contribuição com réplica agendada (dado fictício).",
   },
   {
@@ -37,6 +50,7 @@ export const SILVA_CLIENTS_PREV: ReadonlyArray<ClientProfile> = [
     name: "José Roberto Lima",
     personType: "Pessoa Física",
     maskedDocument: "***.842.608-**",
+<<<<<<< HEAD
     rgOrIe: "RG 27.661.903-X (fictício)",
     birthOrFoundationDate: "30/08/1976",
     maritalStatus: "União estável",
@@ -53,6 +67,15 @@ export const SILVA_CLIENTS_PREV: ReadonlyArray<ClientProfile> = [
     responsible: "Dr. Rafael Nogueira",
     linkedProcesses: ["5003456-21.2026.4.03.6100"],
     documentsChecklist: buildClientChecklist(["doc-identidade", "doc-procuracao", "doc-honorarios"]),
+=======
+    email: "jose.lima@exemplo.invalid",
+    phone: "(11) 90000-1004",
+    city: "Osasco · SP",
+    area: "Direito previdenciário",
+    status: "Ativo",
+    responsible: "Dr. Rafael Nogueira",
+    linkedProcesses: ["5003456-21.2026.4.03.6100"],
+>>>>>>> feat/estrutura-e-telas-front
     notes: "Benefício por incapacidade temporária com petição inicial protocolada (dado fictício).",
   },
   {
@@ -61,6 +84,7 @@ export const SILVA_CLIENTS_PREV: ReadonlyArray<ClientProfile> = [
     name: "Carlos Eduardo Souza",
     personType: "Pessoa Física",
     maskedDocument: "***.109.728-**",
+<<<<<<< HEAD
     rgOrIe: "RG 24.510.778-X (fictício)",
     birthOrFoundationDate: "05/12/1962",
     maritalStatus: "Casado(a)",
@@ -79,4 +103,45 @@ export const SILVA_CLIENTS_PREV: ReadonlyArray<ClientProfile> = [
     documentsChecklist: buildClientChecklist(["doc-identidade", "doc-residencia", "doc-procuracao"]),
     notes: "Revisão de benefício previdenciário em fase recursal (dado fictício).",
   },
+=======
+    email: "carlos.souza@exemplo.invalid",
+    phone: "(11) 90000-1006",
+    city: "Campinas · SP",
+    area: "Direito previdenciário",
+    status: "Ativo",
+    responsible: "Dr. Rafael Nogueira",
+    linkedProcesses: ["5004567-32.2026.4.03.6100"],
+    notes: "Revisão de benefício previdenciário em fase recursal (dado fictício).",
+  },
+  {
+    id: "cli-pedro-alves",
+    officeId: "silva-associados",
+    name: "Pedro Henrique Alves",
+    personType: "Pessoa Física",
+    maskedDocument: "***.487.228-**",
+    email: "pedro.alves@exemplo.invalid",
+    phone: "(11) 90000-1008",
+    city: "Barueri · SP",
+    area: "Direito previdenciário",
+    status: "Em triagem",
+    responsible: "Dra. Camila Duarte",
+    linkedProcesses: ["5005678-43.2026.4.03.6100"],
+    notes: "Aguardando quesitos médicos para perícia judicial (dado fictício).",
+  },
+  {
+    id: "cli-roberto-mendes",
+    officeId: "silva-associados",
+    name: "Roberto Mendes",
+    personType: "Pessoa Física",
+    maskedDocument: "***.771.048-**",
+    email: "roberto.mendes@exemplo.invalid",
+    phone: "(11) 90000-1010",
+    city: "Diadema · SP",
+    area: "Direito previdenciário",
+    status: "Inativo",
+    responsible: "Dr. Rafael Nogueira",
+    linkedProcesses: ["5006789-54.2026.4.03.6100"],
+    notes: "Processo finalizado com cumprimento definitivo registrado (dado fictício).",
+  },
+>>>>>>> feat/estrutura-e-telas-front
 ];

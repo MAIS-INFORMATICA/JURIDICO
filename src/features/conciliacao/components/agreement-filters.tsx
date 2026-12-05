@@ -9,8 +9,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+<<<<<<< HEAD
 import { CONCILIACAO_AREAS, CONCILIACAO_STATUSES } from "@/features/conciliacao/constants";
 import type { ConciliacaoFilters, ConciliacaoStatus } from "@/features/conciliacao/types";
+=======
+import type { ConciliacaoFilters, ConciliacaoStatus } from "@/features/conciliacao/types";
+import { CONCILIACAO_AREAS, CONCILIACAO_STATUSES } from "@/features/conciliacao/utils";
+>>>>>>> feat/estrutura-e-telas-front
 import type { AreaJuridica } from "@/features/shared/types";
 
 export interface AgreementFiltersProps {

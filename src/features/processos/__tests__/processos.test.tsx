@@ -1,14 +1,22 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { TOCANTINS_PROCESSES } from "@/features/processos/fixtures-tocantins";
+<<<<<<< HEAD
 import { TOCANTINS_PROCESSES_EXTRA } from "@/features/processos/fixtures-tocantins-b";
+=======
+>>>>>>> feat/estrutura-e-telas-front
 import { ProcessosPage } from "@/features/processos/processos-page";
 import { validateCnjNumber } from "@/features/shared/cnj";
 
 describe("Tela de Processos (/processos)", () => {
+<<<<<<< HEAD
   it("mantém números CNJ válidos nas fixtures de núcleo-tocantins", () => {
     expect(TOCANTINS_PROCESSES.every((item) => validateCnjNumber(item.cnjNumber))).toBe(true);
     expect(TOCANTINS_PROCESSES_EXTRA.every((item) => validateCnjNumber(item.cnjNumber))).toBe(true);
+=======
+  it("mantém números CNJ válidos nas novas fixtures de núcleo-tocantins", () => {
+    expect(TOCANTINS_PROCESSES.every((item) => validateCnjNumber(item.cnjNumber))).toBe(true);
+>>>>>>> feat/estrutura-e-telas-front
   });
 
   it("renderiza processos do dashboard e filtra por termo de busca", () => {
@@ -36,16 +44,28 @@ describe("Tela de Processos (/processos)", () => {
     expect(screen.getAllByText("5001234-89.2026.4.03.6100").length).toBeGreaterThan(0);
   });
 
+<<<<<<< HEAD
   it("abre automaticamente a ficha ao receber processo na URL com prazos e metadados", () => {
+=======
+  it("abre automaticamente a ficha ao receber processo na URL com prazos e documento sintético", () => {
+>>>>>>> feat/estrutura-e-telas-front
     render(<ProcessosPage initialProcessId="proc-to-1011" />);
 
     expect(screen.getByText("Processo destacado pela URL: proc-to-1011")).toBeInTheDocument();
     expect(screen.getByText(/Prazos vinculados/u)).toBeInTheDocument();
+<<<<<<< HEAD
     expect(screen.getByText(/Parte contrária: INSS/u)).toBeInTheDocument();
     expect(screen.getByText(/Peça sintética · Rol de Testemunhas/u)).toBeInTheDocument();
   });
 
   it("valida CNJ em tempo real e salva novos campos jurídicos em memória", () => {
+=======
+    expect(screen.getByText(/Documento sintético \(prévia demonstrativa\)/u)).toBeInTheDocument();
+    expect(screen.getByText(/Peça sintética · Rol de Testemunhas/u)).toBeInTheDocument();
+  });
+
+  it("valida CNJ em tempo real no cadastro em memória e bloqueia CNJ inválido", () => {
+>>>>>>> feat/estrutura-e-telas-front
     render(<ProcessosPage />);
 
     fireEvent.click(screen.getByRole("button", { name: /Novo processo/u }));
@@ -54,16 +74,27 @@ describe("Tela de Processos (/processos)", () => {
     const submitButton = screen.getByRole("button", { name: "Cadastrar em memória" });
 
     fireEvent.change(cnjInput, { target: { value: "0000001-67.2026.8.26.0100" } });
+<<<<<<< HEAD
     expect(screen.getByText(/Número CNJ inválido\. Confira os 20 dígitos/u)).toBeInTheDocument();
+=======
+    expect(
+      screen.getByText(/Número CNJ inválido\. Confira os 20 dígitos/u),
+    ).toBeInTheDocument();
+>>>>>>> feat/estrutura-e-telas-front
     expect(submitButton).toBeDisabled();
 
     fireEvent.change(cnjInput, { target: { value: "00000016820268260100" } });
     expect(cnjInput).toHaveValue("0000001-68.2026.8.26.0100");
+<<<<<<< HEAD
+=======
+    expect(screen.getByText(/CNJ válido \(dígito verificador confirmado\)/u)).toBeInTheDocument();
+>>>>>>> feat/estrutura-e-telas-front
     expect(submitButton).toBeEnabled();
 
     fireEvent.change(screen.getByLabelText("Assunto"), {
       target: { value: "Ação revisional demonstrativa" },
     });
+<<<<<<< HEAD
     fireEvent.change(screen.getByLabelText("Parte contrária"), {
       target: { value: "Banco Estrela S.A." },
     });
@@ -131,5 +162,10 @@ describe("Tela de Processos (/processos)", () => {
 
     expect(screen.getAllByText("1002345-67.2026.8.26.0100").length).toBeGreaterThan(0);
     expect(screen.queryByText("5001234-89.2026.4.03.6100")).toBeNull();
+=======
+    fireEvent.click(submitButton);
+
+    expect(screen.getAllByText("0000001-68.2026.8.26.0100").length).toBeGreaterThan(0);
+>>>>>>> feat/estrutura-e-telas-front
   });
 });

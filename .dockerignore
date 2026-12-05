@@ -1,4 +1,8 @@
 .git
+<<<<<<< HEAD
+=======
+.gitignore
+>>>>>>> feat/estrutura-e-telas-front
 node_modules
 dist
 dist-ssr

@@ -10,8 +10,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ProcessCnjField } from "@/features/processos/components/process-cnj-field";
+<<<<<<< HEAD
 import { ProcessCourtSelects } from "@/features/processos/components/process-court-selects";
 import { ProcessLegalFields } from "@/features/processos/components/process-legal-fields";
+=======
+>>>>>>> feat/estrutura-e-telas-front
 import { ProcessSelectFields } from "@/features/processos/components/process-select-fields";
 import type { ProcessFormValues } from "@/features/processos/types";
 
@@ -27,7 +30,11 @@ export function ProcessFormFields({
   onChange,
 }: ProcessFormFieldsProps): ReactElement {
   return (
+<<<<<<< HEAD
     <div className="space-y-3">
+=======
+    <>
+>>>>>>> feat/estrutura-e-telas-front
       <ProcessCnjField
         value={values.cnjNumber}
         onChange={(nextCnj) => {
@@ -67,7 +74,10 @@ export function ProcessFormFields({
         />
       </div>
       <ProcessSelectFields values={values} onChange={onChange} />
+<<<<<<< HEAD
       <ProcessCourtSelects values={values} onChange={onChange} />
+=======
+>>>>>>> feat/estrutura-e-telas-front
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="process-court">Vara / Comarca (fictícia)</Label>
@@ -90,7 +100,11 @@ export function ProcessFormFields({
           />
         </div>
       </div>
+<<<<<<< HEAD
       <ProcessLegalFields values={values} onChange={onChange} />
     </div>
+=======
+    </>
+>>>>>>> feat/estrutura-e-telas-front
   );
 }

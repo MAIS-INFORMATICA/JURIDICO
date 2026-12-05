@@ -7,6 +7,7 @@ export const SILVA_PREV_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "5001234-89.2026.4.03.6100",
     clientId: "cli-joao-oliveira",
     clientName: "João Carlos de Oliveira",
+<<<<<<< HEAD
     opposingParty: "INSS · Instituto Nacional do Seguro Social",
     area: "Direito previdenciário",
     subject: "Aposentadoria por tempo de contribuição",
@@ -19,6 +20,11 @@ export const SILVA_PREV_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Idoso (60+)",
     secretJustice: false,
     lastMovement: "Contestação da autarquia juntada; aberto prazo para réplica.",
+=======
+    area: "Direito previdenciário",
+    subject: "Aposentadoria por tempo de contribuição",
+    court: "3ª Vara Previdenciária Federal · SP (fictício)",
+>>>>>>> feat/estrutura-e-telas-front
     phase: "Instrução",
     status: "Em andamento",
     responsible: "Dr. Rafael Nogueira",
@@ -43,6 +49,7 @@ export const SILVA_PREV_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "5003456-21.2026.4.03.6100",
     clientId: "cli-jose-lima",
     clientName: "José Roberto Lima",
+<<<<<<< HEAD
     opposingParty: "INSS · Instituto Nacional do Seguro Social",
     area: "Direito previdenciário",
     subject: "Auxílio por incapacidade temporária",
@@ -55,6 +62,11 @@ export const SILVA_PREV_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Doença grave",
     secretJustice: true,
     lastMovement: "Distribuída inicial com pedido de tutela antecipada.",
+=======
+    area: "Direito previdenciário",
+    subject: "Auxílio por incapacidade temporária",
+    court: "5ª Vara Federal · Osasco SP (fictício)",
+>>>>>>> feat/estrutura-e-telas-front
     phase: "Inicial",
     status: "Em andamento",
     responsible: "Dr. Rafael Nogueira",
@@ -79,6 +91,7 @@ export const SILVA_PREV_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "5004567-32.2026.4.03.6100",
     clientId: "cli-carlos-souza",
     clientName: "Carlos Eduardo Souza",
+<<<<<<< HEAD
     opposingParty: "INSS · Instituto Nacional do Seguro Social",
     area: "Direito previdenciário",
     subject: "Revisão da renda mensal inicial",
@@ -91,6 +104,11 @@ export const SILVA_PREV_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Idoso (60+)",
     secretJustice: false,
     lastMovement: "Autos conclusos ao relator da Turma Recursal.",
+=======
+    area: "Direito previdenciário",
+    subject: "Revisão da renda mensal inicial",
+    court: "Turma Recursal · Campinas SP (fictício)",
+>>>>>>> feat/estrutura-e-telas-front
     phase: "Recursal",
     status: "Concluso",
     responsible: "Dr. Rafael Nogueira",
@@ -109,4 +127,52 @@ export const SILVA_PREV_PROCESSES: ReadonlyArray<LegalProcess> = [
     syntheticDocumentPreview:
       "RECURSO DEMONSTRATIVO · Processo 5004567-32.2026.4.03.6100.\nAutor: Carlos Eduardo Souza.\nRazões recursais fictícias visando inclusão de verbas salariais no período básico de cálculo.\n\n[Prévia textual sintética sem valor jurídico ou anexo externo.]",
   },
+<<<<<<< HEAD
+=======
+  {
+    id: "proc-5005678",
+    officeId: "silva-associados",
+    cnjNumber: "5005678-43.2026.4.03.6100",
+    clientId: "cli-pedro-alves",
+    clientName: "Pedro Henrique Alves",
+    area: "Direito previdenciário",
+    subject: "Auxílio-acidente por redução laboral",
+    court: "2ª Vara Federal · Barueri SP (fictício)",
+    phase: "Perícia",
+    status: "Em andamento",
+    responsible: "Dra. Camila Duarte",
+    updatedAt: "02/12/2026",
+    deadlines: [
+      {
+        id: "dl-8",
+        type: "Perícia",
+        dateLabel: "02/12/2026",
+        time: "10:30",
+        description: "Perícia médica judicial agendada (ambiente fictício).",
+        fatal: false,
+      },
+    ],
+    syntheticDocumentTitle: "Peça sintética · Quesitos para Perícia Médica",
+    syntheticDocumentPreview:
+      "QUESITOS DEMONSTRATIVOS · Processo 5005678-43.2026.4.03.6100.\nAutor: Pedro Henrique Alves.\nRelação sintética de quesitos médicos sobre nexo causal e redução parcial da capacidade.\n\n[Prévia textual sintética sem valor jurídico ou anexo externo.]",
+  },
+  {
+    id: "proc-5006789",
+    officeId: "silva-associados",
+    cnjNumber: "5006789-54.2026.4.03.6100",
+    clientId: "cli-roberto-mendes",
+    clientName: "Roberto Mendes",
+    area: "Direito previdenciário",
+    subject: "Aposentadoria especial por exposição a agentes",
+    court: "1ª Vara Previdenciária Federal · SP (fictício)",
+    phase: "Execução",
+    status: "Finalizado",
+    responsible: "Dr. Rafael Nogueira",
+    updatedAt: "25/11/2026",
+    deadlines: [],
+    syntheticDocumentTitle: "Peça sintética · Termo de Encerramento",
+    syntheticDocumentPreview:
+      "TERMO DEMONSTRATIVO DE ARQUIVAMENTO · Processo 5006789-54.2026.4.03.6100.\nAutor: Roberto Mendes.\nCumprimento definitivo simulado com implantação do benefício fictício.\n\n[Prévia textual sintética sem valor jurídico ou anexo externo.]",
+  },
+>>>>>>> feat/estrutura-e-telas-front
 ];

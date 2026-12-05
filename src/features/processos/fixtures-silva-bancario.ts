@@ -7,6 +7,7 @@ export const SILVA_BANKING_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "1002345-67.2026.8.26.0100",
     clientId: "cli-maria-silva",
     clientName: "Maria Aparecida Silva",
+<<<<<<< HEAD
     opposingParty: "Banco Horizonte S.A. (fictício)",
     area: "Direito bancário",
     subject: "Revisional de empréstimo consignado",
@@ -19,6 +20,11 @@ export const SILVA_BANKING_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Idoso (60+)",
     secretJustice: false,
     lastMovement: "Intimação para réplica à contestação bancária.",
+=======
+    area: "Direito bancário",
+    subject: "Revisional de empréstimo consignado",
+    court: "12ª Vara Cível · Foro Central SP (fictício)",
+>>>>>>> feat/estrutura-e-telas-front
     phase: "Instrução",
     status: "Em andamento",
     responsible: "Dra. Helena Vasconcelos",
@@ -43,6 +49,7 @@ export const SILVA_BANKING_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "1005678-12.2026.8.26.0100",
     clientId: "cli-ana-santos",
     clientName: "Ana Paula Santos",
+<<<<<<< HEAD
     opposingParty: "Banco Alvorada S.A. (fictício)",
     area: "Direito bancário",
     subject: "Restituição de tarifas bancárias indevidas",
@@ -55,6 +62,11 @@ export const SILVA_BANKING_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Normal",
     secretJustice: false,
     lastMovement: "Designada audiência de conciliação em ambiente simulado.",
+=======
+    area: "Direito bancário",
+    subject: "Restituição de tarifas bancárias indevidas",
+    court: "4ª Vara Cível · Santo André SP (fictício)",
+>>>>>>> feat/estrutura-e-telas-front
     phase: "Instrução",
     status: "Em andamento",
     responsible: "Dra. Helena Vasconcelos",
@@ -79,6 +91,7 @@ export const SILVA_BANKING_PROCESSES: ReadonlyArray<LegalProcess> = [
     cnjNumber: "1007890-34.2026.8.26.0100",
     clientId: "cli-fernanda-costa",
     clientName: "Fernanda Costa",
+<<<<<<< HEAD
     opposingParty: "Financeira Atlântico S.A. (fictício)",
     area: "Direito bancário",
     subject: "Nulidade de desconto em cartão consignado",
@@ -91,6 +104,11 @@ export const SILVA_BANKING_PROCESSES: ReadonlyArray<LegalProcess> = [
     priority: "Urgente / Liminar",
     secretJustice: true,
     lastMovement: "Concluso para apreciação de tutela de urgência.",
+=======
+    area: "Direito bancário",
+    subject: "Nulidade de desconto em cartão consignado",
+    court: "2ª Vara Cível · São Bernardo SP (fictício)",
+>>>>>>> feat/estrutura-e-telas-front
     phase: "Inicial",
     status: "Concluso",
     responsible: "Dra. Camila Duarte",
@@ -109,4 +127,61 @@ export const SILVA_BANKING_PROCESSES: ReadonlyArray<LegalProcess> = [
     syntheticDocumentPreview:
       "Petição inicial demonstrativa · Processo 1007890-34.2026.8.26.0100 · Autora: Fernanda Costa.\nPedido fictício de tutela de urgência para suspensão de descontos em margem.\n[Prévia textual sintética sem valor jurídico.]",
   },
+<<<<<<< HEAD
+=======
+  {
+    id: "proc-1008901",
+    officeId: "silva-associados",
+    cnjNumber: "1008901-45.2026.8.26.0100",
+    clientId: "cli-lucia-pereira",
+    clientName: "Lucia Helena Pereira",
+    area: "Direito bancário",
+    subject: "Revisão de financiamento veicular",
+    court: "9ª Vara Cível · Foro Central SP (fictício)",
+    phase: "Instrução",
+    status: "Em andamento",
+    responsible: "Dra. Helena Vasconcelos",
+    updatedAt: "02/12/2026",
+    deadlines: [
+      {
+        id: "dl-7",
+        type: "Contestação",
+        dateLabel: "02/12/2026",
+        time: "15:00",
+        description: "Prazo de conferência de contestação apresentada.",
+        fatal: false,
+      },
+    ],
+    syntheticDocumentTitle: "Peça sintética · Análise de Contrato Bancário",
+    syntheticDocumentPreview:
+      "Parecer demonstrativo · Processo 1008901-45.2026.8.26.0100 · Autora: Lucia Helena Pereira.\nConferência sintética de seguro prestamista e tarifa de cadastro.\n[Prévia textual sintética sem valor jurídico.]",
+  },
+  {
+    id: "proc-1009012",
+    officeId: "silva-associados",
+    cnjNumber: "1009012-56.2026.8.26.0100",
+    clientId: "cli-marcia-ferreira",
+    clientName: "Marcia Regina Ferreira",
+    area: "Direito bancário",
+    subject: "Superendividamento e repactuação de crédito",
+    court: "7ª Vara Cível · Foro Central SP (fictício)",
+    phase: "Instrução",
+    status: "Suspenso",
+    responsible: "Dra. Helena Vasconcelos",
+    updatedAt: "03/12/2026",
+    deadlines: [
+      {
+        id: "dl-9",
+        type: "Réplica",
+        dateLabel: "03/12/2026",
+        time: "16:30",
+        description: "Réplica sobre plano de pagamento proposto.",
+        fatal: false,
+      },
+    ],
+    syntheticDocumentTitle: "Peça sintética · Plano de Repactuação",
+    syntheticDocumentPreview:
+      "Proposta sintética · Processo 1009012-56.2026.8.26.0100 · Autora: Marcia Regina Ferreira.\nSuspensão temporária para tentativa de acordo global entre credores fictícios.\n[Prévia textual sintética sem valor jurídico.]",
+  },
+>>>>>>> feat/estrutura-e-telas-front
 ];

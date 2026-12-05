@@ -1,7 +1,13 @@
+<<<<<<< HEAD
 import { Lock } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { ProcessPriority, ProcessStatus } from "@/features/processos/types";
+=======
+import type { ReactElement } from "react";
+import { Badge } from "@/components/ui/badge";
+import type { ProcessStatus } from "@/features/processos/types";
+>>>>>>> feat/estrutura-e-telas-front
 
 const PROCESS_STATUS_CLASS: Record<ProcessStatus, string> = {
   "Em andamento": "border-transparent bg-primary/10 text-primary",
@@ -11,6 +17,7 @@ const PROCESS_STATUS_CLASS: Record<ProcessStatus, string> = {
   Finalizado: "border-border bg-muted text-muted-foreground",
 };
 
+<<<<<<< HEAD
 const PRIORITY_CLASS: Record<ProcessPriority, string> = {
   Normal: "border-border bg-muted text-muted-foreground",
   "Idoso (60+)": "border-transparent bg-gold/15 text-gold",
@@ -18,6 +25,8 @@ const PRIORITY_CLASS: Record<ProcessPriority, string> = {
   "Urgente / Liminar": "border-transparent bg-danger/15 text-danger",
 };
 
+=======
+>>>>>>> feat/estrutura-e-telas-front
 export interface ProcessStatusBadgeProps {
   readonly status: ProcessStatus;
 }
@@ -29,6 +38,7 @@ export function ProcessStatusBadge({ status }: ProcessStatusBadgeProps): ReactEl
     </Badge>
   );
 }
+<<<<<<< HEAD
 
 export interface ProcessPriorityBadgeProps {
   readonly priority: ProcessPriority;
@@ -62,3 +72,5 @@ export function ProcessSecretBadge({
     </Badge>
   );
 }
+=======
+>>>>>>> feat/estrutura-e-telas-front

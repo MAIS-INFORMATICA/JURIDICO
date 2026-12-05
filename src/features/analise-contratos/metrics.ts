@@ -1,17 +1,91 @@
+<<<<<<< HEAD
 import {
   addContractClauseToAnalysis,
   applyContractEdit,
 } from "@/features/analise-contratos/fixtures";
+=======
+>>>>>>> feat/estrutura-e-telas-front
 import { formatContractBrl, formatMonthlyRate } from "@/features/analise-contratos/types";
 import type {
   ContractAnalysis,
   ContractModality,
   ContractRisk,
+<<<<<<< HEAD
   NewContractClauseInput,
+=======
+>>>>>>> feat/estrutura-e-telas-front
   NewContractSimulationInput,
 } from "@/features/analise-contratos/types";
 import type { MetricStripItem } from "@/features/shared/components/metric-strip";
 
+<<<<<<< HEAD
+=======
+export interface RawContractFormValues {
+  readonly clientName: string;
+  readonly bankName: string;
+  readonly contractCode: string;
+  readonly modality: ContractModality;
+  readonly risk: ContractRisk;
+  readonly appliedRate: string;
+  readonly referenceRate: string;
+  readonly financedAmount: string;
+  readonly revisionPotential: string;
+  readonly clauseTitle: string;
+  readonly note: string;
+}
+
+function parsePositiveNumber(raw: string): number | null {
+  const parsed = Number(raw.replace(",", "."));
+  if (Number.isNaN(parsed) || parsed <= 0) {
+    return null;
+  }
+  return parsed;
+}
+
+export function validateContractForm(
+  raw: RawContractFormValues,
+): { readonly input: NewContractSimulationInput } | { readonly error: string } {
+  const missingText =
+    raw.clientName.trim().length === 0 ||
+    raw.bankName.trim().length === 0 ||
+    raw.contractCode.trim().length === 0 ||
+    raw.clauseTitle.trim().length === 0;
+  if (missingText) {
+    return { error: "Preencha cliente, banco fictício, código do contrato e cláusula." };
+  }
+  const appliedMonthlyRate = parsePositiveNumber(raw.appliedRate);
+  const referenceMonthlyRate = parsePositiveNumber(raw.referenceRate);
+  const financedAmountBrl = parsePositiveNumber(raw.financedAmount);
+  const revisionPotentialBrl = parsePositiveNumber(raw.revisionPotential);
+  if (
+    appliedMonthlyRate === null ||
+    referenceMonthlyRate === null ||
+    financedAmountBrl === null ||
+    revisionPotentialBrl === null
+  ) {
+    return { error: "Informe valores numéricos positivos para taxas e montantes fictícios." };
+  }
+  return {
+    input: {
+      clientName: raw.clientName,
+      bankName: raw.bankName,
+      contractCode: raw.contractCode,
+      modality: raw.modality,
+      risk: raw.risk,
+      appliedMonthlyRate,
+      referenceMonthlyRate,
+      financedAmountBrl,
+      revisionPotentialBrl,
+      clauseTitle: raw.clauseTitle,
+      note:
+        raw.note.trim().length > 0
+          ? raw.note
+          : "Simulação registrada manualmente em memória local para validação visual.",
+    },
+  };
+}
+
+>>>>>>> feat/estrutura-e-telas-front
 export function filterContractAnalyses(
   items: ReadonlyArray<ContractAnalysis>,
   search: string,
@@ -42,7 +116,16 @@ export function buildContractMetrics(
       ? items.reduce((sum, item) => sum + item.appliedMonthlyRate, 0) / items.length
       : 0;
   return [
+<<<<<<< HEAD
     { id: "ctr-total", label: "Contratos analisados", value: String(items.length), hint: officeName },
+=======
+    {
+      id: "ctr-total",
+      label: "Contratos analisados",
+      value: String(items.length),
+      hint: officeName,
+    },
+>>>>>>> feat/estrutura-e-telas-front
     {
       id: "ctr-risk",
       label: "Risco alto",
@@ -65,6 +148,7 @@ export function buildContractMetrics(
     },
   ];
 }
+<<<<<<< HEAD
 
 export interface ContractPageDerived {
   readonly filteredItems: ReadonlyArray<ContractAnalysis>;
@@ -108,3 +192,5 @@ export function appendClauseInList(
     item.id === analysisId ? addContractClauseToAnalysis(item, clause) : item,
   );
 }
+=======
+>>>>>>> feat/estrutura-e-telas-front

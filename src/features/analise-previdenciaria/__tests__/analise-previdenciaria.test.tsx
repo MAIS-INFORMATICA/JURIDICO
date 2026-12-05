@@ -3,11 +3,16 @@ import { describe, expect, it } from "vitest";
 import { AnalisePrevidenciariaPage } from "@/features/analise-previdenciaria/analise-previdenciaria-page";
 
 describe("AnalisePrevidenciariaPage", () => {
+<<<<<<< HEAD
   it("renderiza indicadores, lista inicial e alterna escritório fictício", () => {
+=======
+  it("renderiza indicadores, lista inicial e filtra por segurado", () => {
+>>>>>>> feat/estrutura-e-telas-front
     render(<AnalisePrevidenciariaPage />);
 
     expect(screen.getByRole("heading", { name: "Análise Previdenciária" })).toBeInTheDocument();
     expect(screen.getAllByText("João Carlos de Oliveira").length).toBeGreaterThan(0);
+<<<<<<< HEAD
 
     fireEvent.click(screen.getByRole("combobox", { name: "Selecionar escritório fictício" }));
     fireEvent.click(screen.getByRole("option", { name: "Núcleo Previdenciário Tocantins" }));
@@ -17,17 +22,35 @@ describe("AnalisePrevidenciariaPage", () => {
   });
 
   it("abre ficha, altera status, marca checklist e adiciona documento personalizado", () => {
+=======
+    expect(screen.getAllByText("José Roberto Lima").length).toBeGreaterThan(0);
+
+    const searchInput = screen.getByRole("textbox", { name: "Buscar por segurado ou benefício" });
+    fireEvent.change(searchInput, { target: { value: "José Roberto" } });
+
+    expect(screen.getAllByText("José Roberto Lima").length).toBeGreaterThan(0);
+    expect(screen.queryByText("João Carlos de Oliveira")).not.toBeInTheDocument();
+  });
+
+  it("abre ficha lateral e atualiza progresso do checklist documental em memória", () => {
+>>>>>>> feat/estrutura-e-telas-front
     render(<AnalisePrevidenciariaPage />);
 
     const searchInput = screen.getByRole("textbox", { name: "Buscar por segurado ou benefício" });
     fireEvent.change(searchInput, { target: { value: "José Roberto" } });
 
+<<<<<<< HEAD
     const firstButton = screen.getAllByRole("button", { name: "Ver ficha" })[0];
+=======
+    const detailButtons = screen.getAllByRole("button", { name: "Ver ficha" });
+    const firstButton = detailButtons[0];
+>>>>>>> feat/estrutura-e-telas-front
     expect(firstButton).toBeDefined();
     if (firstButton !== undefined) {
       fireEvent.click(firstButton);
     }
 
+<<<<<<< HEAD
     expect(screen.getByText("22/07/1965 (61 anos)")).toBeInTheDocument();
     expect(screen.getByText("18a 6m (ruído e químico)")).toBeInTheDocument();
     expect(screen.getByText("2 de 4 (50%)")).toBeInTheDocument();
@@ -95,6 +118,30 @@ describe("AnalisePrevidenciariaPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
 
     expect(screen.getByText("Dra. Beatriz Miranda")).toBeInTheDocument();
+=======
+    expect(screen.getByText("Checklist documental (memória local)")).toBeInTheDocument();
+    expect(screen.getByText("2 de 4 (50%)")).toBeInTheDocument();
+    expect(screen.getByText("Quadro comparativo de regras fictícias")).toBeInTheDocument();
+
+    const pppCheckbox = screen.getByRole("checkbox", { name: /PPP retificado/u });
+    fireEvent.click(pppCheckbox);
+
+    expect(screen.getByText("3 de 4 (75%)")).toBeInTheDocument();
+  });
+
+  it("cadastra nova análise previdenciária fictícia em memória local", () => {
+    render(<AnalisePrevidenciariaPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Nova análise" }));
+    expect(screen.getByText("Nova análise previdenciária fictícia")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Segurado (fictício)"), {
+      target: { value: "Antônia Ferreira Teste" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar análise" }));
+
+    expect(screen.getAllByText("Antônia Ferreira Teste").length).toBeGreaterThan(0);
+>>>>>>> feat/estrutura-e-telas-front
   });
 
   it("exibe estados QA de carregamento, erro com retry e vazio", () => {

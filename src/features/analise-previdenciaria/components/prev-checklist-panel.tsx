@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { ClipboardCheck, Plus } from "lucide-react";
 import type { ReactElement, SyntheticEvent } from "react";
 import { useState } from "react";
@@ -11,18 +12,30 @@ import type {
   ChecklistDocItem,
   NewChecklistDocInput,
 } from "@/features/analise-previdenciaria/types";
+=======
+import { ClipboardCheck } from "lucide-react";
+import type { ReactElement } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Progress } from "@/components/ui/progress";
+import { getChecklistProgress } from "@/features/analise-previdenciaria/types";
+import type { ChecklistDocItem } from "@/features/analise-previdenciaria/types";
+>>>>>>> feat/estrutura-e-telas-front
 
 export interface PrevChecklistPanelProps {
   readonly analysisId: string;
   readonly checklist: ReadonlyArray<ChecklistDocItem>;
   readonly onToggleItem: (analysisId: string, docId: string) => void;
+<<<<<<< HEAD
   readonly onAddItem: (analysisId: string, doc: NewChecklistDocInput) => void;
+=======
+>>>>>>> feat/estrutura-e-telas-front
 }
 
 export function PrevChecklistPanel({
   analysisId,
   checklist,
   onToggleItem,
+<<<<<<< HEAD
   onAddItem,
 }: PrevChecklistPanelProps): ReactElement {
   const [newDocLabel, setNewDocLabel] = useState("");
@@ -42,6 +55,10 @@ export function PrevChecklistPanel({
     setDocError("");
   }
 
+=======
+}: PrevChecklistPanelProps): ReactElement {
+  const progress = getChecklistProgress(checklist);
+>>>>>>> feat/estrutura-e-telas-front
   return (
     <div className="space-y-3 rounded-lg border p-3.5">
       <div className="flex items-center justify-between gap-2 text-xs">
@@ -82,6 +99,7 @@ export function PrevChecklistPanel({
           );
         })}
       </div>
+<<<<<<< HEAD
 
       <div className="space-y-2 border-t pt-2.5 text-xs">
         <form onSubmit={handleAddDoc} className="space-y-2">
@@ -117,6 +135,8 @@ export function PrevChecklistPanel({
         </label>
         {docError.length > 0 && <p className="font-medium text-destructive">{docError}</p>}
       </div>
+=======
+>>>>>>> feat/estrutura-e-telas-front
     </div>
   );
 }

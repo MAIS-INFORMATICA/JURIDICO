@@ -2,12 +2,23 @@ import { RotateCcw, Search } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+<<<<<<< HEAD
 import { ClientFilterSelect } from "@/features/clientes/components/client-filter-select";
 import type {
   ClientFilters,
   ClientStatus,
   PowerOfAttorneyStatus,
 } from "@/features/clientes/types";
+=======
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import type { ClientFilters, ClientStatus } from "@/features/clientes/types";
+>>>>>>> feat/estrutura-e-telas-front
 import type { AreaJuridica } from "@/features/shared/types";
 
 const AREA_OPTIONS: ReadonlyArray<"all" | AreaJuridica> = [
@@ -18,12 +29,22 @@ const AREA_OPTIONS: ReadonlyArray<"all" | AreaJuridica> = [
 
 const STATUS_OPTIONS: ReadonlyArray<"all" | ClientStatus> = ["all", "Ativo", "Em triagem", "Inativo"];
 
+<<<<<<< HEAD
 const POA_OPTIONS: ReadonlyArray<"all" | PowerOfAttorneyStatus> = [
   "all",
   "Assinada",
   "Pendente",
   "Em revisão",
 ];
+=======
+function isAreaFilter(value: string): value is "all" | AreaJuridica {
+  return AREA_OPTIONS.some((option) => option === value);
+}
+
+function isStatusFilter(value: string): value is "all" | ClientStatus {
+  return STATUS_OPTIONS.some((option) => option === value);
+}
+>>>>>>> feat/estrutura-e-telas-front
 
 export interface ClientFiltersBarProps {
   readonly filters: ClientFilters;
@@ -37,10 +58,14 @@ export function ClientFiltersBar({
   onReset,
 }: ClientFiltersBarProps): ReactElement {
   const hasActiveFilter =
+<<<<<<< HEAD
     filters.search.trim().length > 0 ||
     filters.area !== "all" ||
     filters.status !== "all" ||
     filters.powerOfAttorneyStatus !== "all";
+=======
+    filters.search.trim().length > 0 || filters.area !== "all" || filters.status !== "all";
+>>>>>>> feat/estrutura-e-telas-front
 
   return (
     <section
@@ -64,6 +89,7 @@ export function ClientFiltersBar({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
+<<<<<<< HEAD
         <ClientFilterSelect
           label="Filtrar por área jurídica"
           placeholder="Área jurídica"
@@ -97,6 +123,45 @@ export function ClientFiltersBar({
             onFiltersChange({ ...filters, powerOfAttorneyStatus });
           }}
         />
+=======
+        <Select
+          value={filters.area}
+          onValueChange={(value) => {
+            if (isAreaFilter(value)) {
+              onFiltersChange({ ...filters, area: value });
+            }
+          }}
+        >
+          <SelectTrigger aria-label="Filtrar por área jurídica" className="h-9 w-[190px] text-xs">
+            <SelectValue placeholder="Área jurídica" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todas as áreas</SelectItem>
+            <SelectItem value="Direito bancário">Direito bancário</SelectItem>
+            <SelectItem value="Direito previdenciário">Direito previdenciário</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select
+          value={filters.status}
+          onValueChange={(value) => {
+            if (isStatusFilter(value)) {
+              onFiltersChange({ ...filters, status: value });
+            }
+          }}
+        >
+          <SelectTrigger aria-label="Filtrar por status do cliente" className="h-9 w-[160px] text-xs">
+            <SelectValue placeholder="Status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todos os status</SelectItem>
+            <SelectItem value="Ativo">Ativo</SelectItem>
+            <SelectItem value="Em triagem">Em triagem</SelectItem>
+            <SelectItem value="Inativo">Inativo</SelectItem>
+          </SelectContent>
+        </Select>
+
+>>>>>>> feat/estrutura-e-telas-front
         {hasActiveFilter && (
           <Button type="button" variant="outline" size="sm" onClick={onReset}>
             <RotateCcw size={13} />

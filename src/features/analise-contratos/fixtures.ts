@@ -1,17 +1,26 @@
 import { SILVA_CONTRACT_ANALYSES } from "@/features/analise-contratos/fixtures-silva";
+<<<<<<< HEAD
 import { SILVA_EXTRA_CONTRACT_ANALYSES } from "@/features/analise-contratos/fixtures-silva-extra";
+=======
+>>>>>>> feat/estrutura-e-telas-front
 import { TOCANTINS_CONTRACT_ANALYSES } from "@/features/analise-contratos/fixtures-tocantins";
 import type {
   ClauseAttentionLevel,
   ContractAnalysis,
+<<<<<<< HEAD
   NewContractClauseInput,
+=======
+>>>>>>> feat/estrutura-e-telas-front
   NewContractSimulationInput,
 } from "@/features/analise-contratos/types";
 import type { DemoOfficeId } from "@/features/shared/types";
 
 export const INITIAL_CONTRACT_ANALYSES: ReadonlyArray<ContractAnalysis> = [
   ...SILVA_CONTRACT_ANALYSES,
+<<<<<<< HEAD
   ...SILVA_EXTRA_CONTRACT_ANALYSES,
+=======
+>>>>>>> feat/estrutura-e-telas-front
   ...TOCANTINS_CONTRACT_ANALYSES,
 ];
 
@@ -39,6 +48,7 @@ export function createSimulatedContractAnalysis(
     modality: input.modality,
     appliedMonthlyRate: input.appliedMonthlyRate,
     referenceMonthlyRate: input.referenceMonthlyRate,
+<<<<<<< HEAD
     cetMonthlyRate: input.cetMonthlyRate,
     financedAmountBrl: input.financedAmountBrl,
     revisionPotentialBrl: input.revisionPotentialBrl,
@@ -48,6 +58,12 @@ export function createSimulatedContractAnalysis(
     contractDate: input.contractDate.trim(),
     amortizationSystem: input.amortizationSystem,
     responsible: input.responsible.trim(),
+=======
+    financedAmountBrl: input.financedAmountBrl,
+    revisionPotentialBrl: input.revisionPotentialBrl,
+    installmentsTotal: 48,
+    installmentsPaid: 12,
+>>>>>>> feat/estrutura-e-telas-front
     risk: input.risk,
     analyzedAt: "04/12/2026",
     note: input.note.trim(),
@@ -62,6 +78,7 @@ export function createSimulatedContractAnalysis(
     ],
   };
 }
+<<<<<<< HEAD
 
 export function applyContractEdit(
   analysis: ContractAnalysis,
@@ -115,3 +132,5 @@ export function addContractClauseToAnalysis(
     clauses: [...analysis.clauses, nextClause],
   };
 }
+=======
+>>>>>>> feat/estrutura-e-telas-front

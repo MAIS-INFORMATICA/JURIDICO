@@ -7,10 +7,13 @@ export const SILVA_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     protocolCode: "PREV-2026-1102",
     insuredName: "João Carlos de Oliveira",
     maskedCpf: "***.218.409-**",
+<<<<<<< HEAD
     birthDate: "14/03/1961",
     ageYears: 65,
     gender: "Masculino",
     nitPis: "124.58012.33-9",
+=======
+>>>>>>> feat/estrutura-e-telas-front
     species: "Tempo de Contribuição",
     status: "Apto à concessão",
     contributionYears: 35,
@@ -18,9 +21,12 @@ export const SILVA_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     carenciaMonths: 412,
     estimatedRmiBrl: 4890,
     simulatedDer: "04/12/2026",
+<<<<<<< HEAD
     dibSimulated: "04/12/2026",
     specialActivityTime: "Não aplicável",
     responsible: "Dra. Camila Duarte",
+=======
+>>>>>>> feat/estrutura-e-telas-front
     note: "Tempo completo apurado em simulação após cômputo de vínculo em CTPS.",
     checklist: [
       { id: "d-1a", label: "CNIS atualizado", required: true, checked: true },
@@ -51,10 +57,13 @@ export const SILVA_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     protocolCode: "PREV-2026-1148",
     insuredName: "José Roberto Lima",
     maskedCpf: "***.745.120-**",
+<<<<<<< HEAD
     birthDate: "22/07/1965",
     ageYears: 61,
     gender: "Masculino",
     nitPis: "128.90411.72-4",
+=======
+>>>>>>> feat/estrutura-e-telas-front
     species: "Especial",
     status: "Pendência documental",
     contributionYears: 26,
@@ -62,9 +71,12 @@ export const SILVA_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     carenciaMonths: 314,
     estimatedRmiBrl: 5420,
     simulatedDer: "02/12/2026",
+<<<<<<< HEAD
     dibSimulated: "15/12/2026",
     specialActivityTime: "18a 6m (ruído e químico)",
     responsible: "Dra. Camila Duarte",
+=======
+>>>>>>> feat/estrutura-e-telas-front
     note: "Aguardando entrega de PPP retificado para período exposto a agente nocivo.",
     checklist: [
       { id: "d-2a", label: "CNIS atualizado", required: true, checked: true },
@@ -95,11 +107,14 @@ export const SILVA_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     protocolCode: "PREV-2026-1190",
     insuredName: "Carlos Eduardo Souza",
     maskedCpf: "***.903.551-**",
+<<<<<<< HEAD
     birthDate: "09/11/1978",
     ageYears: 48,
     gender: "Masculino",
     nitPis: "131.22489.05-1",
     nbNumber: "31/644.129.880-2",
+=======
+>>>>>>> feat/estrutura-e-telas-front
     species: "Auxílio-Doença",
     status: "Indeferido / Recurso",
     contributionYears: 14,
@@ -107,9 +122,12 @@ export const SILVA_PREV_ANALYSES: ReadonlyArray<PrevAnalysis> = [
     carenciaMonths: 175,
     estimatedRmiBrl: 2680,
     simulatedDer: "28/11/2026",
+<<<<<<< HEAD
     dibSimulated: "28/11/2026",
     specialActivityTime: "Não aplicável",
     responsible: "Dra. Helena Vasconcelos",
+=======
+>>>>>>> feat/estrutura-e-telas-front
     note: "Recurso administrativo em preparação com juntada de laudo ortopédico.",
     checklist: [
       { id: "d-3a", label: "CNIS atualizado", required: true, checked: true },
