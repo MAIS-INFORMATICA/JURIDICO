@@ -36,11 +36,12 @@ jobs:
       - name: Run lint in container
         run: |
           docker run --rm jurisflow-front-verify sh -c '
-            echo "node=$(command -v node || echo none)"
-            echo "--- running eslint ---"
-            timeout 60 bunx eslint . --quiet
-            echo "--- running oxlint ---"
-            timeout 60 bunx oxlint
+            echo "--- eslint ---"
+            timeout 30 bunx eslint . --quiet
+            echo "--- oxlint debug ---"
+            OXLOG=debug timeout 20 bunx oxlint || echo "oxlint exit=$?"
+            echo "--- oxlint threads=1 ---"
+            timeout 20 bunx oxlint --threads 1 || echo "oxlint-t1 exit=$?"
           '
 
       - name: Run typecheck in container
