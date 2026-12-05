@@ -54,8 +54,8 @@ function ContractDetailBody({
 
   return (
     <div className="space-y-5 pt-2">
-      <SheetHeader>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <SheetHeader className="space-y-2 text-left">
+        <div className="flex flex-col gap-2 pr-7 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className={RISK_BADGE_CLASSES[analysis.risk]}>
               Risco {analysis.risk}
@@ -63,11 +63,12 @@ function ContractDetailBody({
             <Badge variant="secondary">{analysis.modality}</Badge>
             <Badge variant="outline">{analysis.amortizationSystem}</Badge>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Button
               type="button"
               variant="outline"
               size="sm"
+              className="w-full sm:w-auto"
               onClick={() => {
                 void handleCopySummary();
               }}
@@ -79,6 +80,7 @@ function ContractDetailBody({
               type="button"
               variant="outline"
               size="sm"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onEdit(analysis);
               }}
@@ -88,8 +90,8 @@ function ContractDetailBody({
             </Button>
           </div>
         </div>
-        <SheetTitle>{analysis.clientName}</SheetTitle>
-        <SheetDescription>
+        <SheetTitle className="min-w-0 break-words">{analysis.clientName}</SheetTitle>
+        <SheetDescription className="min-w-0 break-words">
           {analysis.contractCode} · {analysis.bankName}
         </SheetDescription>
       </SheetHeader>
@@ -127,7 +129,7 @@ export function ContractDetailSheet({
 }: ContractDetailSheetProps): ReactElement {
   return (
     <Sheet open={analysis !== null} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
+      <SheetContent className="w-full overflow-y-auto p-4 sm:max-w-xl sm:p-6">
         {analysis !== null && (
           <ContractDetailBody
             key={`${analysis.id}-${analysis.referenceMonthlyRate}`}

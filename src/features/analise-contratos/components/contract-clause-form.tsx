@@ -53,11 +53,12 @@ export function ContractClauseForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-2.5 rounded-lg border bg-muted/30 p-3 text-xs">
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <Label htmlFor="new-clause-title">Título da cláusula</Label>
         <Input
           id="new-clause-title"
           value={title}
+          className="w-full min-w-0"
           onChange={(event) => {
             setTitle(event.target.value);
           }}
@@ -65,7 +66,7 @@ export function ContractClauseForm({
         />
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <Label>Grau de atenção</Label>
           <Select
             value={attention}
@@ -76,7 +77,7 @@ export function ContractClauseForm({
               }
             }}
           >
-            <SelectTrigger aria-label="Grau de atenção da cláusula">
+            <SelectTrigger aria-label="Grau de atenção da cláusula" className="w-full min-w-0">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -88,11 +89,12 @@ export function ContractClauseForm({
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <Label htmlFor="new-clause-impact">Impacto estimado (R$)</Label>
           <Input
             id="new-clause-impact"
             value={impact}
+            className="w-full min-w-0 tabular-nums"
             onChange={(event) => {
               setImpact(event.target.value);
             }}
@@ -100,12 +102,13 @@ export function ContractClauseForm({
           />
         </div>
       </div>
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <Label htmlFor="new-clause-summary">Resumo da cláusula</Label>
         <Textarea
           id="new-clause-summary"
           rows={2}
           value={summary}
+          className="w-full min-w-0"
           onChange={(event) => {
             setSummary(event.target.value);
           }}
@@ -113,7 +116,7 @@ export function ContractClauseForm({
         />
       </div>
       {error.length > 0 && <p className="font-medium text-destructive">{error}</p>}
-      <Button type="submit" size="sm">
+      <Button type="submit" size="sm" className="w-full sm:w-auto">
         Salvar cláusula
       </Button>
     </form>

@@ -64,8 +64,8 @@ export function PrevFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1rem)] max-w-2xl overflow-y-auto p-4 sm:p-6">
+        <DialogHeader className="text-left">
           <DialogTitle>
             {isEditing ? "Editar análise previdenciária" : "Nova análise previdenciária fictícia"}
           </DialogTitle>
@@ -79,17 +79,20 @@ export function PrevFormDialog({
           {errorMessage.length > 0 && (
             <p className="text-xs font-medium text-destructive">{errorMessage}</p>
           )}
-          <DialogFooter>
+          <DialogFooter className="gap-2 sm:gap-0">
             <Button
               type="button"
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onOpenChange(false);
               }}
             >
               Cancelar
             </Button>
-            <Button type="submit">{isEditing ? "Salvar alterações" : "Salvar análise"}</Button>
+            <Button type="submit" className="w-full sm:w-auto">
+              {isEditing ? "Salvar alterações" : "Salvar análise"}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
