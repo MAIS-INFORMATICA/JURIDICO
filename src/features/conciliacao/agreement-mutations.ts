@@ -67,3 +67,22 @@ export function updateAgreementInMemory(
     item.id === agreementId ? { ...item, ...values } : item,
   );
 }
+
+export function applySimulationInMemory(
+  agreements: ReadonlyArray<AgreementRecord>,
+  agreementId: string,
+  installmentsCount: number,
+  attorneyFeesPercent: number,
+): Array<AgreementRecord> {
+  const safeInstallments = Math.min(36, Math.max(1, Math.round(installmentsCount)));
+  const safeFeesPercent = Math.min(35, Math.max(10, Math.round(attorneyFeesPercent)));
+  return agreements.map((item) =>
+    item.id === agreementId
+      ? {
+          ...item,
+          installmentsCount: safeInstallments,
+          attorneyFeesPercent: safeFeesPercent,
+        }
+      : item,
+  );
+}

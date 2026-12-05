@@ -12,6 +12,8 @@ export type CaptacaoUrgencia = "Alta" | "Média" | "Baixa";
 
 export type CaptacaoHonorarioModelo = "Êxito (%)" | "Fixo" | "Misto";
 
+export type CaptacaoViewMode = "board" | "list";
+
 export interface ChecklistEntry {
   readonly id: string;
   readonly label: string;

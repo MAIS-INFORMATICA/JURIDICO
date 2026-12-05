@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
+import { ClientCompletenessIndicator } from "@/features/clientes/components/client-completeness-indicator";
 import {
   ClientPowerOfAttorneyBadge,
   ClientStatusBadge,
@@ -43,6 +44,7 @@ export function ClientCards({
               <span className="font-medium text-foreground">{client.linkedProcesses.length}</span>
             </div>
           </div>
+          <ClientCompletenessIndicator client={client} variant="compact" />
           <div className="flex items-center justify-between border-t border-border pt-2.5">
             <span className="text-[11px] text-muted-foreground">{client.responsible}</span>
             <div className="flex gap-1.5">

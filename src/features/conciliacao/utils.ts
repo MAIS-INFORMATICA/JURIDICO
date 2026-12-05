@@ -2,6 +2,7 @@ import type {
   AgreementFinancialBreakdown,
   AgreementRecord,
   ConciliacaoFilters,
+  InstallmentSimulation,
 } from "@/features/conciliacao/types";
 import type { MetricStripItem } from "@/features/shared/components/metric-strip";
 import type { DemoOfficeId } from "@/features/shared/types";
@@ -34,6 +35,26 @@ export function calculateAgreementBreakdown(
 
 export function formatRecoveryPercent(value: number): string {
   return `${value.toFixed(1).replaceAll(".", ",")}%`;
+}
+
+export function simulateAgreementInstallment(
+  offerAmount: number,
+  installmentsCount: number,
+  attorneyFeesPercent: number,
+): InstallmentSimulation {
+  const safeOffer = Math.max(0, offerAmount);
+  const safeInstallments = Math.min(36, Math.max(1, Math.round(installmentsCount)));
+  const safeFeesPercent = Math.min(35, Math.max(10, attorneyFeesPercent));
+  const monthlyInstallmentAmount = Math.round((safeOffer / safeInstallments) * 100) / 100;
+  const attorneyFeesAmount = Math.round(safeOffer * (safeFeesPercent / 100) * 100) / 100;
+  const clientNetAmount = Math.max(0, Math.round((safeOffer - attorneyFeesAmount) * 100) / 100);
+  return {
+    installmentsCount: safeInstallments,
+    attorneyFeesPercent: safeFeesPercent,
+    monthlyInstallmentAmount,
+    attorneyFeesAmount,
+    clientNetAmount,
+  };
 }
 
 export function filterAgreements(

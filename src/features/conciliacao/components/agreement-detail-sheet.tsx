@@ -11,6 +11,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { AgreementDetailInfo } from "@/features/conciliacao/components/agreement-detail-info";
+import { AgreementInstallmentSimulator } from "@/features/conciliacao/components/agreement-installment-simulator";
 import type { AgreementRecord } from "@/features/conciliacao/types";
 import { formatConciliacaoCurrency } from "@/features/conciliacao/utils";
 
@@ -20,6 +21,9 @@ export interface AgreementDetailSheetProps {
   readonly onOpenChange: (open: boolean) => void;
   readonly onOpenProposal: (agreement: AgreementRecord) => void;
   readonly onEditAgreement: (agreement: AgreementRecord) => void;
+  readonly onApplySimulation?:
+    | ((agreementId: string, installmentsCount: number, attorneyFeesPercent: number) => void)
+    | undefined;
 }
 
 export function AgreementDetailSheet({
@@ -28,6 +32,7 @@ export function AgreementDetailSheet({
   onOpenChange,
   onOpenProposal,
   onEditAgreement,
+  onApplySimulation,
 }: AgreementDetailSheetProps): ReactElement {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -48,6 +53,18 @@ export function AgreementDetailSheet({
 
             <div className="mt-5 space-y-5 text-sm">
               <AgreementDetailInfo agreement={agreement} />
+
+              <AgreementInstallmentSimulator
+                key={agreement.id}
+                agreement={agreement}
+                onApplySimulation={
+                  onApplySimulation === undefined
+                    ? undefined
+                    : (installmentsCount, attorneyFeesPercent) => {
+                        onApplySimulation(agreement.id, installmentsCount, attorneyFeesPercent);
+                      }
+                }
+              />
 
               <div>
                 <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">

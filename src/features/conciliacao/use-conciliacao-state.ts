@@ -1,10 +1,13 @@
 import { useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
+import { toast } from "sonner";
 import {
+  applySimulationInMemory,
   createAgreementInMemory,
   updateAgreementInMemory,
 } from "@/features/conciliacao/agreement-mutations";
 import { DEFAULT_CONCILIACAO_FILTERS } from "@/features/conciliacao/constants";
+import { downloadConciliacaoCsv } from "@/features/conciliacao/csv-export";
 import { INITIAL_AGREEMENTS } from "@/features/conciliacao/fixtures";
 import type {
   AgreementFormValues,
@@ -39,6 +42,12 @@ export interface ConciliacaoPageState {
   readonly handleOpenEdit: (agreement: AgreementRecord) => void;
   readonly handleFormOpenChange: (open: boolean) => void;
   readonly handleSaveAgreement: (values: AgreementFormValues, targetId: string | null) => void;
+  readonly handleApplySimulation: (
+    agreementId: string,
+    installmentsCount: number,
+    attorneyFeesPercent: number,
+  ) => void;
+  readonly handleExportCsv: () => void;
 }
 
 export function useConciliacaoState(): ConciliacaoPageState {
@@ -79,8 +88,10 @@ export function useConciliacaoState(): ConciliacaoPageState {
     if (targetId === null) {
       const created = createAgreementInMemory(officeId, values);
       setAgreements((current) => [created, ...current]);
+      toast.success("Negociação criada em memória (simulação fictícia).");
     } else {
       setAgreements((current) => updateAgreementInMemory(current, targetId, values));
+      toast.success("Negociação atualizada em memória (simulação fictícia).");
     }
     setViewState("normal");
     setEditingId(null);
@@ -120,5 +131,15 @@ export function useConciliacaoState(): ConciliacaoPageState {
       }
     },
     handleSaveAgreement,
+    handleApplySimulation: (agreementId, installmentsCount, attorneyFeesPercent) => {
+      setAgreements((current) =>
+        applySimulationInMemory(current, agreementId, installmentsCount, attorneyFeesPercent),
+      );
+      toast.success("Simulação aplicada à ficha em memória.");
+    },
+    handleExportCsv: () => {
+      downloadConciliacaoCsv(filteredAgreements);
+      toast.success(`${filteredAgreements.length} acordo(s) fictício(s) exportado(s) em CSV.`);
+    },
   };
 }

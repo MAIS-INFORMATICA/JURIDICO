@@ -1,4 +1,5 @@
 import type { Dispatch, ReactElement, SetStateAction } from "react";
+import { toast } from "sonner";
 import { appendProposalInMemory } from "@/features/conciliacao/agreement-mutations";
 import { AgreementDetailSheet } from "@/features/conciliacao/components/agreement-detail-sheet";
 import { AgreementFormDialog } from "@/features/conciliacao/components/agreement-form-dialog";
@@ -18,6 +19,11 @@ export interface ConciliacaoOverlaysProps {
   readonly onOpenProposal: (agreement: AgreementRecord) => void;
   readonly onCloseProposal: () => void;
   readonly onEditAgreement: (agreement: AgreementRecord) => void;
+  readonly onApplySimulation: (
+    agreementId: string,
+    installmentsCount: number,
+    attorneyFeesPercent: number,
+  ) => void;
   readonly onFormOpenChange: (open: boolean) => void;
   readonly onSaveAgreement: (values: AgreementFormValues, editingId: string | null) => void;
 }
@@ -34,6 +40,7 @@ export function ConciliacaoOverlays({
   onOpenProposal,
   onCloseProposal,
   onEditAgreement,
+  onApplySimulation,
   onFormOpenChange,
   onSaveAgreement,
 }: ConciliacaoOverlaysProps): ReactElement {
@@ -49,6 +56,7 @@ export function ConciliacaoOverlays({
         }}
         onOpenProposal={onOpenProposal}
         onEditAgreement={onEditAgreement}
+        onApplySimulation={onApplySimulation}
       />
       <ProposalDialog
         agreement={proposalTarget}
@@ -60,6 +68,7 @@ export function ConciliacaoOverlays({
         }}
         onSubmitProposal={(agreementId, input) => {
           setAgreements((current) => appendProposalInMemory(current, agreementId, input));
+          toast.success("Contraproposta registrada em memória (simulação fictícia).");
         }}
       />
       <AgreementFormDialog

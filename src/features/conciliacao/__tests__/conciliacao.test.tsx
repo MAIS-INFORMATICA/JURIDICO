@@ -8,7 +8,8 @@ import {
 } from "@tanstack/react-router";
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { describe, expect, it } from "vitest";
+import { toast } from "sonner";
+import { describe, expect, it, vi } from "vitest";
 import { ConciliacaoPage } from "@/features/conciliacao/conciliacao-page";
 
 function renderConciliacaoPage(): void {
@@ -59,9 +60,9 @@ describe("Módulo Conciliação", () => {
     }
 
     expect(await screen.findByText("Histórico cronológico de propostas")).toBeInTheDocument();
-    expect(screen.getByText("67,2%")).toBeInTheDocument();
-    expect(screen.getByText(/16\.125,00/u)).toBeInTheDocument();
-    expect(screen.getByText(/5\.375,00/u)).toBeInTheDocument();
+    expect(screen.getAllByText("67,2%").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/16\.125,00/u).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/5\.375,00/u).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Ver processo vinculado" })).toHaveAttribute(
       "href",
       "/processos?processo=1002345-67.2026.8.26.0100",
@@ -69,6 +70,7 @@ describe("Módulo Conciliação", () => {
   });
 
   it("registra nova contraproposta com parcelamento e exibe estado vazio ao filtrar sem match", async () => {
+    const toastSpy = vi.spyOn(toast, "success");
     renderConciliacaoPage();
 
     const proposalButtons = await screen.findAllByRole("button", { name: "Contraproposta" });
@@ -90,6 +92,10 @@ describe("Módulo Conciliação", () => {
     fireEvent.click(screen.getByRole("button", { name: "Registrar rodada" }));
 
     expect(screen.getAllByText(/25\.500,00/u).length).toBeGreaterThan(0);
+    expect(toastSpy).toHaveBeenCalledWith(
+      "Contraproposta registrada em memória (simulação fictícia).",
+    );
+    toastSpy.mockRestore();
 
     fireEvent.change(
       screen.getByLabelText("Buscar conciliação por cliente, processo ou parte contrária"),

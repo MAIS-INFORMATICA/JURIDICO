@@ -49,6 +49,7 @@ export interface ClientFilters {
   readonly search: string;
   readonly area: "all" | AreaJuridica;
   readonly status: "all" | ClientStatus;
+  readonly powerOfAttorneyStatus: "all" | PowerOfAttorneyStatus;
 }
 
 export interface ClientFormValues {

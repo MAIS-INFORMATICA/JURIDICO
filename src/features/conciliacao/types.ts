@@ -80,3 +80,11 @@ export interface AgreementFinancialBreakdown {
   readonly attorneyFeesAmount: number;
   readonly clientNetAmount: number;
 }
+
+export interface InstallmentSimulation {
+  readonly installmentsCount: number;
+  readonly attorneyFeesPercent: number;
+  readonly monthlyInstallmentAmount: number;
+  readonly attorneyFeesAmount: number;
+  readonly clientNetAmount: number;
+}

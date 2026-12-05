@@ -10,6 +10,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { ClientChecklistPanel } from "@/features/clientes/components/client-checklist-panel";
+import { ClientCompletenessIndicator } from "@/features/clientes/components/client-completeness-indicator";
 import { ClientDetailInfo } from "@/features/clientes/components/client-detail-info";
 import {
   ClientPowerOfAttorneyBadge,
@@ -55,6 +56,8 @@ export function ClientDetailSheet({
                 Documento sintético: {client.maskedDocument} · Cadastro fictício demonstrativo
               </SheetDescription>
             </SheetHeader>
+
+            <ClientCompletenessIndicator client={client} variant="detailed" />
 
             <ClientDetailInfo client={client} />
 

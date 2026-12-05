@@ -2,8 +2,13 @@ import { ArrowRight, Eye } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CAPTACAO_ETAPAS } from "@/features/captacao/constants";
-import type { CaptacaoEtapa, CaptacaoUrgencia, LeadCaptacao } from "@/features/captacao/types";
+import { LeadChecklistProgress } from "@/features/captacao/components/lead-checklist-progress";
+import {
+  CAPTACAO_ETAPAS,
+  STAGE_BADGE_VARIANTS,
+  URGENCY_BADGE_VARIANTS,
+} from "@/features/captacao/constants";
+import type { LeadCaptacao } from "@/features/captacao/types";
 import { formatCaptacaoCurrency, getNextCaptacaoStage } from "@/features/captacao/utils";
 
 export interface LeadBoardProps {
@@ -11,22 +16,6 @@ export interface LeadBoardProps {
   readonly onSelectLead: (lead: LeadCaptacao) => void;
   readonly onAdvanceStage: (leadId: string) => void;
 }
-
-const STAGE_BADGE_VARIANT: Record<CaptacaoEtapa, "default" | "secondary" | "outline"> = {
-  "Novo contato": "outline",
-  Triagem: "secondary",
-  Proposta: "default",
-  Convertido: "secondary",
-};
-
-const URGENCY_BADGE_VARIANT: Record<
-  CaptacaoUrgencia,
-  "destructive" | "default" | "outline"
-> = {
-  Alta: "destructive",
-  Média: "default",
-  Baixa: "outline",
-};
 
 export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProps): ReactElement {
   return (
@@ -41,7 +30,7 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
           <div key={stage} className="dashboard-card flex flex-col gap-3 p-4">
             <div className="flex items-center justify-between border-b border-border pb-2.5">
               <h2 className="text-sm font-semibold text-foreground">{stage}</h2>
-              <Badge variant={STAGE_BADGE_VARIANT[stage]}>{stageLeads.length}</Badge>
+              <Badge variant={STAGE_BADGE_VARIANTS[stage]}>{stageLeads.length}</Badge>
             </div>
 
             {stageLeads.length === 0 ? (
@@ -65,7 +54,10 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                             {lead.city} · {lead.createdAtLabel}
                           </p>
                         </div>
-                        <Badge variant={URGENCY_BADGE_VARIANT[lead.urgency]} className="shrink-0 text-[10px]">
+                        <Badge
+                          variant={URGENCY_BADGE_VARIANTS[lead.urgency]}
+                          className="shrink-0 text-[10px]"
+                        >
                           {`Urgência ${lead.urgency}`}
                         </Badge>
                       </div>
@@ -77,6 +69,10 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                         <Badge variant="outline" className="text-[10px]">
                           {lead.channel}
                         </Badge>
+                      </div>
+
+                      <div className="mt-2.5">
+                        <LeadChecklistProgress leadName={lead.name} checklist={lead.checklist} />
                       </div>
 
                       <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">

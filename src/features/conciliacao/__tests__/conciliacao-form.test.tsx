@@ -8,7 +8,8 @@ import {
 } from "@tanstack/react-router";
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { describe, expect, it } from "vitest";
+import { toast } from "sonner";
+import { describe, expect, it, vi } from "vitest";
 import { ConciliacaoPage } from "@/features/conciliacao/conciliacao-page";
 
 function renderConciliacaoPage(): void {
@@ -36,6 +37,7 @@ describe("Módulo Conciliação — criação e edição de negociação", () =>
   it(
     "cria nova negociação / acordo em memória com cálculo demonstrativo na ficha",
     async () => {
+      const toastSpy = vi.spyOn(toast, "success");
       renderConciliacaoPage();
 
       fireEvent.click(await screen.findByRole("button", { name: "Nova negociação / acordo" }));
@@ -63,6 +65,8 @@ describe("Módulo Conciliação — criação e edição de negociação", () =>
       });
       fireEvent.click(screen.getByRole("button", { name: "Cadastrar negociação" }));
 
+      expect(toastSpy).toHaveBeenCalledWith("Negociação criada em memória (simulação fictícia).");
+      toastSpy.mockRestore();
       expect(screen.getAllByText("Lúcia Helena Fictícia").length).toBeGreaterThan(0);
 
       const detailButtons = screen.getAllByRole("button", { name: "Detalhes" });
@@ -71,9 +75,10 @@ describe("Módulo Conciliação — criação e edição de negociação", () =>
         fireEvent.click(firstButton);
       }
 
-      expect(await screen.findByText("75,0%")).toBeInTheDocument();
-      expect(screen.getByText(/24\.000,00/u)).toBeInTheDocument();
-      expect(screen.getByText(/6\.000,00/u)).toBeInTheDocument();
+      expect(await screen.findByText("Histórico cronológico de propostas")).toBeInTheDocument();
+      expect(screen.getAllByText("75,0%").length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/24\.000,00/u).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/6\.000,00/u).length).toBeGreaterThan(0);
     },
     15_000,
   );
@@ -81,6 +86,7 @@ describe("Módulo Conciliação — criação e edição de negociação", () =>
   it(
     "edita negociação existente em memória pela ficha lateral",
     async () => {
+      const toastSpy = vi.spyOn(toast, "success");
       renderConciliacaoPage();
 
       const detailButtons = await screen.findAllByRole("button", { name: "Detalhes" });
@@ -97,6 +103,8 @@ describe("Módulo Conciliação — criação e edição de negociação", () =>
       });
       fireEvent.click(screen.getByRole("button", { name: "Salvar alterações" }));
 
+      expect(toastSpy).toHaveBeenCalledWith("Negociação atualizada em memória (simulação fictícia).");
+      toastSpy.mockRestore();
       expect(screen.getByText("Sala Virtual Atualizada 09")).toBeInTheDocument();
     },
     15_000,

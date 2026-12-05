@@ -2,14 +2,12 @@ import { RotateCcw, Search } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import type { ClientFilters, ClientStatus } from "@/features/clientes/types";
+import { ClientFilterSelect } from "@/features/clientes/components/client-filter-select";
+import type {
+  ClientFilters,
+  ClientStatus,
+  PowerOfAttorneyStatus,
+} from "@/features/clientes/types";
 import type { AreaJuridica } from "@/features/shared/types";
 
 const AREA_OPTIONS: ReadonlyArray<"all" | AreaJuridica> = [
@@ -20,13 +18,12 @@ const AREA_OPTIONS: ReadonlyArray<"all" | AreaJuridica> = [
 
 const STATUS_OPTIONS: ReadonlyArray<"all" | ClientStatus> = ["all", "Ativo", "Em triagem", "Inativo"];
 
-function isAreaFilter(value: string): value is "all" | AreaJuridica {
-  return AREA_OPTIONS.some((option) => option === value);
-}
-
-function isStatusFilter(value: string): value is "all" | ClientStatus {
-  return STATUS_OPTIONS.some((option) => option === value);
-}
+const POA_OPTIONS: ReadonlyArray<"all" | PowerOfAttorneyStatus> = [
+  "all",
+  "Assinada",
+  "Pendente",
+  "Em revisão",
+];
 
 export interface ClientFiltersBarProps {
   readonly filters: ClientFilters;
@@ -40,7 +37,10 @@ export function ClientFiltersBar({
   onReset,
 }: ClientFiltersBarProps): ReactElement {
   const hasActiveFilter =
-    filters.search.trim().length > 0 || filters.area !== "all" || filters.status !== "all";
+    filters.search.trim().length > 0 ||
+    filters.area !== "all" ||
+    filters.status !== "all" ||
+    filters.powerOfAttorneyStatus !== "all";
 
   return (
     <section
@@ -64,43 +64,39 @@ export function ClientFiltersBar({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Select
+        <ClientFilterSelect
+          label="Filtrar por área jurídica"
+          placeholder="Área jurídica"
           value={filters.area}
-          onValueChange={(value) => {
-            if (isAreaFilter(value)) {
-              onFiltersChange({ ...filters, area: value });
-            }
+          allLabel="Todas as áreas"
+          options={AREA_OPTIONS}
+          widthClass="w-[180px]"
+          onChange={(area) => {
+            onFiltersChange({ ...filters, area });
           }}
-        >
-          <SelectTrigger aria-label="Filtrar por área jurídica" className="h-9 w-[190px] text-xs">
-            <SelectValue placeholder="Área jurídica" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todas as áreas</SelectItem>
-            <SelectItem value="Direito bancário">Direito bancário</SelectItem>
-            <SelectItem value="Direito previdenciário">Direito previdenciário</SelectItem>
-          </SelectContent>
-        </Select>
-
-        <Select
+        />
+        <ClientFilterSelect
+          label="Filtrar por status do cliente"
+          placeholder="Status"
           value={filters.status}
-          onValueChange={(value) => {
-            if (isStatusFilter(value)) {
-              onFiltersChange({ ...filters, status: value });
-            }
+          allLabel="Todos os status"
+          options={STATUS_OPTIONS}
+          widthClass="w-[150px]"
+          onChange={(status) => {
+            onFiltersChange({ ...filters, status });
           }}
-        >
-          <SelectTrigger aria-label="Filtrar por status do cliente" className="h-9 w-[160px] text-xs">
-            <SelectValue placeholder="Status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos os status</SelectItem>
-            <SelectItem value="Ativo">Ativo</SelectItem>
-            <SelectItem value="Em triagem">Em triagem</SelectItem>
-            <SelectItem value="Inativo">Inativo</SelectItem>
-          </SelectContent>
-        </Select>
-
+        />
+        <ClientFilterSelect
+          label="Filtrar por status da procuração"
+          placeholder="Procuração"
+          value={filters.powerOfAttorneyStatus}
+          allLabel="Procuração: Todas"
+          options={POA_OPTIONS}
+          widthClass="w-[170px]"
+          onChange={(powerOfAttorneyStatus) => {
+            onFiltersChange({ ...filters, powerOfAttorneyStatus });
+          }}
+        />
         {hasActiveFilter && (
           <Button type="button" variant="outline" size="sm" onClick={onReset}>
             <RotateCcw size={13} />

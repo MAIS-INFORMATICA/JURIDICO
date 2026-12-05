@@ -1,4 +1,4 @@
-import { Handshake } from "lucide-react";
+import { Download, Handshake } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { AgreementFilters } from "@/features/conciliacao/components/agreement-filters";
@@ -20,10 +20,22 @@ export function ConciliacaoPage(): ReactElement {
         title="Conciliação"
         subtitle={`Mesa demonstrativa de acordos e contrapropostas — ${state.office.name}`}
         actions={
-          <Button type="button" size="sm" onClick={state.handleOpenCreate}>
-            <Handshake size={15} />
-            Nova negociação / acordo
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={state.filteredAgreements.length === 0}
+              onClick={state.handleExportCsv}
+            >
+              <Download size={15} />
+              Exportar CSV (fictício)
+            </Button>
+            <Button type="button" size="sm" onClick={state.handleOpenCreate}>
+              <Handshake size={15} />
+              Nova negociação / acordo
+            </Button>
+          </div>
         }
       />
       <DemoBanner
@@ -83,6 +95,7 @@ export function ConciliacaoPage(): ReactElement {
           state.setProposalTargetId(null);
         }}
         onEditAgreement={state.handleOpenEdit}
+        onApplySimulation={state.handleApplySimulation}
         onFormOpenChange={state.handleFormOpenChange}
         onSaveAgreement={state.handleSaveAgreement}
       />

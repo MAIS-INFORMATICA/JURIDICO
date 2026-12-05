@@ -1,29 +1,35 @@
-import { UserRoundPlus } from "lucide-react";
 import { useState } from "react";
 import type { ReactElement } from "react";
-import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { CaptacaoContent } from "@/features/captacao/components/captacao-content";
+import { CaptacaoHeaderActions } from "@/features/captacao/components/captacao-header-actions";
 import { CaptacaoOverlays } from "@/features/captacao/components/captacao-overlays";
-import { LeadBoard } from "@/features/captacao/components/lead-board";
 import { LeadFilters } from "@/features/captacao/components/lead-filters";
 import { DEFAULT_CAPTACAO_FILTERS } from "@/features/captacao/constants";
+import { exportCaptacaoLeadsCsv } from "@/features/captacao/csv-export";
 import { INITIAL_CAPTACAO_LEADS } from "@/features/captacao/fixtures";
 import {
   advanceLeadInMemory,
   createLeadInMemory,
   updateLeadInMemory,
 } from "@/features/captacao/lead-mutations";
-import type { CaptacaoFilters, LeadCaptacao, LeadFormValues } from "@/features/captacao/types";
+import type {
+  CaptacaoFilters,
+  CaptacaoViewMode,
+  LeadCaptacao,
+  LeadFormValues,
+} from "@/features/captacao/types";
 import { buildCaptacaoMetrics, filterCaptacaoLeads } from "@/features/captacao/utils";
 import { DemoBanner } from "@/features/shared/components/demo-banner";
 import { MetricStrip } from "@/features/shared/components/metric-strip";
 import { PageHeader } from "@/features/shared/components/page-header";
-import { ScreenState } from "@/features/shared/components/screen-state";
 import { DEFAULT_DEMO_OFFICE_ID, getDemoOfficeById } from "@/features/shared/office-demo";
 import type { DemoOfficeId, ScreenViewState } from "@/features/shared/types";
 
 export function CaptacaoPage(): ReactElement {
   const [officeId, setOfficeId] = useState<DemoOfficeId>(DEFAULT_DEMO_OFFICE_ID);
   const [viewState, setViewState] = useState<ScreenViewState>("normal");
+  const [viewMode, setViewMode] = useState<CaptacaoViewMode>("board");
   const [leads, setLeads] = useState<ReadonlyArray<LeadCaptacao>>(INITIAL_CAPTACAO_LEADS);
   const [filters, setFilters] = useState<CaptacaoFilters>(DEFAULT_CAPTACAO_FILTERS);
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
@@ -40,13 +46,10 @@ export function CaptacaoPage(): ReactElement {
   const editingLead =
     editingLeadId === null ? undefined : officeLeads.find((lead) => lead.id === editingLeadId);
   const metrics = buildCaptacaoMetrics(officeLeads);
-  const effectiveState: ScreenViewState =
-    viewState === "normal" && filteredLeads.length === 0 ? "empty" : viewState;
 
   function handleSaveLead(values: LeadFormValues, targetId: string | null): void {
     if (targetId === null) {
-      const createdLead = createLeadInMemory(officeId, values);
-      setLeads((current) => [createdLead, ...current]);
+      setLeads((current) => [createLeadInMemory(officeId, values), ...current]);
     } else {
       setLeads((current) => updateLeadInMemory(current, targetId, values));
     }
@@ -60,17 +63,17 @@ export function CaptacaoPage(): ReactElement {
         title="Captação"
         subtitle={`Funil demonstrativo de triagem inicial — ${office.name}`}
         actions={
-          <Button
-            type="button"
-            size="sm"
-            onClick={() => {
+          <CaptacaoHeaderActions
+            canExport={filteredLeads.length > 0}
+            onExportCsv={() => {
+              exportCaptacaoLeadsCsv(filteredLeads, office.name);
+              toast.success(`CSV fictício exportado (${filteredLeads.length} captações).`);
+            }}
+            onNewLead={() => {
               setEditingLeadId(null);
               setIsDialogOpen(true);
             }}
-          >
-            <UserRoundPlus size={15} />
-            Nova captação
-          </Button>
+          />
         }
       />
       <DemoBanner
@@ -91,31 +94,25 @@ export function CaptacaoPage(): ReactElement {
           setFilters(DEFAULT_CAPTACAO_FILTERS);
         }}
       />
-      {effectiveState === "normal" ? (
-        <LeadBoard
-          leads={filteredLeads}
-          onSelectLead={(lead) => {
-            setSelectedLeadId(lead.id);
-          }}
-          onAdvanceStage={(leadId) => {
-            setLeads((current) => advanceLeadInMemory(current, leadId));
-          }}
-        />
-      ) : (
-        <ScreenState
-          state={effectiveState}
-          emptyTitle="Nenhuma captação encontrada"
-          emptyDescription="Nenhum lead fictício corresponde aos filtros atuais neste escritório demonstrativo."
-          emptyActionLabel="Limpar filtros"
-          onEmptyAction={() => {
-            setFilters(DEFAULT_CAPTACAO_FILTERS);
-            setViewState("normal");
-          }}
-          onRetry={() => {
-            setViewState("normal");
-          }}
-        />
-      )}
+      <CaptacaoContent
+        viewMode={viewMode}
+        viewState={viewState}
+        leads={filteredLeads}
+        onViewModeChange={setViewMode}
+        onSelectLead={(lead) => {
+          setSelectedLeadId(lead.id);
+        }}
+        onAdvanceStage={(leadId) => {
+          setLeads((current) => advanceLeadInMemory(current, leadId));
+        }}
+        onEmptyAction={() => {
+          setFilters(DEFAULT_CAPTACAO_FILTERS);
+          setViewState("normal");
+        }}
+        onRetry={() => {
+          setViewState("normal");
+        }}
+      />
       <CaptacaoOverlays
         selectedLead={selectedLead}
         editingLead={editingLead}
@@ -123,6 +120,7 @@ export function CaptacaoPage(): ReactElement {
         defaultResponsible={defaultResponsible}
         defaultArea={office.primaryArea}
         setLeads={setLeads}
+        onSelectLeadId={setSelectedLeadId}
         onCloseDetail={() => {
           setSelectedLeadId(null);
         }}

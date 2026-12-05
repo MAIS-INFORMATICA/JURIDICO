@@ -11,6 +11,7 @@ export const EMPTY_CLIENT_FILTERS: ClientFilters = {
   search: "",
   area: "all",
   status: "all",
+  powerOfAttorneyStatus: "all",
 };
 
 const DEFAULT_CLIENT_DOCUMENT_TEMPLATES: ReadonlyArray<{ readonly id: string; readonly label: string }> = [
@@ -116,6 +117,12 @@ export function matchesClientFilters(client: ClientProfile, filters: ClientFilte
     return false;
   }
   if (filters.status !== "all" && client.status !== filters.status) {
+    return false;
+  }
+  if (
+    filters.powerOfAttorneyStatus !== "all" &&
+    client.powerOfAttorneyStatus !== filters.powerOfAttorneyStatus
+  ) {
     return false;
   }
   const term = filters.search.trim().toLocaleLowerCase("pt-BR");
