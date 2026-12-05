@@ -8,19 +8,19 @@ import { ProcessDetailSheet } from "@/features/processos/components/process-deta
 import { ProcessFiltersBar } from "@/features/processos/components/process-filters";
 import { ProcessFormDialog } from "@/features/processos/components/process-form-dialog";
 import { ProcessUrlChip } from "@/features/processos/components/process-url-chip";
+import { INITIAL_PROCESSES, filterProcessesByOffice, findProcessByKey } from "@/features/processos/fixtures";
 import {
-  INITIAL_PROCESSES,
-  filterProcessesByOffice,
-  findProcessByKey,
-} from "@/features/processos/fixtures";
+  appendDeadlineToProcess,
+  createProcessFromForm,
+  updateProcessInList,
+} from "@/features/processos/process-form-helpers";
 import {
   EMPTY_PROCESS_FILTERS,
   buildProcessMetrics,
-  createProcessFromForm,
   matchesProcessFilters,
   resolveInitialOffice,
 } from "@/features/processos/process-helpers";
-import type { LegalProcess, ProcessFilters, ProcessFormValues } from "@/features/processos/types";
+import type { LegalProcess, NewDeadlineInput, ProcessFilters, ProcessFormValues } from "@/features/processos/types";
 import { DemoBanner } from "@/features/shared/components/demo-banner";
 import { MetricStrip } from "@/features/shared/components/metric-strip";
 import { PageHeader } from "@/features/shared/components/page-header";
@@ -45,18 +45,18 @@ export function ProcessosPage({
   const [viewState, setViewState] = useState<ScreenViewState>("normal");
   const [filters, setFilters] = useState<ProcessFilters>(EMPTY_PROCESS_FILTERS);
   const [clientFilterId, setClientFilterId] = useState<string | undefined>(initialClientId);
-  const [selectedProcessKey, setSelectedProcessKey] = useState<string | undefined>(
-    initialProcessId,
-  );
+  const [selectedProcessKey, setSelectedProcessKey] = useState<string | undefined>(initialProcessId);
   const [formOpen, setFormOpen] = useState(false);
+  const [editingProcess, setEditingProcess] = useState<LegalProcess | undefined>();
+  const [deadlineSeed, setDeadlineSeed] = useState(1);
 
   useEffect(() => {
     setClientFilterId(initialClientId);
     setSelectedProcessKey(initialProcessId);
     if (initialClientId !== undefined || initialProcessId !== undefined) {
-      setOfficeId(resolveInitialOffice(processes, initialClientId, initialProcessId));
+      setOfficeId(resolveInitialOffice(INITIAL_PROCESSES, initialClientId, initialProcessId));
     }
-  }, [initialClientId, initialProcessId, processes]);
+  }, [initialClientId, initialProcessId]);
 
   const office = getDemoOfficeById(officeId);
   const officeClients = useMemo(() => filterClientsByOffice(INITIAL_CLIENTS, officeId), [officeId]);
@@ -79,11 +79,23 @@ export function ProcessosPage({
     }
   }
 
-  function handleCreateProcess(values: ProcessFormValues): void {
+  function handleSaveProcess(values: ProcessFormValues): void {
+    if (editingProcess !== undefined) {
+      setProcesses((current) => updateProcessInList(current, editingProcess.id, values));
+      setSelectedProcessKey(editingProcess.id);
+      setFormOpen(false);
+      setEditingProcess(undefined);
+      return;
+    }
     const created = createProcessFromForm(values, officeId, processes.length + 1);
     setProcesses((current) => [created, ...current]);
     setFormOpen(false);
     setSelectedProcessKey(created.id);
+  }
+
+  function handleAddDeadline(processId: string, input: NewDeadlineInput): void {
+    setProcesses((current) => appendDeadlineToProcess(current, processId, input, deadlineSeed));
+    setDeadlineSeed((current) => current + 1);
   }
 
   return (
@@ -92,7 +104,7 @@ export function ProcessosPage({
         title="Processos"
         subtitle={`${office.name} · ${office.city} · Acervo demonstrativo`}
         actions={
-          <Button type="button" onClick={() => { setFormOpen(true); }}>
+          <Button type="button" onClick={() => { setEditingProcess(undefined); setFormOpen(true); }}>
             <Plus size={15} />
             Novo processo
           </Button>
@@ -100,45 +112,32 @@ export function ProcessosPage({
       />
       <DemoBanner
         officeId={officeId}
-        onOfficeChange={(nextOffice) => {
-          setOfficeId(nextOffice);
-          setClientFilterId(undefined);
-          setSelectedProcessKey(undefined);
-        }}
+        onOfficeChange={(nextOffice) => { setOfficeId(nextOffice); setClientFilterId(undefined); setSelectedProcessKey(undefined); }}
         viewState={viewState}
         onViewStateChange={setViewState}
       />
       <MetricStrip items={metrics} />
-      <ProcessUrlChip
-        clientFilterId={clientFilterId}
-        clientName={filteredClient?.name}
-        processId={initialProcessId}
-        onClear={handleClearRouteFilter}
-      />
-      <ProcessFiltersBar
-        filters={filters}
-        onFiltersChange={setFilters}
-        onReset={() => { setFilters(EMPTY_PROCESS_FILTERS); }}
-      />
+      <ProcessUrlChip clientFilterId={clientFilterId} clientName={filteredClient?.name} processId={initialProcessId} onClear={handleClearRouteFilter} />
+      <ProcessFiltersBar filters={filters} onFiltersChange={setFilters} onReset={() => { setFilters(EMPTY_PROCESS_FILTERS); }} />
       <ProcessContent
         viewState={viewState}
         processes={filteredProcesses}
         onResetViewState={() => { setViewState("normal"); }}
-        onClearAllFilters={() => {
-          setFilters(EMPTY_PROCESS_FILTERS);
-          handleClearRouteFilter();
-        }}
+        onClearAllFilters={() => { setFilters(EMPTY_PROCESS_FILTERS); handleClearRouteFilter(); }}
         onSelectProcess={(process) => { setSelectedProcessKey(process.id); }}
       />
       <ProcessDetailSheet
         process={selectedProcess}
         onClose={() => { setSelectedProcessKey(undefined); }}
+        onEdit={(process) => { setEditingProcess(process); setFormOpen(true); }}
+        onAddDeadline={handleAddDeadline}
       />
       <ProcessFormDialog
         open={formOpen}
         officeClients={officeClients}
+        editingProcess={editingProcess}
         onOpenChange={setFormOpen}
-        onSubmit={handleCreateProcess}
+        onSubmit={handleSaveProcess}
       />
     </div>
   );

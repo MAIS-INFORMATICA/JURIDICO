@@ -1,5 +1,5 @@
 import { INITIAL_CLIENTS } from "@/features/clientes/fixtures";
-import type { LegalProcess, ProcessFilters, ProcessFormValues } from "@/features/processos/types";
+import type { LegalProcess, ProcessFilters } from "@/features/processos/types";
 import type { MetricStripItem } from "@/features/shared/components/metric-strip";
 import { DEFAULT_DEMO_OFFICE_ID } from "@/features/shared/office-demo";
 import type { DemoOfficeId } from "@/features/shared/types";
@@ -9,23 +9,9 @@ export const EMPTY_PROCESS_FILTERS: ProcessFilters = {
   area: "all",
   phase: "all",
   status: "all",
+  priority: "all",
+  courtSystem: "all",
 };
-
-export function createProcessFromForm(
-  values: ProcessFormValues,
-  officeId: DemoOfficeId,
-  indexSeed: number,
-): LegalProcess {
-  return {
-    ...values,
-    id: `proc-local-${indexSeed}`,
-    officeId,
-    updatedAt: "04/12/2026",
-    deadlines: [],
-    syntheticDocumentTitle: "Peça sintética · Registro Demonstrativo",
-    syntheticDocumentPreview: `Registro fictício criado em memória para ${values.clientName} (${values.cnjNumber}). Sem persistência ou anexo externo.`,
-  };
-}
 
 export function matchesProcessFilters(
   process: LegalProcess,
@@ -44,11 +30,17 @@ export function matchesProcessFilters(
   if (filters.status !== "all" && process.status !== filters.status) {
     return false;
   }
+  if (filters.priority !== "all" && process.priority !== filters.priority) {
+    return false;
+  }
+  if (filters.courtSystem !== "all" && process.courtSystem !== filters.courtSystem) {
+    return false;
+  }
   const term = filters.search.trim().toLocaleLowerCase("pt-BR");
   if (term.length === 0) {
     return true;
   }
-  const haystack = `${process.cnjNumber} ${process.clientName} ${process.subject} ${process.court}`
+  const haystack = `${process.cnjNumber} ${process.clientName} ${process.opposingParty} ${process.subject} ${process.proceduralClass} ${process.court}`
     .toLocaleLowerCase("pt-BR");
   return haystack.includes(term);
 }

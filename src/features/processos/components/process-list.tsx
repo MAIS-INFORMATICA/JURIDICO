@@ -9,7 +9,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ProcessStatusBadge } from "@/features/processos/components/process-status-badge";
+import { ProcessCards } from "@/features/processos/components/process-cards";
+import {
+  ProcessPriorityBadge,
+  ProcessSecretBadge,
+  ProcessStatusBadge,
+} from "@/features/processos/components/process-status-badge";
 import type { LegalProcess } from "@/features/processos/types";
 
 export interface ProcessListProps {
@@ -25,10 +30,10 @@ export function ProcessList({ processes, onSelectProcess }: ProcessListProps): R
           <TableHeader>
             <TableRow>
               <TableHead className="pl-5 text-xs">Número CNJ / Assunto</TableHead>
-              <TableHead className="text-xs">Cliente</TableHead>
-              <TableHead className="text-xs">Área</TableHead>
+              <TableHead className="text-xs">Cliente / Parte contrária</TableHead>
+              <TableHead className="text-xs">Sistema / Grau</TableHead>
               <TableHead className="text-xs">Fase</TableHead>
-              <TableHead className="text-xs">Status</TableHead>
+              <TableHead className="text-xs">Status / Marcadores</TableHead>
               <TableHead className="text-xs">Prazos</TableHead>
               <TableHead className="pr-5 text-right text-xs">Ação</TableHead>
             </TableRow>
@@ -48,11 +53,20 @@ export function ProcessList({ processes, onSelectProcess }: ProcessListProps): R
                   </div>
                   <div className="text-[11px] text-muted-foreground">{process.subject}</div>
                 </TableCell>
-                <TableCell className="text-xs font-medium">{process.clientName}</TableCell>
-                <TableCell className="text-xs">{process.area}</TableCell>
+                <TableCell>
+                  <div className="text-xs font-medium text-foreground">{process.clientName}</div>
+                  <div className="text-[11px] text-muted-foreground">vs {process.opposingParty}</div>
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground">
+                  {process.courtSystem} · {process.instance}
+                </TableCell>
                 <TableCell className="text-xs text-muted-foreground">{process.phase}</TableCell>
                 <TableCell>
-                  <ProcessStatusBadge status={process.status} />
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <ProcessStatusBadge status={process.status} />
+                    <ProcessPriorityBadge priority={process.priority} />
+                    <ProcessSecretBadge secretJustice={process.secretJustice} />
+                  </div>
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
@@ -85,49 +99,7 @@ export function ProcessList({ processes, onSelectProcess }: ProcessListProps): R
         </Table>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:hidden">
-        {processes.map((process) => (
-          <article key={process.id} className="dashboard-card flex flex-col gap-3 p-4">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="font-mono text-xs font-semibold text-foreground">
-                  {process.cnjNumber}
-                </p>
-                <h2 className="mt-0.5 text-sm font-semibold text-foreground">
-                  {process.clientName}
-                </h2>
-                <p className="text-[11px] text-muted-foreground">{process.subject}</p>
-              </div>
-              <ProcessStatusBadge status={process.status} />
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-              <div>
-                <span className="block text-[10px] uppercase">Área</span>
-                <span className="font-medium text-foreground">{process.area}</span>
-              </div>
-              <div>
-                <span className="block text-[10px] uppercase">Fase</span>
-                <span className="font-medium text-foreground">{process.phase}</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-between border-t border-border pt-2.5">
-              <span className="text-[11px] text-muted-foreground">
-                {process.deadlines.length} prazo(s) · {process.court}
-              </span>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  onSelectProcess(process);
-                }}
-              >
-                Abrir ficha
-              </Button>
-            </div>
-          </article>
-        ))}
-      </div>
+      <ProcessCards processes={processes} onSelectProcess={onSelectProcess} />
     </>
   );
 }
