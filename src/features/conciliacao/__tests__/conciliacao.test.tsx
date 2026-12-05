@@ -49,7 +49,7 @@ describe("Módulo Conciliação", () => {
     expect(screen.queryByText("Maria Aparecida Silva")).not.toBeInTheDocument();
   });
 
-  it("abre detalhes com histórico cronológico e link para processos", async () => {
+  it("abre detalhes com cálculo de recuperação, líquido ao cliente e link com processo", async () => {
     renderConciliacaoPage();
 
     const detailButtons = await screen.findAllByRole("button", { name: "Detalhes" });
@@ -59,13 +59,16 @@ describe("Módulo Conciliação", () => {
     }
 
     expect(await screen.findByText("Histórico cronológico de propostas")).toBeInTheDocument();
+    expect(screen.getByText("67,2%")).toBeInTheDocument();
+    expect(screen.getByText(/16\.125,00/u)).toBeInTheDocument();
+    expect(screen.getByText(/5\.375,00/u)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ver processo vinculado" })).toHaveAttribute(
       "href",
-      "/processos",
+      "/processos?processo=1002345-67.2026.8.26.0100",
     );
   });
 
-  it("registra nova contraproposta em memória e exibe estado vazio ao filtrar sem match", async () => {
+  it("registra nova contraproposta com parcelamento e exibe estado vazio ao filtrar sem match", async () => {
     renderConciliacaoPage();
 
     const proposalButtons = await screen.findAllByRole("button", { name: "Contraproposta" });
@@ -77,6 +80,9 @@ describe("Módulo Conciliação", () => {
     expect(await screen.findByText("Nova contraproposta")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Valor da proposta (R$)"), {
       target: { value: "25500" },
+    });
+    fireEvent.change(screen.getByLabelText("Parcelamento / condição"), {
+      target: { value: "3x mensais sem juros" },
     });
     fireEvent.change(screen.getByLabelText("Observações da rodada"), {
       target: { value: "Oferta ajustada em teste unitário." },

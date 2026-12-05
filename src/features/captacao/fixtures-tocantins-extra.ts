@@ -1,0 +1,78 @@
+import type { LeadCaptacao } from "@/features/captacao/types";
+
+export const TOCANTINS_CAPTACAO_EXTRA: ReadonlyArray<LeadCaptacao> = [
+  {
+    id: "lead-nt-3",
+    officeId: "nucleo-tocantins",
+    name: "Cláudia Regina Tavares",
+    phone: "(63) 99000-7788",
+    email: "claudia.tavares@exemplo.test",
+    whatsapp: "(63) 99000-7788 · WhatsApp",
+    maskedDocument: "***.198.430-**",
+    city: "Araguaína/TO",
+    subject: "Pensão por morte e dependência",
+    summary:
+      "Lead fictício buscando comprovação de união estável e análise de retroativos administrativos.",
+    area: "Direito previdenciário",
+    channel: "Site institucional",
+    stage: "Proposta",
+    urgency: "Alta",
+    referredBy: "Busca orgânica — artigo pensão por morte",
+    estimatedValue: 29_500,
+    createdAtLabel: "Há 3 dias",
+    nextFollowUpLabel: "08/12/2026 · 11:00",
+    responsible: "Dr. Lucas Andrade",
+    feeModel: "Misto",
+    feeProposalNote: "Taxa administrativa R$ 900,00 + 25% sobre valores retroativos.",
+    checklist: [
+      { id: "chk-1", label: "Reunir comprovantes de residência", done: true },
+      { id: "chk-2", label: "Conferir certidões em simulação", done: true },
+      { id: "chk-3", label: "Apresentar proposta de atuação", done: true },
+    ],
+    notesHistory: [
+      {
+        id: "note-nt-3",
+        dateLabel: "Há 1 dia",
+        author: "Dr. Lucas Andrade",
+        text: "Reunião online concluída com familiares; minuta enviada para aceite.",
+      },
+    ],
+  },
+  {
+    id: "lead-nt-4",
+    officeId: "nucleo-tocantins",
+    name: "Marcos Paulo Azevedo",
+    phone: "(63) 99000-8899",
+    email: "marcos.azevedo@exemplo.test",
+    whatsapp: "(63) 99000-8899 · Comercial",
+    maskedDocument: "***.559.012-**",
+    city: "Gurupi/TO",
+    subject: "Contestação de débito bancário não reconhecido",
+    summary:
+      "Lead demonstrativo envolvendo débito automático após contratação de benefício previdenciário.",
+    area: "Direito bancário",
+    channel: "Parceria",
+    stage: "Convertido",
+    urgency: "Baixa",
+    referredBy: "Associação de Aposentados do Sul do TO",
+    estimatedValue: 12_700,
+    createdAtLabel: "Há 5 dias",
+    nextFollowUpLabel: "Convertido em cliente",
+    responsible: "Dra. Beatriz Nogueira",
+    feeModel: "Êxito (%)",
+    feeProposalNote: "30% sobre indenização e devolução de valores descontados.",
+    checklist: [
+      { id: "chk-1", label: "Extrato de benefício analisado", done: true },
+      { id: "chk-2", label: "Protocolo de contestação registrado", done: true },
+      { id: "chk-3", label: "Cliente integrado ao cadastro fictício", done: true },
+    ],
+    notesHistory: [
+      {
+        id: "note-nt-4",
+        dateLabel: "Há 3 dias",
+        author: "Dra. Beatriz Nogueira",
+        text: "Documentação completa recebida e assinada digitalmente.",
+      },
+    ],
+  },
+];

@@ -2,6 +2,8 @@ import type {
   CaptacaoCanal,
   CaptacaoEtapa,
   CaptacaoFilters,
+  CaptacaoHonorarioModelo,
+  CaptacaoUrgencia,
 } from "@/features/captacao/types";
 import type { AreaJuridica } from "@/features/shared/types";
 
@@ -24,9 +26,18 @@ export const CAPTACAO_ETAPAS: ReadonlyArray<CaptacaoEtapa> = [
   "Convertido",
 ];
 
+export const CAPTACAO_URGENCIAS: ReadonlyArray<CaptacaoUrgencia> = ["Alta", "Média", "Baixa"];
+
+export const CAPTACAO_FEE_MODELS: ReadonlyArray<CaptacaoHonorarioModelo> = [
+  "Êxito (%)",
+  "Fixo",
+  "Misto",
+];
+
 export const DEFAULT_CAPTACAO_FILTERS: CaptacaoFilters = {
   query: "",
   area: "todas",
   channel: "todos",
   stage: "todas",
+  urgency: "todas",
 };

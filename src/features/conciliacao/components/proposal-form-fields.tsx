@@ -9,16 +9,18 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { CONCILIACAO_STATUSES, PROPOSAL_AUTHORS } from "@/features/conciliacao/constants";
 import type { ConciliacaoStatus, ProposalAuthor } from "@/features/conciliacao/types";
-import { CONCILIACAO_STATUSES, PROPOSAL_AUTHORS } from "@/features/conciliacao/utils";
 
 export interface ProposalFormFieldsProps {
   readonly author: ProposalAuthor;
   readonly amountText: string;
+  readonly installmentCondition: string;
   readonly resultingStatus: ConciliacaoStatus;
   readonly notes: string;
   readonly onAuthorChange: (author: ProposalAuthor) => void;
   readonly onAmountTextChange: (value: string) => void;
+  readonly onInstallmentConditionChange: (value: string) => void;
   readonly onResultingStatusChange: (status: ConciliacaoStatus) => void;
   readonly onNotesChange: (value: string) => void;
 }
@@ -34,10 +36,12 @@ function resolveStatus(value: string): ConciliacaoStatus {
 export function ProposalFormFields({
   author,
   amountText,
+  installmentCondition,
   resultingStatus,
   notes,
   onAuthorChange,
   onAmountTextChange,
+  onInstallmentConditionChange,
   onResultingStatusChange,
   onNotesChange,
 }: ProposalFormFieldsProps): ReactElement {
@@ -80,25 +84,39 @@ export function ProposalFormFields({
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <Label>Status resultante</Label>
-        <Select
-          value={resultingStatus}
-          onValueChange={(value) => {
-            onResultingStatusChange(resolveStatus(value));
-          }}
-        >
-          <SelectTrigger aria-label="Status resultante da rodada" className="text-xs">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {CONCILIACAO_STATUSES.map((status) => (
-              <SelectItem key={status} value={status} className="text-xs">
-                {status}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor="proposal-installment">Parcelamento / condição</Label>
+          <Input
+            id="proposal-installment"
+            placeholder="Ex.: Parcela única ou 3x mensais"
+            value={installmentCondition}
+            onChange={(event) => {
+              onInstallmentConditionChange(event.target.value);
+            }}
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label>Status resultante</Label>
+          <Select
+            value={resultingStatus}
+            onValueChange={(value) => {
+              onResultingStatusChange(resolveStatus(value));
+            }}
+          >
+            <SelectTrigger aria-label="Status resultante da rodada" className="text-xs">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {CONCILIACAO_STATUSES.map((status) => (
+                <SelectItem key={status} value={status} className="text-xs">
+                  {status}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="space-y-1.5">

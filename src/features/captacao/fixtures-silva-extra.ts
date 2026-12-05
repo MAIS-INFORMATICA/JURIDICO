@@ -1,0 +1,78 @@
+import type { LeadCaptacao } from "@/features/captacao/types";
+
+export const SILVA_CAPTACAO_EXTRA: ReadonlyArray<LeadCaptacao> = [
+  {
+    id: "lead-sa-3",
+    officeId: "silva-associados",
+    name: "Sônia Beatriz Carvalho",
+    phone: "(11) 99000-3344",
+    email: "sonia.carvalho@exemplo.test",
+    whatsapp: "(11) 99000-3344 · Tarde",
+    maskedDocument: "***.785.120-**",
+    city: "Santo André/SP",
+    subject: "Aposentadoria por tempo especial",
+    summary:
+      "Contato fictício com histórico de exposição a ruído industrial e dúvida sobre conversão de período especial.",
+    area: "Direito previdenciário",
+    channel: "Parceria",
+    stage: "Proposta",
+    urgency: "Média",
+    referredBy: "Sindicato Metalúrgicos ABC (parceria)",
+    estimatedValue: 42_500,
+    createdAtLabel: "Há 2 dias",
+    nextFollowUpLabel: "09/12/2026 · 16:00",
+    responsible: "Dra. Camila Duarte",
+    feeModel: "Êxito (%)",
+    feeProposalNote: "3 parcelas iniciais do benefício + 25% dos atrasados administrativos.",
+    checklist: [
+      { id: "chk-1", label: "Conferir CNIS demonstrativo", done: true },
+      { id: "chk-2", label: "Revisar PPP e laudos técnicos", done: true },
+      { id: "chk-3", label: "Enviar minuta de honorários", done: true },
+    ],
+    notesHistory: [
+      {
+        id: "note-sa-3",
+        dateLabel: "Há 1 dia",
+        author: "Dra. Camila Duarte",
+        text: "Minuta encaminhada por e-mail; retorno agendado para assinatura.",
+      },
+    ],
+  },
+  {
+    id: "lead-sa-4",
+    officeId: "silva-associados",
+    name: "Gustavo Henrique Barros",
+    phone: "(11) 99000-4455",
+    email: "gustavo.barros@exemplo.test",
+    whatsapp: "(11) 99000-4455 · Qualquer horário",
+    maskedDocument: "***.903.651-**",
+    city: "Osasco/SP",
+    subject: "Cartão de crédito com reserva de margem",
+    summary:
+      "Lead demonstrativo sobre contratação de RMC sem ciência expressa e renovação automática de fatura mínima.",
+    area: "Direito bancário",
+    channel: "Atendimento presencial",
+    stage: "Convertido",
+    urgency: "Baixa",
+    referredBy: "Recepção do escritório (visita direta)",
+    estimatedValue: 15_900,
+    createdAtLabel: "Há 4 dias",
+    nextFollowUpLabel: "Encaminhado para inicial",
+    responsible: "Dr. Rafael Monteiro",
+    feeModel: "Fixo",
+    feeProposalNote: "Honorários fixos de R$ 2.500,00 em 5 parcelas mensais.",
+    checklist: [
+      { id: "chk-1", label: "Confirmar documento pessoal fictício", done: true },
+      { id: "chk-2", label: "Solicitar contrato e extratos bancários", done: true },
+      { id: "chk-3", label: "Procuração assinada em simulação", done: true },
+    ],
+    notesHistory: [
+      {
+        id: "note-sa-4",
+        dateLabel: "Há 2 dias",
+        author: "Dr. Rafael Monteiro",
+        text: "Contrato assinado em atendimento presencial e cadastro migrado.",
+      },
+    ],
+  },
+];
