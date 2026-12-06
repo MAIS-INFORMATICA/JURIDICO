@@ -8,13 +8,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { AgreementProcessLinkField } from "@/features/conciliacao/components/agreement-process-link-field";
 import type { AgreementFormDraft } from "@/features/conciliacao/components/agreement-form-types";
 import { CONCILIACAO_AREAS, CONCILIACAO_STATUSES } from "@/features/conciliacao/constants";
 import type { ConciliacaoStatus } from "@/features/conciliacao/types";
+import type { LegalProcess } from "@/features/processos/types";
 import type { AreaJuridica } from "@/features/shared/types";
 
 export interface AgreementFormSectionProps {
   readonly draft: AgreementFormDraft;
+  readonly officeProcesses?: ReadonlyArray<LegalProcess> | undefined;
   readonly onChange: (patch: Partial<AgreementFormDraft>) => void;
 }
 
@@ -28,6 +31,7 @@ function resolveStatus(value: string): ConciliacaoStatus {
 
 export function AgreementFormPartySection({
   draft,
+  officeProcesses = [],
   onChange,
 }: AgreementFormSectionProps): ReactElement {
   return (
@@ -35,6 +39,12 @@ export function AgreementFormPartySection({
       <legend className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
         1. Partes e processo vinculado
       </legend>
+
+      <AgreementProcessLinkField
+        officeProcesses={officeProcesses}
+        draft={draft}
+        onChange={onChange}
+      />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="min-w-0 space-y-1.5">
@@ -57,7 +67,11 @@ export function AgreementFormPartySection({
             placeholder="1002345-67.2026.8.26.0100"
             value={draft.processNumber}
             onChange={(event) => {
-              onChange({ processNumber: event.target.value });
+              onChange({
+                processNumber: event.target.value,
+                processId: "",
+                clientId: "",
+              });
             }}
           />
         </div>

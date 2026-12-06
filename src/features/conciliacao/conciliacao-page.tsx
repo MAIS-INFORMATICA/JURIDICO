@@ -84,6 +84,7 @@ export function ConciliacaoPage(): ReactElement {
         />
       )}
       <ConciliacaoOverlays
+        officeId={state.officeId}
         selectedAgreement={state.selectedAgreement}
         proposalTarget={state.proposalTarget}
         editingAgreement={state.editingAgreement}

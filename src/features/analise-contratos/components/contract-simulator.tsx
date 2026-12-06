@@ -3,6 +3,8 @@ import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { lookupBcbReference } from "@/features/analise-contratos/bcb-reference";
+import { ContractBcbReferenceCard } from "@/features/analise-contratos/components/contract-bcb-reference-card";
 import { calculateContractRevision } from "@/features/analise-contratos/contract-revision";
 import { formatContractBrl } from "@/features/analise-contratos/types";
 import type { ContractAnalysis } from "@/features/analise-contratos/types";
@@ -19,6 +21,10 @@ export function ContractSimulator({
   onSimulatedRateChange,
 }: ContractSimulatorProps): ReactElement {
   const revision = calculateContractRevision(analysis, simulatedRate);
+  const bcbReference = lookupBcbReference({
+    modality: analysis.modality,
+    contractDate: analysis.contractDate,
+  });
   const diffFormatted = `${revision.rateDifferencePp > 0 ? "+" : ""}${revision.rateDifferencePp.toFixed(2).replace(".", ",")} p.p.`;
   const sliderMax = Math.max(8, Math.ceil(analysis.appliedMonthlyRate + 1));
 
@@ -86,7 +92,10 @@ export function ContractSimulator({
       <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
         <div className="min-w-0 rounded-md bg-muted/60 p-2.5">
           <span className="block text-[11px] text-muted-foreground">Diferença de juros</span>
-          <strong className="block break-words text-gold tabular-nums" data-testid="contract-sim-rate-diff">
+          <strong
+            className="block break-words text-gold tabular-nums"
+            data-testid="contract-sim-rate-diff"
+          >
             {diffFormatted}
           </strong>
         </div>
@@ -111,6 +120,8 @@ export function ContractSimulator({
           </strong>
         </div>
       </div>
+
+      <ContractBcbReferenceCard reference={bcbReference} onApplyRate={onSimulatedRateChange} />
     </section>
   );
 }

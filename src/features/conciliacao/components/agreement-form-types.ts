@@ -7,6 +7,8 @@ import type {
 import type { AreaJuridica } from "@/features/shared/types";
 
 export interface AgreementFormDraft {
+  readonly processId: string;
+  readonly clientId: string;
   readonly clientName: string;
   readonly processNumber: string;
   readonly opposingParty: string;
@@ -32,6 +34,8 @@ export function buildAgreementFormDraft(
 ): AgreementFormDraft {
   if (editingAgreement !== undefined) {
     return {
+      processId: editingAgreement.processId ?? "",
+      clientId: editingAgreement.clientId ?? "",
       clientName: editingAgreement.clientName,
       processNumber: editingAgreement.processNumber,
       opposingParty: editingAgreement.opposingParty,
@@ -51,6 +55,8 @@ export function buildAgreementFormDraft(
     };
   }
   return {
+    processId: "",
+    clientId: "",
     clientName: "",
     processNumber: "",
     opposingParty: "",
@@ -102,6 +108,8 @@ export function parseAgreementFormDraft(
   return {
     ok: true,
     values: {
+      processId: draft.processId.trim().length > 0 ? draft.processId.trim() : undefined,
+      clientId: draft.clientId.trim().length > 0 ? draft.clientId.trim() : undefined,
       clientName: draft.clientName.trim(),
       processNumber: fallbackText(draft.processNumber, "1009999-10.2026.8.26.0100"),
       opposingParty: draft.opposingParty.trim(),

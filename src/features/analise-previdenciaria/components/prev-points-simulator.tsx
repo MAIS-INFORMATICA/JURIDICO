@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
+import { PrevVersionedRuleCard } from "@/features/analise-previdenciaria/components/prev-versioned-rule-card";
 import { calculatePrevPointsSimulation } from "@/features/analise-previdenciaria/prev-points-calc";
 import type { PrevAnalysis } from "@/features/analise-previdenciaria/types";
 
@@ -30,10 +31,11 @@ export function PrevPointsSimulator({
   const surplusPtsText = sim.surplusPoints.toFixed(1).replace(".", ",");
 
   return (
-    <section
-      aria-label="Simulador visual de pontos e carência"
-      className="space-y-3.5 rounded-lg border bg-card p-3.5 text-xs"
-    >
+    <div className="space-y-4">
+      <section
+        aria-label="Simulador visual de pontos e carência"
+        className="space-y-3.5 rounded-lg border bg-card p-3.5 text-xs"
+      >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2 font-semibold text-foreground">
           <Gauge size={14} className="shrink-0 text-gold" />
@@ -121,6 +123,8 @@ export function PrevPointsSimulator({
             : "Carência mínima de 180 meses atingida."}
         </p>
       </div>
-    </section>
+      </section>
+      <PrevVersionedRuleCard analysis={analysis} />
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowLeftToLine,
   ArrowRightToLine,
+  BookOpen,
   FileSearch,
   FolderOpen,
   Handshake,
@@ -23,6 +24,7 @@ const items = [
   { title: "Conciliação", to: "/conciliacao", icon: Handshake },
   { title: "Processos", to: "/processos", icon: FolderOpen },
   { title: "Clientes", to: "/clientes", icon: UsersRound },
+  { title: "Precedentes STJ", to: "/precedentes", icon: BookOpen },
 ];
 
 export function Sidebar({

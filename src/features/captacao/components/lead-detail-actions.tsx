@@ -23,7 +23,7 @@ export function LeadDetailActions({
   onArchiveLead,
 }: LeadDetailActionsProps): ReactElement {
   const nextStage = getNextCaptacaoStage(lead.stage);
-  const isConverted = lead.stage === "Convertido";
+  const isConverted = lead.convertedClientId !== undefined || lead.stage === "Convertido";
 
   return (
     <div className="min-w-0 space-y-3 border-t border-border pt-4">
@@ -45,6 +45,11 @@ export function LeadDetailActions({
             <UserCheck size={14} className="shrink-0" />
             {isConverted ? "Convertido (simulação)" : "Converter em cliente (simulação)"}
           </Button>
+          {lead.convertedClientId !== undefined && (
+            <p className="break-all text-[11px] text-muted-foreground sm:col-span-2">
+              {`Cliente simulado vinculado: ${lead.convertedClientId}`}
+            </p>
+          )}
           <Button
             type="button"
             size="sm"

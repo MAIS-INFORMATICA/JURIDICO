@@ -5,6 +5,7 @@ import type {
   ClientProfile,
 } from "@/features/clientes/types";
 import type { MetricStripItem } from "@/features/shared/components/metric-strip";
+import { extractCepFromText } from "@/features/shared/br-documents";
 import type { DemoOfficeId } from "@/features/shared/types";
 
 export const EMPTY_CLIENT_FILTERS: ClientFilters = {
@@ -21,9 +22,7 @@ const DEFAULT_CLIENT_DOCUMENT_TEMPLATES: ReadonlyArray<{ readonly id: string; re
   { id: "doc-honorarios", label: "Contrato de honorários" },
 ];
 
-export function buildClientChecklist(
-  checkedIds: ReadonlyArray<string>,
-): Array<ClientDocumentCheck> {
+export function buildClientChecklist(checkedIds: ReadonlyArray<string>): Array<ClientDocumentCheck> {
   return DEFAULT_CLIENT_DOCUMENT_TEMPLATES.map((template) => ({
     id: template.id,
     label: template.label,
@@ -31,30 +30,10 @@ export function buildClientChecklist(
   }));
 }
 
-export function buildInitialClientFormValues(
-  client: ClientProfile | undefined,
-): ClientFormValues {
+export function buildInitialClientFormValues(client: ClientProfile | undefined): ClientFormValues {
   if (client !== undefined) {
-    return {
-      name: client.name,
-      personType: client.personType,
-      maskedDocument: client.maskedDocument,
-      rgOrIe: client.rgOrIe,
-      birthOrFoundationDate: client.birthOrFoundationDate,
-      maritalStatus: client.maritalStatus,
-      professionOrSegment: client.professionOrSegment,
-      email: client.email,
-      phone: client.phone,
-      whatsapp: client.whatsapp,
-      city: client.city,
-      address: client.address,
-      originChannel: client.originChannel,
-      area: client.area,
-      status: client.status,
-      powerOfAttorneyStatus: client.powerOfAttorneyStatus,
-      responsible: client.responsible,
-      notes: client.notes,
-    };
+    const { id: _id, officeId: _officeId, linkedProcesses: _linked, documentsChecklist: _docs, ...rest } = client;
+    return { ...rest, cep: client.cep ?? extractCepFromText(client.address) };
   }
   return {
     name: "",
@@ -69,6 +48,7 @@ export function buildInitialClientFormValues(
     whatsapp: "(11) 90000-0000",
     city: "São Paulo · SP",
     address: "Rua Exemplo Fictício, 100 · Centro · CEP 01000-000",
+    cep: "01000-000",
     originChannel: "Indicação",
     area: "Direito bancário",
     status: "Em triagem",

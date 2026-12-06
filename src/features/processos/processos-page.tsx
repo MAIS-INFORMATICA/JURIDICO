@@ -14,18 +14,27 @@ import { DemoBanner } from "@/features/shared/components/demo-banner";
 import { MetricStrip } from "@/features/shared/components/metric-strip";
 import { PageHeader } from "@/features/shared/components/page-header";
 
+import type { DemoOfficeId } from "@/features/shared/types";
+
 export interface ProcessosPageProps {
   readonly initialClientId?: string | undefined;
   readonly initialProcessId?: string | undefined;
+  readonly initialOfficeId?: DemoOfficeId | undefined;
   readonly onClearRouteSearch?: (() => void) | undefined;
 }
 
 export function ProcessosPage({
   initialClientId,
   initialProcessId,
+  initialOfficeId,
   onClearRouteSearch,
 }: ProcessosPageProps): ReactElement {
-  const state = useProcessosState(initialClientId, initialProcessId, onClearRouteSearch);
+  const state = useProcessosState(
+    initialClientId,
+    initialProcessId,
+    onClearRouteSearch,
+    initialOfficeId,
+  );
 
   return (
     <div className="pb-12">
@@ -66,7 +75,8 @@ export function ProcessosPage({
           <ProcessUrlChip
             clientFilterId={state.clientFilterId}
             clientName={state.filteredClient?.name}
-            processId={initialProcessId}
+            processId={state.routeProcessKey}
+            hasUnresolvedLink={state.hasUnresolvedRouteLink}
             onClear={state.handleClearRouteFilter}
           />
           <ProcessFiltersBar
@@ -118,6 +128,7 @@ export function ProcessosPage({
         open={state.formOpen}
         officeClients={state.officeClients}
         editingProcess={state.editingProcess}
+        preferredClientId={state.clientFilterId}
         onOpenChange={state.setFormOpen}
         onSubmit={state.handleSaveProcess}
       />

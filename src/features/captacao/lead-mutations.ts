@@ -125,6 +125,7 @@ export function createLeadInMemory(
         text: "Captação registrada em memória para triagem inicial.",
       },
     ],
+    triageHistory: [],
   };
 }
 

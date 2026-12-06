@@ -71,8 +71,8 @@ export function ProposalDialog({
           <DialogTitle>Nova contraproposta</DialogTitle>
           <DialogDescription className="break-words">
             {agreement === undefined
-              ? "Simulação em memória sem persistência em servidor."
-              : `${agreement.clientName} (${agreement.processNumber}) · Simulação em memória sem persistência.`}
+              ? "Simulação e contraproposta operam como rascunho em memória e não gravam nem enviam ao banco/parte contrária."
+              : `${agreement.clientName} (${agreement.processNumber}) · Simulação e contraproposta operam como rascunho em memória e não gravam nem enviam ao banco/parte contrária.`}
           </DialogDescription>
         </DialogHeader>
 

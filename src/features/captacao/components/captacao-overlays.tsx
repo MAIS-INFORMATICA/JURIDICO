@@ -14,10 +14,17 @@ import {
   buildDuplicatedLeadInMemory,
   convertLeadToClientInMemory,
 } from "@/features/captacao/lead-quick-actions";
+import {
+  applyMissingChecklistInMemory,
+  applyTriageSuggestionInMemory,
+} from "@/features/captacao/triage-mutations";
+import { findDuplicateCandidates } from "@/features/captacao/triage-rules";
 import type { LeadCaptacao, LeadFormValues } from "@/features/captacao/types";
-import type { AreaJuridica } from "@/features/shared/types";
+import type { AreaJuridica, DemoOfficeId } from "@/features/shared/types";
 
 export interface CaptacaoOverlaysProps {
+  readonly officeId: DemoOfficeId;
+  readonly officeLeads: ReadonlyArray<LeadCaptacao>;
   readonly selectedLead: LeadCaptacao | undefined;
   readonly editingLead: LeadCaptacao | undefined;
   readonly isDialogOpen: boolean;
@@ -32,6 +39,8 @@ export interface CaptacaoOverlaysProps {
 }
 
 export function CaptacaoOverlays({
+  officeId,
+  officeLeads,
   selectedLead,
   editingLead,
   isDialogOpen,
@@ -44,15 +53,22 @@ export function CaptacaoOverlays({
   onDialogOpenChange,
   onSaveLead,
 }: CaptacaoOverlaysProps): ReactElement {
+  const duplicateCandidates =
+    selectedLead === undefined ? [] : findDuplicateCandidates(selectedLead, officeLeads);
+
   return (
     <>
       <LeadDetailSheet
         lead={selectedLead}
         open={selectedLead !== undefined}
+        duplicateCandidates={duplicateCandidates}
         onOpenChange={(open) => {
           if (!open) {
             onCloseDetail();
           }
+        }}
+        onSelectLeadId={(leadId) => {
+          onSelectLeadId(leadId);
         }}
         onAdvanceStage={(leadId) => {
           setLeads((current) => advanceLeadInMemory(current, leadId));
@@ -66,11 +82,29 @@ export function CaptacaoOverlays({
         onAddChecklistItem={(leadId, label) => {
           setLeads((current) => addLeadChecklistItemInMemory(current, leadId, label));
         }}
+        onApplyTriageSuggestion={(leadId, suggestion) => {
+          setLeads((current) =>
+            applyTriageSuggestionInMemory(current, leadId, suggestion, defaultResponsible),
+          );
+          toast.success("Sugestão de triagem confirmada manualmente.");
+        }}
+        onApplyMissingChecklist={(leadId, labels) => {
+          setLeads((current) =>
+            applyMissingChecklistInMemory(current, leadId, labels, defaultResponsible),
+          );
+          toast.success("Itens padrão adicionados ao checklist da triagem.");
+        }}
         onAddNote={(leadId, text, author) => {
           setLeads((current) => addLeadNoteInMemory(current, leadId, text, author));
         }}
         onEditLead={onEditLead}
         onConvertToClient={(lead) => {
+          if (lead.convertedClientId !== undefined || lead.stage === "Convertido") {
+            toast.info(
+              `Captação "${lead.name}" já convertida (${lead.convertedClientId ?? "simulação"}).`,
+            );
+            return;
+          }
           setLeads((current) => convertLeadToClientInMemory(current, lead.id));
           toast.success(
             `${lead.name} convertido em cliente (simulação em memória, sem persistência).`,
@@ -90,6 +124,8 @@ export function CaptacaoOverlays({
       />
       <LeadFormDialog
         open={isDialogOpen}
+        officeId={officeId}
+        officeLeads={officeLeads}
         editingLead={editingLead}
         defaultResponsible={defaultResponsible}
         defaultArea={defaultArea}

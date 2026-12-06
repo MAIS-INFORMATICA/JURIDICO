@@ -15,6 +15,7 @@ import { Route as AnalisePrevidenciariaRouteImport } from './routes/analise-prev
 import { Route as CaptacaoRouteImport } from './routes/captacao'
 import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as ConciliacaoRouteImport } from './routes/conciliacao'
+import { Route as PrecedentesRouteImport } from './routes/precedentes'
 import { Route as ProcessosRouteImport } from './routes/processos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const ConciliacaoRoute = ConciliacaoRouteImport.update({
   path: '/conciliacao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrecedentesRoute = PrecedentesRouteImport.update({
+  id: '/precedentes',
+  path: '/precedentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProcessosRoute = ProcessosRouteImport.update({
   id: '/processos',
   path: '/processos',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/captacao': typeof CaptacaoRoute
   '/clientes': typeof ClientesRoute
   '/conciliacao': typeof ConciliacaoRoute
+  '/precedentes': typeof PrecedentesRoute
   '/processos': typeof ProcessosRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/captacao': typeof CaptacaoRoute
   '/clientes': typeof ClientesRoute
   '/conciliacao': typeof ConciliacaoRoute
+  '/precedentes': typeof PrecedentesRoute
   '/processos': typeof ProcessosRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/captacao': typeof CaptacaoRoute
   '/clientes': typeof ClientesRoute
   '/conciliacao': typeof ConciliacaoRoute
+  '/precedentes': typeof PrecedentesRoute
   '/processos': typeof ProcessosRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/captacao'
     | '/clientes'
     | '/conciliacao'
+    | '/precedentes'
     | '/processos'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/captacao'
     | '/clientes'
     | '/conciliacao'
+    | '/precedentes'
     | '/processos'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/captacao'
     | '/clientes'
     | '/conciliacao'
+    | '/precedentes'
     | '/processos'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   CaptacaoRoute: typeof CaptacaoRoute
   ClientesRoute: typeof ClientesRoute
   ConciliacaoRoute: typeof ConciliacaoRoute
+  PrecedentesRoute: typeof PrecedentesRoute
   ProcessosRoute: typeof ProcessosRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConciliacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/precedentes': {
+      id: '/precedentes'
+      path: '/precedentes'
+      fullPath: '/precedentes'
+      preLoaderRoute: typeof PrecedentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/processos': {
       id: '/processos'
       path: '/processos'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaptacaoRoute: CaptacaoRoute,
   ClientesRoute: ClientesRoute,
   ConciliacaoRoute: ConciliacaoRoute,
+  PrecedentesRoute: PrecedentesRoute,
   ProcessosRoute: ProcessosRoute,
 }
 export const routeTree = rootRouteImport

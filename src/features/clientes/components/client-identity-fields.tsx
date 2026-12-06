@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ClientDocumentField } from "@/features/clientes/components/client-document-field";
 import type {
   ClientFormValues,
   ClientMaritalStatus,
@@ -47,40 +48,28 @@ export function ClientIdentityFields({
           }}
         />
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="min-w-0 space-y-1.5">
-          <Label>Tipo</Label>
-          <Select
-            value={values.personType}
-            onValueChange={(value) => {
-              const matched = PERSON_TYPES.find((item) => item === value);
-              if (matched !== undefined) {
-                onChange({ ...values, personType: matched });
-              }
-            }}
-          >
-            <SelectTrigger aria-label="Tipo de pessoa" className="w-full min-w-0">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PERSON_TYPES.map((item) => (
-                <SelectItem key={item} value={item}>{item}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="min-w-0 space-y-1.5">
-          <Label htmlFor="client-doc">CPF/CNPJ mascarado (fictício)</Label>
-          <Input
-            id="client-doc"
-            className="w-full min-w-0"
-            value={values.maskedDocument}
-            onChange={(event) => {
-              onChange({ ...values, maskedDocument: event.target.value });
-            }}
-          />
-        </div>
+      <div className="min-w-0 space-y-1.5">
+        <Label>Tipo</Label>
+        <Select
+          value={values.personType}
+          onValueChange={(value) => {
+            const matched = PERSON_TYPES.find((item) => item === value);
+            if (matched !== undefined) {
+              onChange({ ...values, personType: matched });
+            }
+          }}
+        >
+          <SelectTrigger aria-label="Tipo de pessoa" className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {PERSON_TYPES.map((item) => (
+              <SelectItem key={item} value={item}>{item}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
+      <ClientDocumentField values={values} onChange={onChange} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-rg-ie">RG / Inscrição Estadual (sintético)</Label>

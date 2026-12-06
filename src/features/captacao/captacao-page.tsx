@@ -13,6 +13,7 @@ import {
   createLeadInMemory,
   updateLeadInMemory,
 } from "@/features/captacao/lead-mutations";
+import { buildOfficeTriageQueue } from "@/features/captacao/triage-rules";
 import type {
   CaptacaoFilters,
   CaptacaoViewMode,
@@ -46,6 +47,7 @@ export function CaptacaoPage(): ReactElement {
   const editingLead =
     editingLeadId === null ? undefined : officeLeads.find((lead) => lead.id === editingLeadId);
   const metrics = buildCaptacaoMetrics(officeLeads);
+  const triageQueue = buildOfficeTriageQueue(officeLeads, officeId);
 
   function handleSaveLead(values: LeadFormValues, targetId: string | null): void {
     if (targetId === null) {
@@ -98,9 +100,13 @@ export function CaptacaoPage(): ReactElement {
         viewMode={viewMode}
         viewState={viewState}
         leads={filteredLeads}
+        triageQueue={triageQueue}
         onViewModeChange={setViewMode}
         onSelectLead={(lead) => {
           setSelectedLeadId(lead.id);
+        }}
+        onOpenTriageLead={(leadId) => {
+          setSelectedLeadId(leadId);
         }}
         onAdvanceStage={(leadId) => {
           setLeads((current) => advanceLeadInMemory(current, leadId));
@@ -114,6 +120,8 @@ export function CaptacaoPage(): ReactElement {
         }}
       />
       <CaptacaoOverlays
+        officeId={officeId}
+        officeLeads={officeLeads}
         selectedLead={selectedLead}
         editingLead={editingLead}
         isDialogOpen={isDialogOpen}
