@@ -32,7 +32,7 @@ export function ProcessViewToolbar({
           size="sm"
           variant={viewMode === "processos" ? "default" : "ghost"}
           aria-pressed={viewMode === "processos"}
-          className="min-w-0 flex-1 tabular-nums sm:flex-initial"
+          className="min-w-0 flex-auto gap-1.5 px-2.5 text-[11px] tabular-nums sm:flex-initial sm:gap-2 sm:px-3 sm:text-xs"
           onClick={() => {
             onViewModeChange("processos");
           }}
@@ -45,7 +45,7 @@ export function ProcessViewToolbar({
           size="sm"
           variant={viewMode === "agenda" ? "default" : "ghost"}
           aria-pressed={viewMode === "agenda"}
-          className="min-w-0 flex-1 tabular-nums sm:flex-initial"
+          className="min-w-0 flex-auto gap-1.5 px-2.5 text-[11px] tabular-nums sm:flex-initial sm:gap-2 sm:px-3 sm:text-xs"
           onClick={() => {
             onViewModeChange("agenda");
           }}

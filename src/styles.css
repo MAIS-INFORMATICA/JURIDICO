@@ -1128,7 +1128,7 @@ h1 {
 }
 @media (max-width: 1199px) {
   .app-shell {
-    --sidebar-size: 218px;
+    --sidebar-size: 232px;
   }
   .sidebar-collapsed {
     --sidebar-size: 76px;
@@ -1136,6 +1136,16 @@ h1 {
   .sidebar-inner {
     padding-left: 12px;
     padding-right: 12px;
+  }
+  .brand {
+    padding: 0 6px;
+    gap: 9px;
+    font-size: 24px;
+  }
+  .nav-item {
+    padding: 11px 10px;
+    gap: 10px;
+    font-size: 11.5px;
   }
   .app-header {
     padding: 0 24px;
@@ -1181,6 +1191,12 @@ h1 {
   }
   .payment-amount {
     font-size: 12px;
+  }
+}
+@media (max-width: 1023px) {
+  .page-heading.page-header-responsive {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 @media (max-width: 767px) {
