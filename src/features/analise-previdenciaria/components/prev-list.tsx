@@ -26,7 +26,7 @@ export interface PrevListProps {
 export function PrevList({ items, onSelect }: PrevListProps): ReactElement {
   return (
     <div className="space-y-3">
-      <div className="dashboard-card hidden overflow-hidden lg:block">
+      <div className="dashboard-card hidden overflow-hidden xl:block">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
@@ -90,17 +90,17 @@ export function PrevList({ items, onSelect }: PrevListProps): ReactElement {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:hidden">
         {items.map((item) => {
           const progress = getChecklistProgress(item.checklist);
           return (
             <article key={item.id} className="dashboard-card min-w-0 space-y-3 p-3.5 sm:p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  <h3 className="break-words text-sm font-semibold text-foreground">{item.insuredName}</h3>
-                  <p className="break-words text-xs text-muted-foreground">{item.species}</p>
+              <div className="flex flex-col items-start gap-1.5">
+                <div className="min-w-0 w-full">
+                  <h3 className="text-sm font-semibold text-foreground">{item.insuredName}</h3>
+                  <p className="text-xs text-muted-foreground">{item.species}</p>
                 </div>
-                <Badge variant="outline" className={`shrink-0 ${PREV_STATUS_BADGE_CLASSES[item.status]}`}>
+                <Badge variant="outline" className={`w-fit ${PREV_STATUS_BADGE_CLASSES[item.status]}`}>
                   {item.status}
                 </Badge>
               </div>
