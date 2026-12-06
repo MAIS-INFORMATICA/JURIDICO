@@ -37,7 +37,7 @@ export function ProcessFiltersBar({
           />
           <Input
             aria-label="Buscar processos"
-            placeholder="Buscar por número CNJ, cliente, parte contrária ou assunto"
+            placeholder="Buscar CNJ ou cliente"
             value={filters.search}
             onChange={(event) => {
               onFiltersChange({ ...filters, search: event.target.value });

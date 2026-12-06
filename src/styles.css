@@ -514,9 +514,11 @@ a {
   justify-content: space-between;
   margin-bottom: 26px;
   gap: 16px;
+  min-width: 0;
 }
 .page-heading > div:first-child {
   min-width: 0;
+  max-width: 100%;
 }
 .breadcrumb {
   font-size: 10px;
@@ -541,11 +543,21 @@ h1 {
 }
 .current-date {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
   font-size: 11px;
   color: var(--muted-foreground);
   padding-bottom: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+.current-date svg {
+  flex-shrink: 0;
+}
+.current-date span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .dashboard-grid {
   display: grid;
@@ -574,6 +586,7 @@ h1 {
 }
 .card-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   padding: 19px 22px;
@@ -630,9 +643,13 @@ h1 {
 .table-labels,
 .deadline-row {
   display: grid;
-  grid-template-columns: 110px minmax(180px, 1.4fr) minmax(150px, 1fr) 125px;
+  grid-template-columns: 110px minmax(0, 1.4fr) minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
+}
+.table-labels > *,
+.deadline-row > * {
+  min-width: 0;
 }
 .table-labels {
   color: var(--muted-foreground);
@@ -664,12 +681,14 @@ h1 {
   display: block;
   font-size: 12px;
   font-weight: 550;
+  overflow-wrap: break-word;
 }
 .deadline-person > span {
   display: block;
   color: var(--muted-foreground);
   font-size: 10px;
   margin-top: 5px;
+  overflow-wrap: anywhere;
 }
 .deadline-kind {
   display: flex;
@@ -683,6 +702,8 @@ h1 {
   background: var(--muted);
   padding: 3px 8px;
   border-radius: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .deadline-kind small {
   font-size: 9px;
@@ -692,6 +713,8 @@ h1 {
   font-size: 10px;
   box-shadow: none;
   height: 30px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .empty-state {
   display: flex;
@@ -703,8 +726,10 @@ h1 {
 }
 .week-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
+  min-width: 0;
 }
 .week-controls > span {
   font-size: 11px;
@@ -716,10 +741,11 @@ h1 {
   height: 26px;
   border: 1px solid var(--border);
   border-radius: 5px;
+  flex-shrink: 0;
 }
 .calendar-scroll {
   padding: 0 22px;
-  overflow-x: auto;
+  overflow-x: visible;
 }
 .week-grid {
   display: grid;
@@ -740,8 +766,10 @@ h1 {
 }
 .day-heading {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 4px;
   padding: 4px 5px 16px;
 }
 .day-heading div {
@@ -820,7 +848,8 @@ h1 {
 }
 .calendar-legend {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 10px 18px;
   align-items: center;
   padding: 14px 22px;
   border-top: 1px solid var(--border);
@@ -858,14 +887,17 @@ h1 {
 .metric-content {
   padding: 2px 20px 14px;
   flex: 1;
+  min-width: 0;
 }
 .metric-value {
   font-size: 37px;
   font-weight: 600;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 4px 10px;
   line-height: 1.4;
+  min-width: 0;
 }
 .metric-value > span {
   font-size: 11px;
@@ -874,11 +906,13 @@ h1 {
 }
 .growth-badge {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
   font-size: 10px;
   color: var(--success);
   margin-top: 3px;
+  min-width: 0;
 }
 .growth-badge > span {
   color: var(--muted-foreground);
@@ -886,12 +920,17 @@ h1 {
 }
 .capture-chart {
   height: 176px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   margin-top: 10px;
 }
 .metric-footer {
   border-top: 1px solid var(--border);
   padding: 10px 17px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
 }
@@ -912,14 +951,17 @@ h1 {
 }
 .process-overview {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 16px 18px;
   padding: 2px 0 12px;
 }
 .donut-chart {
   position: relative;
   height: 130px;
   width: 130px;
+  max-width: 100%;
   flex-shrink: 0;
 }
 .donut-center {
@@ -940,7 +982,9 @@ h1 {
   color: var(--muted-foreground);
 }
 .donut-legend {
-  flex: 1;
+  flex: 1 1 130px;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -977,6 +1021,11 @@ h1 {
   gap: 8px;
   padding: 11px 0;
   border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.closed-list > a > div {
+  min-width: 0;
+  flex: 1;
 }
 .closed-list > a:last-child {
   border: 0;
@@ -986,11 +1035,15 @@ h1 {
 }
 .closed-icon {
   color: var(--success);
+  flex-shrink: 0;
 }
 .closed-list strong {
   font-size: 10px;
   font-weight: 550;
   display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .closed-list small {
   display: block;
@@ -1002,6 +1055,8 @@ h1 {
 .closed-status {
   font-size: 8px;
   margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .tiny-label {
   font-size: 9px;
@@ -1026,6 +1081,7 @@ h1 {
   gap: 9px;
   padding: 11px 0;
   border-bottom: 1px solid var(--border);
+  min-width: 0;
 }
 .payment-row:last-child {
   border: 0;
@@ -1049,12 +1105,16 @@ h1 {
   margin-top: 3px;
 }
 .payment-client {
+  flex: 1;
   min-width: 0;
 }
 .payment-client strong {
   display: block;
   font-size: 9px;
   font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .payment-client small {
   display: block;
@@ -1068,6 +1128,7 @@ h1 {
   font-size: 10px;
   font-weight: 550;
   white-space: nowrap;
+  flex-shrink: 0;
   margin-left: auto;
 }
 .page-footer {
@@ -1082,6 +1143,10 @@ h1 {
   gap: 8px 16px;
   color: var(--muted-foreground);
   font-size: 9px;
+}
+.page-footer > span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .footer-dot {
   padding: 0 6px;
@@ -1099,6 +1164,9 @@ h1 {
 @media (min-width: 1500px) {
   .main-content {
     padding-top: 33px;
+  }
+  .dashboard-grid {
+    gap: 24px;
   }
   .heading-title h2 {
     font-size: 14px;
@@ -1166,8 +1234,24 @@ h1 {
   .metric-card:last-child {
     grid-column: 1/-1;
   }
+  .table-labels,
+  .deadline-row {
+    grid-template-columns: 92px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .calendar-scroll {
+    padding: 0 16px;
+  }
+  .calendar-event {
+    padding: 8px 7px;
+  }
+  .calendar-event strong {
+    font-size: 10px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
   .calendar-event small {
-    font-size: 7px;
+    font-size: 7.5px;
   }
   .day-heading div {
     gap: 5px;
@@ -1194,12 +1278,6 @@ h1 {
   }
 }
 @media (max-width: 1023px) {
-  .page-heading.page-header-responsive {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-@media (max-width: 767px) {
   .desktop-sidebar {
     display: none;
   }
@@ -1222,6 +1300,46 @@ h1 {
   .mobile-sidebar .brand {
     margin-top: 20px;
   }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 420px;
+    min-width: 0;
+    margin-right: auto;
+  }
+  .page-heading.page-header-responsive {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .week-day {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+  }
+  .week-day:nth-child(2n) {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .week-day:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+  .week-day:first-child,
+  .week-day:nth-child(2) {
+    padding-top: 4px;
+  }
+  .week-day:last-child {
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+    padding-right: 12px;
+  }
+  .day-items {
+    min-height: 120px;
+  }
+}
+@media (max-width: 767px) {
   .app-header {
     height: 68px;
     padding: 0 14px;
@@ -1244,6 +1362,7 @@ h1 {
     position: static;
     width: auto;
     max-width: none;
+    margin-right: 0;
     flex: 1;
     gap: 7px;
   }
@@ -1315,15 +1434,21 @@ h1 {
     display: none;
   }
   .deadline-row {
-    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr) auto;
     padding: 16px 0;
-    gap: 11px 7px;
+    gap: 10px 8px;
   }
   .deadline-time {
+    grid-column: 1;
+    grid-row: 1;
     font-size: 11px;
     gap: 5px;
     align-self: start;
-    padding-top: 3px;
+    padding-top: 2px;
+  }
+  .deadline-person {
+    grid-column: 2 / -1;
+    grid-row: 1;
   }
   .deadline-person strong {
     font-size: 11px;
@@ -1332,32 +1457,28 @@ h1 {
     font-size: 9px;
   }
   .deadline-kind {
-    grid-column: 2;
-  }
-  .deadline-kind small {
-    display: none;
+    grid-column: 1 / 3;
+    grid-row: 2;
   }
   .deadline-row > a {
-    grid-column: 2;
+    grid-column: 3;
+    grid-row: 2;
     justify-self: end;
-    margin-top: -34px;
-    font-size: 9px;
-    padding: 0 7px;
+    align-self: center;
+    font-size: 10px;
+    padding: 0 9px;
   }
   .week-controls {
-    gap: 4px;
+    gap: 5px;
   }
   .week-controls > span {
-    font-size: 9px;
-    margin-right: 2px;
-    max-width: 85px;
-    text-align: right;
+    font-size: 10px;
+    margin-right: 4px;
+    max-width: none;
+    text-align: left;
   }
   .calendar-scroll {
     padding: 0 15px;
-  }
-  .week-grid {
-    min-width: 720px;
   }
   .calendar-event strong {
     font-size: 11px;
@@ -1367,18 +1488,17 @@ h1 {
   }
   .calendar-legend {
     padding: 13px 15px;
-    gap: 13px;
-    font-size: 8px;
-    flex-wrap: wrap;
+    gap: 10px 13px;
+    font-size: 9px;
   }
   .calendar-legend .calendar-total {
     margin-left: 0;
   }
-  .day-items {
-    min-height: 210px;
-  }
   .metric-card .heading-title h2 {
     font-size: 13px;
+  }
+  .metric-content {
+    padding: 2px 15px 14px;
   }
   .capture-chart {
     height: 190px;
@@ -1387,11 +1507,12 @@ h1 {
     font-size: 40px;
   }
   .process-overview {
-    gap: 28px;
+    gap: 16px 24px;
     justify-content: center;
   }
   .donut-legend {
-    max-width: 170px;
+    max-width: 220px;
+    min-width: 130px;
   }
   .donut-legend > div {
     font-size: 11px;
@@ -1422,6 +1543,38 @@ h1 {
     display: none;
   }
 }
+@media (max-width: 639px) {
+  .week-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .week-day {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  .week-day:first-child {
+    padding-top: 4px;
+  }
+  .week-day:nth-child(2n) {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .week-day:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+  .week-day:last-child {
+    border-right: 0;
+    border-bottom: 0;
+    padding-right: 0;
+    padding-bottom: 12px;
+  }
+  .day-items {
+    min-height: auto;
+  }
+  .no-deadlines {
+    padding: 10px 0;
+  }
+}
 @media (max-width: 389px) {
   .app-header {
     padding: 0 12px;
@@ -1436,6 +1589,9 @@ h1 {
   }
   h1 {
     font-size: 24px;
+  }
+  .revenue-value {
+    font-size: 25px;
   }
   .page-footer {
     padding: 20px 12px;

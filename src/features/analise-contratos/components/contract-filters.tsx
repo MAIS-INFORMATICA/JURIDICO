@@ -63,7 +63,7 @@ export function ContractFilters({
           onChange={(event) => {
             onSearchChange(event.target.value);
           }}
-          placeholder="Buscar por cliente, banco ou código do contrato..."
+          placeholder="Buscar contrato ou banco"
           className="w-full min-w-0 pl-9"
         />
       </div>

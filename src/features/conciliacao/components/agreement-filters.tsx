@@ -55,7 +55,7 @@ export function AgreementFilters({
         />
         <Input
           aria-label="Buscar conciliação por cliente, processo ou parte contrária"
-          placeholder="Buscar por cliente, processo CNJ ou parte contrária..."
+          placeholder="Buscar acordo ou CNJ"
           className="w-full min-w-0 pl-9 text-xs"
           value={filters.query}
           onChange={(event) => {

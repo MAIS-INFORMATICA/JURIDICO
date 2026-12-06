@@ -20,7 +20,7 @@ export function ProcessCards({
   onCopyCnj,
 }: ProcessCardsProps): ReactElement {
   return (
-    <div className="grid grid-cols-1 gap-3 lg:hidden">
+    <div className="grid grid-cols-1 gap-3 xl:hidden">
       {processes.map((process) => (
         <article key={process.id} className="dashboard-card flex flex-col gap-3 p-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
