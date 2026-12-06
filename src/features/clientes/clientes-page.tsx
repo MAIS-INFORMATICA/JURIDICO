@@ -86,21 +86,21 @@ export function ClientesPage(): ReactElement {
         title="Clientes"
         subtitle={`${office.name} · ${office.city} · Carteira demonstrativa`}
         actions={
-          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Button
               type="button"
               variant="outline"
               disabled={filteredClients.length === 0}
               onClick={handleExportCsv}
-              className="w-full min-w-0 sm:w-auto"
+              className="min-h-9 w-full min-w-0 sm:w-auto"
             >
               <Download size={15} className="shrink-0" />
-              <span className="truncate sm:whitespace-nowrap">Exportar CSV (fictício)</span>
+              <span>Exportar CSV (fictício)</span>
             </Button>
             <Button
               type="button"
               onClick={() => { setEditingClient(undefined); setFormOpen(true); }}
-              className="w-full min-w-0 sm:w-auto"
+              className="min-h-9 w-full min-w-0 sm:w-auto"
             >
               <Plus size={15} className="shrink-0" />
               <span>Novo cliente</span>

@@ -22,10 +22,10 @@ export function ClientCards({
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
       {clients.map((client) => (
         <article key={client.id} className="dashboard-card flex min-w-0 flex-col gap-3 p-4">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0 flex-1">
-              <h2 className="break-words text-sm font-semibold text-foreground">{client.name}</h2>
-              <p className="break-words text-[11px] text-muted-foreground">
+          <div className="flex min-w-0 flex-col gap-2">
+            <div className="min-w-0">
+              <h2 className="text-sm font-semibold text-foreground">{client.name}</h2>
+              <p className="text-[11px] text-muted-foreground">
                 {client.maskedDocument} · {client.city}
               </p>
             </div>
@@ -37,7 +37,7 @@ export function ClientCards({
           <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
             <div className="min-w-0">
               <span className="block text-[10px] uppercase">Área</span>
-              <span className="block break-words font-medium text-foreground">{client.area}</span>
+              <span className="block font-medium text-foreground">{client.area}</span>
             </div>
             <div className="min-w-0">
               <span className="block text-[10px] uppercase">Processos</span>
@@ -48,7 +48,7 @@ export function ClientCards({
           </div>
           <ClientCompletenessIndicator client={client} variant="compact" />
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
-            <span className="min-w-0 break-words text-[11px] text-muted-foreground">
+            <span className="min-w-0 text-[11px] text-muted-foreground">
               {client.responsible}
             </span>
             <div className="flex flex-wrap gap-1.5">
