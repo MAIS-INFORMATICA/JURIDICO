@@ -1,5 +1,4 @@
-import type { ProcessFormValues } from "@/features/processos/types";
-import type { LegalProcess } from "@/features/processos/types";
+import type { LegalProcess, ProcessFormValues } from "@/features/processos/types";
 import type { DemoOfficeId } from "@/features/shared/types";
 import type { SessionContext } from "@/features/acesso/types";
 import { processRepository } from "@/features/processos/process-repository";
@@ -19,23 +18,29 @@ export function createProcessWithSession(
   clientOfficeId: DemoOfficeId,
 ): { ok: true; processId: string } | { ok: false; reason: string } {
   // 1. Valida a sessão
-  if (!session) return { ok: false, reason: "session_missing" };
-  if (session.revoked) return { ok: false, reason: "session_revoked" };
-  if (session.isGlobalAdmin) return { ok: false, reason: "global_admin_blocked" };
-  
+  if (!session) {
+    return { ok: false, reason: "session_missing" };
+  }
+  if (session.revoked) {
+    return { ok: false, reason: "session_revoked" };
+  }
+  if (session.isGlobalAdmin) {
+    return { ok: false, reason: "global_admin_blocked" };
+  }
+
   // 2. VALIDAÇÃO CRÍTICA: verifica que o cliente pertence ao MESMO escritório
   // Isso impede vínculo cruzado (cross-office)
   const clientResult = clientRepository.getById(session, clientId);
   if (!clientResult.ok) {
-    return { ok: false, reason: clientResult.reason };
+    return { ok: false, reason: clientResult.reason as string };
   }
-  
+
   // 3. O cliente pertence ao mesmo escritório da sessão - prossegue
   const result = processRepository.create(session, values, clientOfficeId);
   if (!result.ok) {
     return { ok: false, reason: result.reason };
   }
-  
+
   return { ok: true, processId: result.data.id };
 }
 
@@ -43,13 +48,20 @@ export function createProcessWithSession(
 export function getProcessByIdWithSession(
   session: SessionContext | null,
   processId: string,
-): { ok: true; process: LegalProcess; clientId: string; officeId: DemoOfficeId } | { ok: false; reason: string } {
+):
+  | { ok: true; process: LegalProcess; clientId: string; officeId: DemoOfficeId }
+  | { ok: false; reason: string } {
   const result = processRepository.getById(session, processId);
   if (!result.ok) {
     return { ok: false, reason: result.reason };
   }
-  
-  return { ok: true, process: result.process, clientId: result.clientId, officeId: result.officeId };
+
+  return {
+    ok: true,
+    process: result.process,
+    clientId: result.clientId,
+    officeId: result.officeId,
+  };
 }
 
 // Busca processo pelo CNJ com validação de escritório
@@ -58,11 +70,15 @@ export function getProcessByCNJWithSession(
   cnjNumber: string,
 ): { ok: true; process: LegalProcess; clientId: string } | { ok: false; reason: string } {
   const result = processRepository.list(session);
-  if (!result.ok) return { ok: false, reason: result.reason };
-  
-  const process = result.data.find(p => p.cnjNumber === cnjNumber);
-  if (!process) return { ok: false, reason: "record_not_found" };
-  
+  if (!result.ok) {
+    return { ok: false, reason: result.reason };
+  }
+
+  const process = result.data.find((p) => p.cnjNumber === cnjNumber);
+  if (!process) {
+    return { ok: false, reason: "record_not_found" };
+  }
+
   return { ok: true, process, clientId: process.clientId };
 }
 
@@ -73,12 +89,14 @@ export function assertProcessInOffice(
   expectedOfficeId: DemoOfficeId,
 ): { ok: true; clientId: string } | { ok: false; reason: string } {
   const result = getProcessByIdWithSession(session, processId);
-  if (!result.ok) return { ok: false, reason: result.reason };
-  
+  if (!result.ok) {
+    return { ok: false, reason: result.reason };
+  }
+
   if (result.officeId !== expectedOfficeId) {
     return { ok: false, reason: "cross_office_forbidden" };
   }
-  
+
   return { ok: true, clientId: result.clientId };
 }
 

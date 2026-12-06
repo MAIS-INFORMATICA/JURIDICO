@@ -1,5 +1,5 @@
 import type { ClientFormValues } from "@/features/clientes/types";
-import type { DemoOfficeId, DemoRole } from "@/features/shared/types";
+import type { DemoOfficeId } from "@/features/shared/types";
 import type { SessionContext } from "@/features/acesso/types";
 import { authorizeCollectionAction } from "@/features/acesso/policy";
 import { clientRepository } from "@/features/clientes/client-repository";
@@ -19,16 +19,16 @@ export function createClientWithSession(
   if (!collectionDecision.allowed || session === null) {
     return { ok: false, reason: collectionDecision.reason ?? "session_missing" };
   }
-  
+
   // 2. O session é garantidamente válido e o role tem permissão de create
-  // (o authorizeCollectionAction acima já valida tudo)
-  
+  // (the authorizeCollectionAction above already validates everything)
+
   // 3. Cria o cliente
   const result = clientRepository.create(session, values);
   if (!result.ok) {
     return { ok: false, reason: result.reason };
   }
-  
+
   return { ok: true, clientId: result.data.id };
 }
 
@@ -42,7 +42,7 @@ export function getClientByIdWithSession(
   if (!result.ok) {
     return { ok: false, reason: result.reason };
   }
-  
+
   return { ok: true, clientId: result.data.id, officeId: result.data.officeId };
 }
 

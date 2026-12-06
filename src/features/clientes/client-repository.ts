@@ -1,7 +1,6 @@
-import { authorizeCollectionAction, authorizeResourceAccess } from "@/features/acesso/policy";
 import { createInMemoryScopedRepository } from "@/features/acesso/scoped-repository";
 import type { ScopedRecord, SessionContext } from "@/features/acesso/types";
-import type { LegalProcess, ProcessFormValues } from "@/features/processos/types";
+import type { ClientFormValues, ClientProfile } from "@/features/clientes/types";
 import type { DemoOfficeId } from "@/features/shared/types";
 
 // Client como ScopedRecord
@@ -29,10 +28,14 @@ interface ClientRecord extends ScopedRecord {
 }
 
 // Factory para criar client record a partir do form
-function createClientRecord(values: any, officeId: any, clientId: string): ClientRecord {
+function createClientRecord(
+  values: ClientFormValues,
+  officeId: DemoOfficeId,
+  clientId: string,
+): ClientRecord {
   return {
     id: `cli-${clientId}`,
-    officeId: officeId,
+    officeId,
     label: values.name,
     name: values.name,
     personType: values.personType,
@@ -58,7 +61,7 @@ function createClientRecord(values: any, officeId: any, clientId: string): Clien
 }
 
 // Converter record para perfil UI
-function toClientProfile(record: ClientRecord): any {
+function toClientProfile(record: ClientRecord): ClientProfile {
   return {
     id: record.id,
     officeId: record.officeId,
@@ -95,43 +98,68 @@ const clientCounters: Record<DemoOfficeId, number> = {
 };
 
 export interface ClientRepository {
-  getById(session: SessionContext | null, clientId: string): 
-    { ok: true; data: LegalProcess; } | { ok: false; reason: string };
-  create(session: SessionContext, values: any): 
-    { ok: true; data: any; } | { ok: false; reason: string };
-  search(session: SessionContext | null, query: string): 
-    { ok: true; data: ReadonlyArray<ClientRecord>; } | { ok: false; reason: string };
-  exportRows(session: SessionContext | null): 
-    { ok: true; data: ReadonlyArray<ClientRecord>; } | { ok: false; reason: string };
+  getById(
+    session: SessionContext | null,
+    clientId: string,
+  ): { ok: true; data: ClientProfile } | { ok: false; reason: string };
+  create(
+    session: SessionContext,
+    values: ClientFormValues,
+  ): { ok: true; data: ClientProfile } | { ok: false; reason: string };
+  search(
+    session: SessionContext | null,
+    query: string,
+  ): { ok: true; data: ReadonlyArray<ClientRecord> } | { ok: false; reason: string };
+  exportRows(
+    session: SessionContext | null,
+  ): { ok: true; data: ReadonlyArray<ClientRecord> } | { ok: false; reason: string };
 }
 
 export const clientRepository: ClientRepository = {
   getById(session, clientId) {
-    if (!session) return { ok: false, reason: "session_missing" };
+    if (!session) {
+      return { ok: false, reason: "session_missing" };
+    }
     const result = clientRepo.getById(session, clientId);
-    if (!result.ok) return { ok: false, reason: result.decision.reason ?? "unknown" };
-    return { ok: true, data: toClientProfile(result.data) as any };
+    if (!result.ok) {
+      return { ok: false, reason: result.decision.reason ?? "unknown" };
+    }
+    return { ok: true, data: toClientProfile(result.data) };
   },
 
   create(session, values) {
     clientCounters[session.officeId] = (clientCounters[session.officeId] ?? 0) + 1;
-    const record = createClientRecord(values, session.officeId, String(clientCounters[session.officeId]));
-    const result = clientRepo.create(session, { record: record as any });
-    if (!result.ok) return { ok: false, reason: result.decision.reason ?? "unknown" };
-    return { ok: true, data: toClientProfile(result.data) as any };
+    const record = createClientRecord(
+      values,
+      session.officeId,
+      String(clientCounters[session.officeId]),
+    );
+    const result = clientRepo.create(session, { record });
+    if (!result.ok) {
+      return { ok: false, reason: result.decision.reason ?? "unknown" };
+    }
+    return { ok: true, data: toClientProfile(result.data) };
   },
 
   search(session, query) {
-    if (!session) return { ok: false, reason: "session_missing" };
+    if (!session) {
+      return { ok: false, reason: "session_missing" };
+    }
     const result = clientRepo.search(session, query);
-    if (!result.ok) return { ok: false, reason: result.decision.reason ?? "unknown" };
+    if (!result.ok) {
+      return { ok: false, reason: result.decision.reason ?? "unknown" };
+    }
     return { ok: true, data: result.data };
   },
 
   exportRows(session) {
-    if (!session) return { ok: false, reason: "session_missing" };
+    if (!session) {
+      return { ok: false, reason: "session_missing" };
+    }
     const result = clientRepo.exportRows(session);
-    if (!result.ok) return { ok: false, reason: result.decision.reason ?? "unknown" };
+    if (!result.ok) {
+      return { ok: false, reason: result.decision.reason ?? "unknown" };
+    }
     return { ok: true, data: result.data };
   },
 };

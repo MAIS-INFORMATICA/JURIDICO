@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { clientRepository } from "@/features/clientes/client-repository";
 import type { SessionContext } from "@/features/acesso/types";
+import type { DemoOfficeId, DemoRole } from "@/features/shared/types";
 
 // Mock de sessão para testes
-function mockSession(officeId: string, role: string = "Administrador", revoked = false): SessionContext {
+function mockSession(
+  officeId: DemoOfficeId,
+  role: DemoRole = "Administrador",
+  revoked = false,
+): SessionContext {
   return {
     userId: `usr-${officeId}`,
-    officeId: officeId as any,
-    role: role as any,
+    officeId,
+    role,
     revoked,
     isGlobalAdmin: false,
   };
@@ -37,7 +42,7 @@ describe("Client Repository", () => {
         responsible: "Dra. Teste",
         notes: "Teste",
       });
-      
+
       expect(result.ok).toBe(true);
       if (result.ok) {
         expect(result.data.officeId).toBe("silva-associados");
@@ -67,7 +72,7 @@ describe("Client Repository", () => {
         responsible: "Dra. Teste",
         notes: "",
       });
-      
+
       expect(result.ok).toBe(false);
       expect(result.reason).toBe("session_revoked");
     });
@@ -76,7 +81,7 @@ describe("Client Repository", () => {
   describe("getById", () => {
     it("busca cliente pelo ID", () => {
       const session = mockSession("silva-associados", "Advogado");
-      
+
       // Primeiro cria um cliente
       const createResult = clientRepository.create(session, {
         name: "Cliente Get-Teste",
@@ -98,7 +103,7 @@ describe("Client Repository", () => {
         responsible: "Dra. Teste",
         notes: "",
       });
-      
+
       if (createResult.ok) {
         const getResult = clientRepository.getById(session, createResult.data.id);
         expect(getResult.ok).toBe(true);
@@ -108,7 +113,7 @@ describe("Client Repository", () => {
     it("nega acesso a cliente de outro escritório", () => {
       const silvaSession = mockSession("silva-associados", "Advogado");
       const tocantinsSession = mockSession("nucleo-tocantins", "Advogado");
-      
+
       // Cria cliente no escritório Silva
       const createResult = clientRepository.create(silvaSession, {
         name: "Cliente Cross-Teste",
@@ -130,7 +135,7 @@ describe("Client Repository", () => {
         responsible: "Dra. Teste",
         notes: "",
       });
-      
+
       if (createResult.ok) {
         // Tenta buscar com sessão do Tocantins
         const getResult = clientRepository.getById(tocantinsSession, createResult.data.id);
@@ -139,7 +144,7 @@ describe("Client Repository", () => {
       }
     });
 
-    it("requer sessão válida", async () => {
+    it("requer sessão válida", () => {
       const result = clientRepository.getById(null, "cli-1");
       expect(result.ok).toBe(false);
       expect(result.reason).toBe("session_missing");
@@ -147,20 +152,20 @@ describe("Client Repository", () => {
   });
 
   describe("list", () => {
-    it("lista clientes do escritório da sessão", async () => {
+    it("lista clientes do escritório da sessão", () => {
       const session = mockSession("silva-associados", "Advogado");
       const result = clientRepository.search(session, "");
-      
+
       expect(result.ok).toBe(true);
       if (result.ok) {
         // Todos os clientes retornados devem pertencer ao escritório da sessão
-        result.data.forEach(client => {
+        result.data.forEach((client) => {
           expect(client.officeId).toBe("silva-associados");
         });
       }
     });
 
-    it("retorna erro com sessão inválida", async () => {
+    it("retorna erro com sessão inválida", () => {
       const result = clientRepository.search(null, "");
       expect(result.ok).toBe(false);
       expect(result.reason).toBe("session_missing");
