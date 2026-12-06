@@ -30,17 +30,17 @@ export function ProcessList({
 }: ProcessListProps): ReactElement {
   return (
     <>
-      <div className="dashboard-card hidden overflow-x-auto lg:block">
+      <div className="dashboard-card hidden overflow-x-auto xl:block">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="pl-5 text-xs">Número CNJ / Assunto</TableHead>
-              <TableHead className="text-xs">Cliente / Parte contrária</TableHead>
+              <TableHead className="pl-4 text-xs 2xl:pl-5">Número CNJ / Assunto</TableHead>
+              <TableHead className="min-w-[170px] text-xs">Cliente / Parte contrária</TableHead>
               <TableHead className="text-xs">Sistema / Grau</TableHead>
-              <TableHead className="text-xs">Fase</TableHead>
+              <TableHead className="hidden text-xs 2xl:table-cell">Fase</TableHead>
               <TableHead className="text-xs">Status / Marcadores</TableHead>
               <TableHead className="text-xs">Prazos</TableHead>
-              <TableHead className="pr-5 text-right text-xs">Ação</TableHead>
+              <TableHead className="w-auto pr-4 text-right text-xs 2xl:pr-5">Ação</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -52,23 +52,23 @@ export function ProcessList({
                   onSelectProcess(process);
                 }}
               >
-                <TableCell className="min-w-0 pl-5">
+                <TableCell className="min-w-0 max-w-[235px] pl-4 2xl:pl-5">
                   <div className="font-mono text-xs font-semibold tabular-nums whitespace-nowrap text-foreground">
                     {process.cnjNumber}
                   </div>
                   <div className="break-words text-[11px] text-muted-foreground">{process.subject}</div>
                 </TableCell>
-                <TableCell className="min-w-0">
+                <TableCell className="min-w-[170px]">
                   <div className="break-words text-xs font-medium text-foreground">{process.clientName}</div>
                   <div className="break-words text-[11px] text-muted-foreground">vs {process.opposingParty}</div>
                 </TableCell>
                 <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
                   {process.courtSystem} · {process.instance}
                 </TableCell>
-                <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
+                <TableCell className="hidden whitespace-nowrap text-xs text-muted-foreground 2xl:table-cell">
                   {process.phase}
                 </TableCell>
-                <TableCell>
+                <TableCell className="max-w-[175px]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <ProcessStatusBadge status={process.status} />
                     <ProcessPriorityBadge priority={process.priority} />
@@ -82,7 +82,7 @@ export function ProcessList({
                   </span>
                 </TableCell>
                 <TableCell
-                  className="pr-5 text-right"
+                  className="w-auto pr-4 text-right 2xl:pr-5"
                   onClick={(event) => {
                     event.stopPropagation();
                   }}
@@ -92,6 +92,7 @@ export function ProcessList({
                       type="button"
                       variant="ghost"
                       size="sm"
+                      className="px-2.5"
                       aria-label={`Copiar CNJ ${process.cnjNumber}`}
                       onClick={() => {
                         onCopyCnj(process.cnjNumber);
@@ -104,6 +105,7 @@ export function ProcessList({
                       type="button"
                       variant="outline"
                       size="sm"
+                      className="px-2.5"
                       aria-label={`Abrir ficha do processo ${process.cnjNumber}`}
                       onClick={() => {
                         onSelectProcess(process);
