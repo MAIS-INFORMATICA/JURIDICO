@@ -18,6 +18,7 @@ export function formatCaseValueBrl(value: number): string {
 export function buildInitialProcessFormValues(
   officeClients: ReadonlyArray<ClientProfile>,
   editingProcess: LegalProcess | undefined,
+  preferredClientId?: string,
 ): ProcessFormValues {
   if (editingProcess !== undefined) {
     return {
@@ -41,13 +42,16 @@ export function buildInitialProcessFormValues(
       responsible: editingProcess.responsible,
     };
   }
-  const firstClient = officeClients[0];
+  const selectedClient =
+    preferredClientId === undefined
+      ? officeClients[0]
+      : officeClients.find((client) => client.id === preferredClientId);
   return {
     cnjNumber: "",
-    clientId: firstClient?.id ?? "",
-    clientName: firstClient?.name ?? "Cliente fictício",
+    clientId: selectedClient?.id ?? "",
+    clientName: selectedClient?.name ?? "",
     opposingParty: "Banco Fictício S.A.",
-    area: firstClient?.area ?? "Direito bancário",
+    area: selectedClient?.area ?? "Direito bancário",
     subject: "",
     proceduralClass: "Procedimento Comum Cível",
     court: "1ª Vara Cível · Simulação",
@@ -60,7 +64,7 @@ export function buildInitialProcessFormValues(
     lastMovement: "Petição inicial protocolada em ambiente demonstrativo.",
     phase: "Inicial",
     status: "Em andamento",
-    responsible: firstClient?.responsible ?? "Dra. Helena Vasconcelos",
+    responsible: selectedClient?.responsible ?? "Dra. Helena Vasconcelos",
   };
 }
 

@@ -20,6 +20,8 @@ export interface UseProcessosStateResult {
   readonly consolidatedDeadlines: ReadonlyArray<ConsolidatedDeadline>;
   readonly selectedProcess: LegalProcess | undefined;
   readonly filteredClient: ClientProfile | undefined;
+  readonly routeProcessKey: string | undefined;
+  readonly hasUnresolvedRouteLink: boolean;
   readonly metrics: ReadonlyArray<MetricStripItem>;
   readonly viewState: ScreenViewState;
   readonly viewMode: ProcessViewMode;
@@ -47,14 +49,18 @@ export function useProcessosState(
   initialClientId: string | undefined,
   initialProcessId: string | undefined,
   onClearRouteSearch: (() => void) | undefined,
+  initialOfficeId?: DemoOfficeId,
 ): UseProcessosStateResult {
   const [processes, setProcesses] = useState<ReadonlyArray<LegalProcess>>(INITIAL_PROCESSES);
-  const [officeId, setOfficeId] = useState<DemoOfficeId>(() => resolveInitialOffice(INITIAL_PROCESSES, initialClientId, initialProcessId));
+  const [officeId, setOfficeId] = useState<DemoOfficeId>(
+    () => initialOfficeId ?? resolveInitialOffice(INITIAL_PROCESSES, initialClientId, initialProcessId),
+  );
   const [viewState, setViewState] = useState<ScreenViewState>("normal");
   const [viewMode, setViewMode] = useState<ProcessViewMode>("processos");
   const [agendaFilter, setAgendaFilter] = useState<DeadlineAgendaFilter>("all");
   const [filters, setFilters] = useState<ProcessFilters>(EMPTY_PROCESS_FILTERS);
   const [clientFilterId, setClientFilterId] = useState<string | undefined>(initialClientId);
+  const [routeProcessKey, setRouteProcessKey] = useState<string | undefined>(initialProcessId);
   const [selectedProcessKey, setSelectedProcessKey] = useState<string | undefined>(initialProcessId);
   const [formOpen, setFormOpen] = useState(false);
   const [editingProcess, setEditingProcess] = useState<LegalProcess | undefined>();
@@ -62,11 +68,14 @@ export function useProcessosState(
 
   useEffect(() => {
     setClientFilterId(initialClientId);
+    setRouteProcessKey(initialProcessId);
     setSelectedProcessKey(initialProcessId);
-    if (initialClientId !== undefined || initialProcessId !== undefined) {
+    if (initialOfficeId !== undefined) {
+      setOfficeId(initialOfficeId);
+    } else if (initialClientId !== undefined || initialProcessId !== undefined) {
       setOfficeId(resolveInitialOffice(INITIAL_PROCESSES, initialClientId, initialProcessId));
     }
-  }, [initialClientId, initialProcessId]);
+  }, [initialClientId, initialProcessId, initialOfficeId]);
 
   const office = getDemoOfficeById(officeId);
   const officeClients = useMemo(() => filterClientsByOffice(INITIAL_CLIENTS, officeId), [officeId]);
@@ -74,16 +83,22 @@ export function useProcessosState(
   const filteredProcesses = useMemo(() => officeProcesses.filter((item) => matchesProcessFilters(item, filters, clientFilterId)), [officeProcesses, filters, clientFilterId]);
   const consolidatedDeadlines = useMemo(() => consolidateOfficeDeadlines(officeProcesses), [officeProcesses]);
   const selectedProcess = selectedProcessKey === undefined ? undefined : findProcessByKey(officeProcesses, selectedProcessKey);
-  const filteredClient = clientFilterId === undefined ? undefined : findClientById(INITIAL_CLIENTS, clientFilterId);
+  const routeProcess = routeProcessKey === undefined ? undefined : findProcessByKey(officeProcesses, routeProcessKey);
+  const filteredClient = clientFilterId === undefined ? undefined : findClientById(officeClients, clientFilterId);
+  const hasUnresolvedRouteLink =
+    (clientFilterId !== undefined && filteredClient === undefined) ||
+    (routeProcessKey !== undefined && routeProcess === undefined);
   const metrics = useMemo(() => buildProcessMetrics(officeProcesses), [officeProcesses]);
 
   function handleOfficeChange(nextOffice: DemoOfficeId): void {
     setOfficeId(nextOffice);
     setClientFilterId(undefined);
+    setRouteProcessKey(undefined);
     setSelectedProcessKey(undefined);
   }
   function handleClearRouteFilter(): void {
     setClientFilterId(undefined);
+    setRouteProcessKey(undefined);
     setSelectedProcessKey(undefined);
     if (onClearRouteSearch !== undefined) {
       onClearRouteSearch();
@@ -125,8 +140,8 @@ export function useProcessosState(
 
   return {
     office, officeId, officeClients, filteredProcesses, consolidatedDeadlines,
-    selectedProcess, filteredClient, metrics, viewState, viewMode, agendaFilter,
-    filters, clientFilterId, formOpen, editingProcess,
+    selectedProcess, filteredClient, routeProcessKey, hasUnresolvedRouteLink,
+    metrics, viewState, viewMode, agendaFilter, filters, clientFilterId, formOpen, editingProcess,
     setViewState, setViewMode, setAgendaFilter, setFilters, setSelectedProcessKey,
     setFormOpen, setEditingProcess, handleOfficeChange, handleClearRouteFilter,
     handleSaveProcess, handleAddDeadline, handleToggleDeadline, handleExportCsv,

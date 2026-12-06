@@ -57,8 +57,11 @@ export function AgreementInstallmentSimulator({
         <h3 className="min-w-0 font-semibold tracking-wide text-muted-foreground uppercase">
           Simulador de parcelamento e honorários
         </h3>
-        <span className="shrink-0 text-[11px] text-muted-foreground">Simulação ao vivo</span>
+        <span className="shrink-0 text-[11px] text-muted-foreground">Rascunho em memória</span>
       </div>
+      <p className="text-[11px] text-muted-foreground">
+        Simulação e contraproposta operam como rascunho em memória e não gravam nem enviam ao banco/parte contrária.
+      </p>
 
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
         <SimulatorRangeField

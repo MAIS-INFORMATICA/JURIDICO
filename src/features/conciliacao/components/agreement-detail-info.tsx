@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { AlertTriangle, FolderOpen } from "lucide-react";
 import type { ReactElement } from "react";
 import { RecoveryIndicator } from "@/features/conciliacao/components/recovery-indicator";
 import type { AgreementRecord } from "@/features/conciliacao/types";
@@ -6,12 +8,18 @@ import {
   formatConciliacaoCurrency,
   formatRecoveryPercent,
 } from "@/features/conciliacao/utils";
+import { INITIAL_PROCESSES, filterProcessesByOffice, findProcessByKey } from "@/features/processos/fixtures";
 
 export interface AgreementDetailInfoProps {
   readonly agreement: AgreementRecord;
 }
 
 export function AgreementDetailInfo({ agreement }: AgreementDetailInfoProps): ReactElement {
+  const officeProcesses = filterProcessesByOffice(INITIAL_PROCESSES, agreement.officeId);
+  const linkedProcess =
+    agreement.processId !== undefined && agreement.processId.length > 0
+      ? officeProcesses.find((item) => item.id === agreement.processId)
+      : findProcessByKey(officeProcesses, agreement.processNumber);
   const breakdown = calculateAgreementBreakdown(
     agreement.claimedAmount,
     agreement.currentOfferAmount,
@@ -106,6 +114,32 @@ export function AgreementDetailInfo({ agreement }: AgreementDetailInfoProps): Re
         <div className="min-w-0 border-t border-border pt-2 sm:col-span-2">
           <span className="text-muted-foreground">Resumo das condições</span>
           <p className="mt-0.5 break-words text-foreground">{agreement.agreementSummary}</p>
+        </div>
+        <div className="min-w-0 border-t border-border pt-2 sm:col-span-2">
+          <span className="text-muted-foreground">Vínculo com processo do escritório</span>
+          {linkedProcess === undefined ? (
+            <p
+              role="alert"
+              className="mt-1 flex items-center gap-1.5 break-words font-medium text-amber-700 dark:text-amber-400"
+            >
+              <AlertTriangle size={13} className="shrink-0" />
+              Vínculo ausente no escritório ativo — selecione ou confira o processo manualmente.
+            </p>
+          ) : (
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+              <span className="min-w-0 break-words font-medium text-foreground">
+                {`${linkedProcess.cnjNumber} · ${linkedProcess.subject}`}
+              </span>
+              <Link
+                to="/processos"
+                search={{ processo: linkedProcess.id }}
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary hover:underline"
+              >
+                <FolderOpen size={13} />
+                {`Abrir ficha (${linkedProcess.id})`}
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>

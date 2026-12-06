@@ -18,11 +18,13 @@ import {
 import type { AgreementFormDraft } from "@/features/conciliacao/components/agreement-form-types";
 import { AgreementFormValuesSection } from "@/features/conciliacao/components/agreement-form-values-section";
 import type { AgreementFormValues, AgreementRecord } from "@/features/conciliacao/types";
+import type { LegalProcess } from "@/features/processos/types";
 import type { AreaJuridica } from "@/features/shared/types";
 
 export interface AgreementFormDialogProps {
   readonly open: boolean;
   readonly editingAgreement: AgreementRecord | undefined;
+  readonly officeProcesses?: ReadonlyArray<LegalProcess> | undefined;
   readonly defaultResponsible: string;
   readonly defaultArea: AreaJuridica;
   readonly onOpenChange: (open: boolean) => void;
@@ -31,6 +33,7 @@ export interface AgreementFormDialogProps {
 
 interface AgreementFormBodyProps {
   readonly editingAgreement: AgreementRecord | undefined;
+  readonly officeProcesses: ReadonlyArray<LegalProcess>;
   readonly defaultResponsible: string;
   readonly defaultArea: AreaJuridica;
   readonly onClose: () => void;
@@ -39,6 +42,7 @@ interface AgreementFormBodyProps {
 
 function AgreementFormBody({
   editingAgreement,
+  officeProcesses,
   defaultResponsible,
   defaultArea,
   onClose,
@@ -69,7 +73,11 @@ function AgreementFormBody({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
-      <AgreementFormPartySection draft={draft} onChange={updateDraft} />
+      <AgreementFormPartySection
+        draft={draft}
+        officeProcesses={officeProcesses}
+        onChange={updateDraft}
+      />
       <AgreementFormValuesSection draft={draft} onChange={updateDraft} />
       <AgreementFormSessionSection draft={draft} onChange={updateDraft} />
 
@@ -94,6 +102,7 @@ function AgreementFormBody({
 export function AgreementFormDialog({
   open,
   editingAgreement,
+  officeProcesses = [],
   defaultResponsible,
   defaultArea,
   onOpenChange,
@@ -118,6 +127,7 @@ export function AgreementFormDialog({
         <AgreementFormBody
           key={formKey}
           editingAgreement={editingAgreement}
+          officeProcesses={officeProcesses}
           defaultResponsible={defaultResponsible}
           defaultArea={defaultArea}
           onClose={() => {

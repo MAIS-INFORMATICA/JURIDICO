@@ -23,6 +23,8 @@ export interface ProposalRound {
 export interface AgreementRecord {
   readonly id: string;
   readonly officeId: DemoOfficeId;
+  readonly processId?: string | undefined;
+  readonly clientId?: string | undefined;
   readonly clientName: string;
   readonly processNumber: string;
   readonly opposingParty: string;
@@ -57,6 +59,8 @@ export interface NewProposalInput {
 }
 
 export interface AgreementFormValues {
+  readonly processId?: string | undefined;
+  readonly clientId?: string | undefined;
   readonly clientName: string;
   readonly processNumber: string;
   readonly opposingParty: string;

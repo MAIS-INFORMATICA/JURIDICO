@@ -18,12 +18,14 @@ import type { ProcessFormValues } from "@/features/processos/types";
 export interface ProcessFormFieldsProps {
   readonly values: ProcessFormValues;
   readonly officeClients: ReadonlyArray<ClientProfile>;
+  readonly clientLinkMissing?: boolean | undefined;
   readonly onChange: (nextValues: ProcessFormValues) => void;
 }
 
 export function ProcessFormFields({
   values,
   officeClients,
+  clientLinkMissing,
   onChange,
 }: ProcessFormFieldsProps): ReactElement {
   return (
@@ -54,6 +56,13 @@ export function ProcessFormFields({
             ))}
           </SelectContent>
         </Select>
+        {values.clientId.trim().length === 0 && (
+          <p role="alert" className="text-[11px] font-medium text-amber-700 dark:text-amber-400">
+            {clientLinkMissing === true
+              ? "Vínculo não encontrado no escritório ativo — selecione manualmente o cliente antes de salvar."
+              : "Seleção explícita do cliente é obrigatória antes de salvar."}
+          </p>
+        )}
       </div>
       <div className="min-w-0 space-y-1.5">
         <Label htmlFor="process-subject">Assunto</Label>

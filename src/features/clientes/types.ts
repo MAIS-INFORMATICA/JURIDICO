@@ -35,6 +35,7 @@ export interface ClientProfile {
   readonly whatsapp: string;
   readonly city: string;
   readonly address: string;
+  readonly cep?: string;
   readonly originChannel: string;
   readonly area: AreaJuridica;
   readonly status: ClientStatus;
@@ -65,6 +66,7 @@ export interface ClientFormValues {
   readonly whatsapp: string;
   readonly city: string;
   readonly address: string;
+  readonly cep?: string;
   readonly originChannel: string;
   readonly area: AreaJuridica;
   readonly status: ClientStatus;

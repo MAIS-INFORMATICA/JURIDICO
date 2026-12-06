@@ -5,9 +5,11 @@ import { AgreementDetailSheet } from "@/features/conciliacao/components/agreemen
 import { AgreementFormDialog } from "@/features/conciliacao/components/agreement-form-dialog";
 import { ProposalDialog } from "@/features/conciliacao/components/proposal-dialog";
 import type { AgreementFormValues, AgreementRecord } from "@/features/conciliacao/types";
-import type { AreaJuridica } from "@/features/shared/types";
+import { INITIAL_PROCESSES, filterProcessesByOffice } from "@/features/processos/fixtures";
+import type { AreaJuridica, DemoOfficeId } from "@/features/shared/types";
 
 export interface ConciliacaoOverlaysProps {
+  readonly officeId: DemoOfficeId;
   readonly selectedAgreement: AgreementRecord | undefined;
   readonly proposalTarget: AgreementRecord | undefined;
   readonly editingAgreement: AgreementRecord | undefined;
@@ -29,6 +31,7 @@ export interface ConciliacaoOverlaysProps {
 }
 
 export function ConciliacaoOverlays({
+  officeId,
   selectedAgreement,
   proposalTarget,
   editingAgreement,
@@ -44,6 +47,8 @@ export function ConciliacaoOverlays({
   onFormOpenChange,
   onSaveAgreement,
 }: ConciliacaoOverlaysProps): ReactElement {
+  const officeProcesses = filterProcessesByOffice(INITIAL_PROCESSES, officeId);
+
   return (
     <>
       <AgreementDetailSheet
@@ -74,6 +79,7 @@ export function ConciliacaoOverlays({
       <AgreementFormDialog
         open={isFormOpen}
         editingAgreement={editingAgreement}
+        officeProcesses={officeProcesses}
         defaultResponsible={defaultResponsible}
         defaultArea={defaultArea}
         onOpenChange={onFormOpenChange}

@@ -19,6 +19,7 @@ export interface ProcessFormDialogProps {
   readonly open: boolean;
   readonly officeClients: ReadonlyArray<ClientProfile>;
   readonly editingProcess?: LegalProcess | undefined;
+  readonly preferredClientId?: string | undefined;
   readonly onOpenChange: (open: boolean) => void;
   readonly onSubmit: (values: ProcessFormValues) => void;
 }
@@ -27,29 +28,41 @@ export function ProcessFormDialog({
   open,
   officeClients,
   editingProcess,
+  preferredClientId,
   onOpenChange,
   onSubmit,
 }: ProcessFormDialogProps): ReactElement {
   const [values, setValues] = useState<ProcessFormValues>(() =>
-    buildInitialProcessFormValues(officeClients, editingProcess),
+    buildInitialProcessFormValues(officeClients, editingProcess, preferredClientId),
   );
   const [formError, setFormError] = useState("");
 
   useEffect(() => {
     if (open) {
-      setValues(buildInitialProcessFormValues(officeClients, editingProcess));
+      setValues(buildInitialProcessFormValues(officeClients, editingProcess, preferredClientId));
       setFormError("");
     }
-  }, [open, officeClients, editingProcess]);
+  }, [open, officeClients, editingProcess, preferredClientId]);
 
+  const hasSelectedClient =
+    values.clientId.trim().length > 0 &&
+    (editingProcess !== undefined || officeClients.some((client) => client.id === values.clientId));
+  const clientLinkMissing =
+    editingProcess === undefined &&
+    preferredClientId !== undefined &&
+    !officeClients.some((client) => client.id === preferredClientId);
   const isCnjValid = validateCnjNumber(values.cnjNumber);
   const isUnchangedEditingCnj =
     editingProcess !== undefined &&
     values.cnjNumber.trim() === editingProcess.cnjNumber;
-  const canSubmit = isCnjValid || isUnchangedEditingCnj;
+  const canSubmit = hasSelectedClient && (isCnjValid || isUnchangedEditingCnj);
 
   function handleSubmit(event: SyntheticEvent<HTMLFormElement>): void {
     event.preventDefault();
+    if (!hasSelectedClient) {
+      setFormError("Selecione explicitamente um cliente do escritório ativo antes de salvar.");
+      return;
+    }
     if (!canSubmit) {
       setFormError("Não é possível salvar um processo com número CNJ inválido.");
       return;
@@ -87,6 +100,7 @@ export function ProcessFormDialog({
           <ProcessFormFields
             values={values}
             officeClients={officeClients}
+            clientLinkMissing={clientLinkMissing}
             onChange={(nextValues) => {
               setValues(nextValues);
               setFormError("");

@@ -27,6 +27,53 @@ export interface LeadNoteEntry {
   readonly text: string;
 }
 
+export interface TriageAuditEntry {
+  readonly id: string;
+  readonly dateLabel: string;
+  readonly actor: string;
+  readonly action: string;
+  readonly justification: string;
+}
+
+export interface TriageSuggestion {
+  readonly suggestedResponsible: string;
+  readonly suggestedNextAction: string;
+  readonly suggestedNextFollowUp: string;
+  readonly justification: string;
+  readonly missingChecklist: ReadonlyArray<string>;
+}
+
+export interface DuplicateCandidate {
+  readonly leadId: string;
+  readonly leadName: string;
+  readonly stage: CaptacaoEtapa;
+  readonly subject: string;
+  readonly responsible: string;
+  readonly reasons: ReadonlyArray<string>;
+}
+
+export interface DuplicateLookupTarget {
+  readonly id?: string | undefined;
+  readonly officeId: DemoOfficeId;
+  readonly name: string;
+  readonly phone: string;
+  readonly whatsapp?: string | undefined;
+  readonly email?: string | undefined;
+  readonly maskedDocument?: string | undefined;
+}
+
+export interface TriagePendingItem {
+  readonly leadId: string;
+  readonly leadName: string;
+  readonly stage: CaptacaoEtapa;
+  readonly urgency: CaptacaoUrgencia;
+  readonly responsible: string;
+  readonly pendingChecklistCount: number;
+  readonly missingRecommendedCount: number;
+  readonly duplicateCount: number;
+  readonly summaryLabel: string;
+}
+
 export interface LeadCaptacao {
   readonly id: string;
   readonly officeId: DemoOfficeId;
@@ -51,6 +98,8 @@ export interface LeadCaptacao {
   readonly feeProposalNote: string;
   readonly checklist: ReadonlyArray<ChecklistEntry>;
   readonly notesHistory: ReadonlyArray<LeadNoteEntry>;
+  readonly convertedClientId?: string | undefined;
+  readonly triageHistory?: ReadonlyArray<TriageAuditEntry> | undefined;
 }
 
 export interface CaptacaoFilters {

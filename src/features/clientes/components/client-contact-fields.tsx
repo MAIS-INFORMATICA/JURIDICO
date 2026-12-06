@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ClientCepField } from "@/features/clientes/components/client-cep-field";
 import type { ClientFormValues } from "@/features/clientes/types";
 
 export interface ClientContactFieldsProps {
@@ -66,6 +67,7 @@ export function ClientContactFields({
           />
         </div>
       </div>
+      <ClientCepField values={values} onChange={onChange} />
       <div className="min-w-0 space-y-1.5">
         <Label htmlFor="client-address">Endereço completo (fictício)</Label>
         <Input

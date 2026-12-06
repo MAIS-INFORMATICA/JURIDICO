@@ -11,17 +11,28 @@ import { LeadDetailActions } from "@/features/captacao/components/lead-detail-ac
 import { LeadDetailChecklist } from "@/features/captacao/components/lead-detail-checklist";
 import { LeadDetailInfo } from "@/features/captacao/components/lead-detail-info";
 import { LeadDetailNotes } from "@/features/captacao/components/lead-detail-notes";
+import { LeadDuplicateAlert } from "@/features/captacao/components/lead-duplicate-alert";
 import { LeadStageSelect } from "@/features/captacao/components/lead-stage-select";
-import type { CaptacaoEtapa, LeadCaptacao } from "@/features/captacao/types";
+import { LeadTriageAssistant } from "@/features/captacao/components/lead-triage-assistant";
+import type {
+  CaptacaoEtapa,
+  DuplicateCandidate,
+  LeadCaptacao,
+  TriageSuggestion,
+} from "@/features/captacao/types";
 
 export interface LeadDetailSheetProps {
   readonly lead: LeadCaptacao | undefined;
   readonly open: boolean;
+  readonly duplicateCandidates: ReadonlyArray<DuplicateCandidate>;
   readonly onOpenChange: (open: boolean) => void;
+  readonly onSelectLeadId: (leadId: string) => void;
   readonly onAdvanceStage: (leadId: string) => void;
   readonly onSelectStage: (leadId: string, stage: CaptacaoEtapa) => void;
   readonly onToggleChecklist: (leadId: string, itemId: string) => void;
   readonly onAddChecklistItem: (leadId: string, label: string) => void;
+  readonly onApplyTriageSuggestion: (leadId: string, suggestion: TriageSuggestion) => void;
+  readonly onApplyMissingChecklist: (leadId: string, labels: ReadonlyArray<string>) => void;
   readonly onAddNote: (leadId: string, text: string, author: string) => void;
   readonly onEditLead: (lead: LeadCaptacao) => void;
   readonly onConvertToClient: (lead: LeadCaptacao) => void;
@@ -32,11 +43,15 @@ export interface LeadDetailSheetProps {
 export function LeadDetailSheet({
   lead,
   open,
+  duplicateCandidates,
   onOpenChange,
+  onSelectLeadId,
   onAdvanceStage,
   onSelectStage,
   onToggleChecklist,
   onAddChecklistItem,
+  onApplyTriageSuggestion,
+  onApplyMissingChecklist,
   onAddNote,
   onEditLead,
   onConvertToClient,
@@ -61,10 +76,19 @@ export function LeadDetailSheet({
             </SheetHeader>
 
             <div className="mt-5 min-w-0 space-y-5 text-sm">
+              <LeadDuplicateAlert
+                candidates={duplicateCandidates}
+                onInspectLead={onSelectLeadId}
+              />
               <LeadStageSelect
                 leadId={lead.id}
                 stage={lead.stage}
                 onSelectStage={onSelectStage}
+              />
+              <LeadTriageAssistant
+                lead={lead}
+                onApplySuggestion={onApplyTriageSuggestion}
+                onApplyMissingChecklist={onApplyMissingChecklist}
               />
               <LeadDetailInfo lead={lead} />
               <LeadDetailChecklist
