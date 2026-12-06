@@ -40,7 +40,7 @@ export function CaptacoesSemana(): ReactElement {
           aria-label="Captações: segunda 3, terça 5, quarta 4, quinta 7, sexta 5"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={captures} margin={{ top: 18, right: 8, left: -25, bottom: 0 }}>
+            <AreaChart data={captures} margin={{ top: 18, right: 14, left: -22, bottom: 2 }}>
               <defs>
                 <linearGradient id="capture-fill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.12} />
@@ -50,6 +50,8 @@ export function CaptacoesSemana(): ReactElement {
               <CartesianGrid stroke="var(--border)" vertical={false} strokeDasharray="3 4" />
               <XAxis
                 dataKey="day"
+                interval={0}
+                padding={{ left: 6, right: 6 }}
                 axisLine={false}
                 tickLine={false}
                 tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}

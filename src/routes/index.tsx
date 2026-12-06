@@ -44,7 +44,7 @@ function Index(): ReactElement {
   return (
     <>
       <div className="page-heading">
-        <div>
+        <div className="min-w-0">
           <div className="breadcrumb">
             Meu escritório <span>/</span> Início
           </div>
@@ -53,9 +53,11 @@ function Index(): ReactElement {
             Bom dia, Dr(a). Advogado. Vamos cuidar do que importa hoje.
           </p>
         </div>
-        <div className="current-date">
-          <CalendarDays size={15} />
-          <span>{format(date, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR })}</span>
+        <div className="current-date min-w-0">
+          <CalendarDays size={15} className="shrink-0" />
+          <span className="min-w-0">
+            {format(date, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
+          </span>
         </div>
       </div>
       <div className="dashboard-grid">
