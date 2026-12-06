@@ -8,17 +8,25 @@ import { PageHeader } from "@/features/shared/components/page-header";
 import { ScreenState } from "@/features/shared/components/screen-state";
 
 describe("Componentes compartilhados responsivos", () => {
-  it("renderiza PageHeader com breadcrumb, subtítulo e ações", () => {
+  it("renderiza PageHeader com breadcrumb, subtítulo e ações sem cortar título", () => {
     render(
       <PageHeader
         title="Análise Previdenciária"
         subtitle="Simulação visual de regras"
-        actions={<button type="button">Nova análise</button>}
+        actions={
+          <div>
+            <button type="button">Exportar CSV (fictício)</button>
+            <button type="button">Nova análise</button>
+          </div>
+        }
       />,
     );
 
-    expect(screen.getByRole("heading", { name: "Análise Previdenciária" })).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { name: "Análise Previdenciária" });
+    expect(heading).toBeInTheDocument();
+    expect(heading.className).not.toContain("break-words");
     expect(screen.getByText("Simulação visual de regras")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Exportar CSV (fictício)" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Nova análise" })).toBeInTheDocument();
   });
 
