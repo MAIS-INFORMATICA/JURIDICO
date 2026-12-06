@@ -54,7 +54,7 @@ export function ClientFiltersBar({
         />
         <Input
           aria-label="Buscar clientes"
-          placeholder="Buscar por nome, CPF/CNPJ mascarado, cidade ou responsável"
+          placeholder="Buscar cliente ou cidade"
           value={filters.search}
           onChange={(event) => {
             onFiltersChange({ ...filters, search: event.target.value });
