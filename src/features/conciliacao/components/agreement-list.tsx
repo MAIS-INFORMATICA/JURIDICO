@@ -38,17 +38,17 @@ export function AgreementList({
 }: AgreementListProps): ReactElement {
   return (
     <section aria-label="Lista de conciliações e acordos" className="min-w-0">
-      <div className="dashboard-card hidden min-w-0 overflow-hidden lg:block">
+      <div className="dashboard-card hidden min-w-0 overflow-hidden xl:block">
         <div className="w-full overflow-x-auto">
-          <Table className="min-w-[840px] xl:min-w-full">
+          <Table className="w-full">
             <TableHeader>
               <TableRow>
-                <TableHead>Cliente / Parte contrária</TableHead>
+                <TableHead className="min-w-[200px]">Cliente / Parte contrária</TableHead>
                 <TableHead>Processo CNJ</TableHead>
-                <TableHead>Área</TableHead>
+                <TableHead className="hidden 2xl:table-cell">Área</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Oferta atual</TableHead>
-                <TableHead className="min-w-36">Recuperação</TableHead>
+                <TableHead className="min-w-32">Recuperação</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
@@ -56,15 +56,13 @@ export function AgreementList({
               {agreements.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell>
-                    <div className="break-words font-medium text-foreground">{item.clientName}</div>
-                    <div className="break-words text-xs text-muted-foreground">
-                      {item.opposingParty}
-                    </div>
+                    <div className="font-medium text-foreground">{item.clientName}</div>
+                    <div className="text-xs text-muted-foreground">{item.opposingParty}</div>
                   </TableCell>
                   <TableCell className="font-mono text-xs whitespace-nowrap">
                     {item.processNumber}
                   </TableCell>
-                  <TableCell className="text-xs">{item.area}</TableCell>
+                  <TableCell className="hidden text-xs 2xl:table-cell">{item.area}</TableCell>
                   <TableCell className="whitespace-nowrap">
                     <Badge variant={STATUS_BADGE_VARIANT[item.status]}>{item.status}</Badge>
                   </TableCell>

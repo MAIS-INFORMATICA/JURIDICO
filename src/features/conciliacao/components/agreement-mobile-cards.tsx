@@ -22,30 +22,28 @@ export function AgreementMobileCards({
   onOpenProposal,
 }: AgreementMobileCardsProps): ReactElement {
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
+    <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 xl:hidden">
       {agreements.map((item) => (
         <article
           key={item.id}
           className="dashboard-card min-w-0 space-y-2.5 p-3.5 text-xs sm:p-4"
         >
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0 flex-1">
-              <h2 className="break-words text-sm font-semibold text-foreground">
-                {item.clientName}
-              </h2>
-              <p className="break-words text-muted-foreground">{item.opposingParty}</p>
+          <div className="flex flex-col items-start gap-1.5">
+            <div className="w-full min-w-0">
+              <h2 className="text-sm font-semibold text-foreground">{item.clientName}</h2>
+              <p className="text-muted-foreground">{item.opposingParty}</p>
             </div>
             <Badge variant={badgeMap[item.status]} className="shrink-0">
               {item.status}
             </Badge>
           </div>
 
-          <div className="break-all font-mono text-[11px] text-muted-foreground">
+          <div className="break-words font-mono text-[11px] text-muted-foreground">
             {item.processNumber}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2">
-            <span className="min-w-0 break-words">{item.area}</span>
+            <span className="min-w-0">{item.area}</span>
             <span className="shrink-0 text-sm font-semibold text-foreground tabular-nums">
               {formatConciliacaoCurrency(item.currentOfferAmount)}
             </span>

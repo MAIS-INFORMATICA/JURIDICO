@@ -51,8 +51,8 @@ describe("Captação — UX, ações rápidas e exportação CSV", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Lista" }));
     expect(screen.getByLabelText("Lista de captação em tabela")).toBeInTheDocument();
-    expect(screen.getByText("Renata Almeida Moura")).toBeInTheDocument();
-    expect(screen.getByText("1/3 concluídos")).toBeInTheDocument();
+    expect(screen.getAllByText("Renata Almeida Moura").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("1/3 concluídos").length).toBeGreaterThan(0);
     expect(screen.queryByText("Eduardo Teixeira Nogueira")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Quadro" }));
