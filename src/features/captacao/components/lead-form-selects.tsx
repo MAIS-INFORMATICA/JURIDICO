@@ -39,7 +39,7 @@ export function LeadFormSelects({
 }: LeadFormSelectsProps): ReactElement {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Área</Label>
         <Select
           value={area}
@@ -47,7 +47,7 @@ export function LeadFormSelects({
             onAreaChange(resolveArea(value));
           }}
         >
-          <SelectTrigger aria-label="Área da nova captação" className="text-xs">
+          <SelectTrigger aria-label="Área da nova captação" className="w-full min-w-0 text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -60,7 +60,7 @@ export function LeadFormSelects({
         </Select>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Canal</Label>
         <Select
           value={channel}
@@ -68,7 +68,7 @@ export function LeadFormSelects({
             onChannelChange(resolveChannel(value));
           }}
         >
-          <SelectTrigger aria-label="Canal da nova captação" className="text-xs">
+          <SelectTrigger aria-label="Canal da nova captação" className="w-full min-w-0 text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -81,13 +81,14 @@ export function LeadFormSelects({
         </Select>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="lead-value">Potencial (R$)</Label>
         <Input
           id="lead-value"
           type="number"
           min="0"
           step="any"
+          className="w-full min-w-0"
           value={estimatedText}
           onChange={(event) => {
             onEstimatedTextChange(event.target.value);

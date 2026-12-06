@@ -42,6 +42,7 @@ export function ProcessDeadlinesSection({
             type="button"
             variant="outline"
             size="sm"
+            className="w-full sm:w-auto"
             onClick={() => {
               setFormVisible(true);
             }}
@@ -78,7 +79,7 @@ export function ProcessDeadlinesSection({
                 className="rounded-lg border border-border bg-card p-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="flex cursor-pointer items-center gap-2">
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2">
                     <input
                       type="checkbox"
                       checked={completed}
@@ -86,10 +87,10 @@ export function ProcessDeadlinesSection({
                       onChange={() => {
                         onToggleDeadline(processId, deadline.id);
                       }}
-                      className="h-4 w-4 cursor-pointer rounded border-input accent-primary"
+                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-input accent-primary"
                     />
                     <span
-                      className={`font-semibold ${completed ? "line-through text-muted-foreground" : "text-foreground"}`}
+                      className={`min-w-0 break-words font-semibold ${completed ? "line-through text-muted-foreground" : "text-foreground"}`}
                     >
                       {deadline.type}
                     </span>
@@ -104,13 +105,13 @@ export function ProcessDeadlinesSection({
                       {completed && <CheckCircle2 size={10} className="mr-1" />}
                       {completed ? "Cumprido" : "Pendente"}
                     </Badge>
-                    <span className="inline-flex items-center gap-1 text-muted-foreground">
-                      <Clock3 size={12} />
+                    <span className="inline-flex items-center gap-1 tabular-nums text-muted-foreground">
+                      <Clock3 size={12} className="shrink-0" />
                       {deadline.dateLabel} · {deadline.time}
                     </span>
                   </div>
                 </div>
-                <p className="mt-1.5 text-muted-foreground">{deadline.description}</p>
+                <p className="mt-1.5 break-words text-muted-foreground">{deadline.description}</p>
               </li>
             );
           })}

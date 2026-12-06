@@ -29,26 +29,27 @@ export function TablePagination({
     <nav
       aria-label="Paginação da tabela"
       className={cn(
-        "flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between",
+        "flex min-w-0 flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between",
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <span aria-live="polite">
+      <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span aria-live="polite" className="break-words">
           Página {safeCurrentPage} de {safeTotalPages}
         </span>
         {totalItems !== undefined && (
-          <span>
+          <span className="break-words">
             · {totalItems} {itemLabel}
           </span>
         )}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex w-full items-center gap-2 sm:w-auto sm:shrink-0">
         <Button
           type="button"
           variant="outline"
           size="sm"
+          className="flex-1 sm:flex-none"
           disabled={!canGoPrevious}
           onClick={() => {
             onPageChange(safeCurrentPage - 1);
@@ -61,6 +62,7 @@ export function TablePagination({
           type="button"
           variant="outline"
           size="sm"
+          className="flex-1 sm:flex-none"
           disabled={!canGoNext}
           onClick={() => {
             onPageChange(safeCurrentPage + 1);

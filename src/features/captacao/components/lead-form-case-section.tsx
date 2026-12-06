@@ -7,15 +7,16 @@ import type { LeadFormSectionProps } from "@/features/captacao/components/lead-f
 
 export function LeadFormCaseSection({ draft, onChange }: LeadFormSectionProps): ReactElement {
   return (
-    <fieldset className="space-y-3 rounded-lg border border-border p-3.5">
+    <fieldset className="min-w-0 space-y-3 rounded-lg border border-border p-3 sm:p-3.5">
       <legend className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
         2. Caso, origem e atendimento
       </legend>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="lead-subject">Assunto</Label>
         <Input
           id="lead-subject"
+          className="w-full min-w-0"
           placeholder="Ex.: Revisão de contrato de financiamento"
           value={draft.subject}
           onChange={(event) => {
@@ -27,10 +28,11 @@ export function LeadFormCaseSection({ draft, onChange }: LeadFormSectionProps): 
       <LeadFormCaseSelects draft={draft} onChange={onChange} />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="lead-referred">Indicado por / Origem</Label>
           <Input
             id="lead-referred"
+            className="w-full min-w-0"
             placeholder="Ex.: Parceria sindical"
             value={draft.referredBy}
             onChange={(event) => {
@@ -38,10 +40,11 @@ export function LeadFormCaseSection({ draft, onChange }: LeadFormSectionProps): 
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="lead-responsible">Responsável</Label>
           <Input
             id="lead-responsible"
+            className="w-full min-w-0"
             placeholder="Ex.: Dra. Camila Duarte"
             value={draft.responsible}
             onChange={(event) => {
@@ -49,10 +52,11 @@ export function LeadFormCaseSection({ draft, onChange }: LeadFormSectionProps): 
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="lead-followup">Próximo retorno</Label>
           <Input
             id="lead-followup"
+            className="w-full min-w-0"
             placeholder="Ex.: 12/12/2026 · 14:00"
             value={draft.nextFollowUpLabel}
             onChange={(event) => {
@@ -62,11 +66,12 @@ export function LeadFormCaseSection({ draft, onChange }: LeadFormSectionProps): 
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="lead-summary">Resumo inicial</Label>
         <Textarea
           id="lead-summary"
           rows={2}
+          className="w-full min-w-0"
           placeholder="Síntese demonstrativa do atendimento..."
           value={draft.summary}
           onChange={(event) => {

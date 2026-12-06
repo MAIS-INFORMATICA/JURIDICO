@@ -65,8 +65,8 @@ export function ContractFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1rem)] max-w-2xl overflow-y-auto p-4 sm:p-6">
+        <DialogHeader className="text-left">
           <DialogTitle>
             {isEditing ? "Editar simulação contratual" : "Nova simulação contratual fictícia"}
           </DialogTitle>
@@ -80,17 +80,20 @@ export function ContractFormDialog({
           {errorMessage.length > 0 && (
             <p className="text-xs font-medium text-destructive">{errorMessage}</p>
           )}
-          <DialogFooter>
+          <DialogFooter className="gap-2 sm:gap-0">
             <Button
               type="button"
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onOpenChange(false);
               }}
             >
               Cancelar
             </Button>
-            <Button type="submit">{isEditing ? "Salvar alterações" : "Salvar simulação"}</Button>
+            <Button type="submit" className="w-full sm:w-auto">
+              {isEditing ? "Salvar alterações" : "Salvar simulação"}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

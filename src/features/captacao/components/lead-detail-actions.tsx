@@ -26,28 +26,30 @@ export function LeadDetailActions({
   const isConverted = lead.stage === "Convertido";
 
   return (
-    <div className="space-y-3 border-t border-border pt-4">
+    <div className="min-w-0 space-y-3 border-t border-border pt-4">
       <div className="space-y-2 rounded-lg border border-border bg-muted/20 p-3">
         <p className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
           Ações rápidas em memória
         </p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Button
             type="button"
             size="sm"
             variant={isConverted ? "secondary" : "default"}
+            className="h-auto min-h-8 w-full min-w-0 py-1.5 text-center whitespace-normal sm:col-span-2"
             disabled={isConverted}
             onClick={() => {
               onConvertToClient(lead);
             }}
           >
-            <UserCheck size={14} />
+            <UserCheck size={14} className="shrink-0" />
             {isConverted ? "Convertido (simulação)" : "Converter em cliente (simulação)"}
           </Button>
           <Button
             type="button"
             size="sm"
             variant="outline"
+            className="w-full min-w-0"
             onClick={() => {
               onDuplicateLead(lead);
             }}
@@ -59,6 +61,7 @@ export function LeadDetailActions({
             type="button"
             size="sm"
             variant="outline"
+            className="w-full min-w-0"
             onClick={() => {
               onArchiveLead(lead);
             }}
@@ -69,11 +72,12 @@ export function LeadDetailActions({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
         <Button
           type="button"
           variant="outline"
           size="sm"
+          className="w-full min-w-0 sm:w-auto"
           onClick={() => {
             onEditLead(lead);
           }}
@@ -85,6 +89,7 @@ export function LeadDetailActions({
           <Button
             type="button"
             size="sm"
+            className="w-full min-w-0 sm:w-auto"
             onClick={() => {
               onAdvanceStage(lead.id);
             }}
@@ -93,7 +98,7 @@ export function LeadDetailActions({
             <ArrowRight size={14} />
           </Button>
         )}
-        <Button asChild variant="outline" size="sm">
+        <Button asChild variant="outline" size="sm" className="w-full min-w-0 sm:w-auto">
           <Link to="/clientes">
             <UsersRound size={14} />
             Abrir clientes

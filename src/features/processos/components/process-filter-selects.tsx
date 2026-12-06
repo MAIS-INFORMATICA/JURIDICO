@@ -35,7 +35,7 @@ export function ProcessFilterSelects({
   onFiltersChange,
 }: ProcessFilterSelectsProps): ReactElement {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
       <Select
         value={filters.area}
         onValueChange={(value) => {
@@ -45,7 +45,7 @@ export function ProcessFilterSelects({
           }
         }}
       >
-        <SelectTrigger aria-label="Filtrar processos por área" className="h-9 w-[170px] text-xs">
+        <SelectTrigger aria-label="Filtrar processos por área" className="h-9 w-full min-w-0 text-xs">
           <SelectValue placeholder="Área" />
         </SelectTrigger>
         <SelectContent>
@@ -63,7 +63,7 @@ export function ProcessFilterSelects({
           }
         }}
       >
-        <SelectTrigger aria-label="Filtrar processos por fase" className="h-9 w-[140px] text-xs">
+        <SelectTrigger aria-label="Filtrar processos por fase" className="h-9 w-full min-w-0 text-xs">
           <SelectValue placeholder="Fase" />
         </SelectTrigger>
         <SelectContent>
@@ -80,7 +80,7 @@ export function ProcessFilterSelects({
           }
         }}
       >
-        <SelectTrigger aria-label="Filtrar processos por status" className="h-9 w-[155px] text-xs">
+        <SelectTrigger aria-label="Filtrar processos por status" className="h-9 w-full min-w-0 text-xs">
           <SelectValue placeholder="Status" />
         </SelectTrigger>
         <SelectContent>
@@ -97,7 +97,7 @@ export function ProcessFilterSelects({
           }
         }}
       >
-        <SelectTrigger aria-label="Filtrar processos por prioridade" className="h-9 w-[165px] text-xs">
+        <SelectTrigger aria-label="Filtrar processos por prioridade" className="h-9 w-full min-w-0 text-xs">
           <SelectValue placeholder="Prioridade" />
         </SelectTrigger>
         <SelectContent>
@@ -114,7 +114,7 @@ export function ProcessFilterSelects({
           }
         }}
       >
-        <SelectTrigger aria-label="Filtrar processos por sistema" className="h-9 w-[145px] text-xs">
+        <SelectTrigger aria-label="Filtrar processos por sistema" className="h-9 w-full min-w-0 text-xs">
           <SelectValue placeholder="Sistema" />
         </SelectTrigger>
         <SelectContent>

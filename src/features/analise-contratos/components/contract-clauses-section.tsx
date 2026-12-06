@@ -22,15 +22,16 @@ export function ContractClausesSection({
 
   return (
     <div className="space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-          <ShieldAlert size={14} />
-          Cláusulas sinalizadas ({clauses.length})
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 text-xs font-semibold text-foreground">
+          <ShieldAlert size={14} className="shrink-0" />
+          <span className="min-w-0 break-words">Cláusulas sinalizadas ({clauses.length})</span>
         </div>
         <Button
           type="button"
           variant="outline"
           size="sm"
+          className="w-full sm:w-auto"
           onClick={() => {
             setFormOpen((prev) => !prev);
           }}
@@ -51,15 +52,20 @@ export function ContractClausesSection({
       )}
 
       {clauses.map((clause) => (
-        <article key={clause.id} className="space-y-1.5 rounded-lg border p-3 text-xs">
-          <div className="flex items-start justify-between gap-2">
-            <p className="font-semibold text-foreground">{clause.title}</p>
-            <Badge variant="outline" className={ATTENTION_BADGE_CLASSES[clause.attention]}>
+        <article key={clause.id} className="min-w-0 space-y-1.5 rounded-lg border p-3 text-xs">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <p className="min-w-0 flex-1 break-words font-semibold text-foreground">
+              {clause.title}
+            </p>
+            <Badge
+              variant="outline"
+              className={`shrink-0 ${ATTENTION_BADGE_CLASSES[clause.attention]}`}
+            >
               {clause.attention}
             </Badge>
           </div>
-          <p className="text-muted-foreground">{clause.summary}</p>
-          <p className="font-medium text-foreground">
+          <p className="break-words text-muted-foreground">{clause.summary}</p>
+          <p className="font-medium text-foreground tabular-nums">
             Impacto estimado fictício: {formatContractBrl(clause.estimatedImpactBrl)}
           </p>
         </article>

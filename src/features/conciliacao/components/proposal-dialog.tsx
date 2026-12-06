@@ -66,10 +66,10 @@ export function ProposalDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
-        <DialogHeader>
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1rem)] overflow-y-auto p-4 sm:w-full sm:max-w-md sm:p-6">
+        <DialogHeader className="pr-6 text-left">
           <DialogTitle>Nova contraproposta</DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="break-words">
             {agreement === undefined
               ? "Simulação em memória sem persistência em servidor."
               : `${agreement.clientName} (${agreement.processNumber}) · Simulação em memória sem persistência.`}
@@ -96,17 +96,20 @@ export function ProposalDialog({
             </p>
           )}
 
-          <DialogFooter className="pt-2">
+          <DialogFooter className="gap-2 pt-2">
             <Button
               type="button"
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onOpenChange(false);
               }}
             >
               Cancelar
             </Button>
-            <Button type="submit">Registrar rodada</Button>
+            <Button type="submit" className="w-full sm:w-auto">
+              Registrar rodada
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

@@ -18,26 +18,27 @@ function resolveFeeModel(value: string): CaptacaoHonorarioModelo {
 
 export function LeadFormFeeSection({ draft, onChange }: LeadFormSectionProps): ReactElement {
   return (
-    <fieldset className="space-y-3 rounded-lg border border-border p-3.5">
+    <fieldset className="min-w-0 space-y-3 rounded-lg border border-border p-3 sm:p-3.5">
       <legend className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
         3. Potencial e honorários
       </legend>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="lead-value">Potencial (R$)</Label>
           <Input
             id="lead-value"
             type="number"
             min="0"
             step="any"
+            className="w-full min-w-0"
             value={draft.estimatedText}
             onChange={(event) => {
               onChange({ estimatedText: event.target.value });
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label>Modelo de honorários</Label>
           <Select
             value={draft.feeModel}
@@ -45,7 +46,7 @@ export function LeadFormFeeSection({ draft, onChange }: LeadFormSectionProps): R
               onChange({ feeModel: resolveFeeModel(value) });
             }}
           >
-            <SelectTrigger aria-label="Modelo de honorários" className="text-xs">
+            <SelectTrigger aria-label="Modelo de honorários" className="w-full min-w-0 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -57,10 +58,11 @@ export function LeadFormFeeSection({ draft, onChange }: LeadFormSectionProps): R
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="lead-fee-note">Condições de honorários fictícias</Label>
         <Input
           id="lead-fee-note"
+          className="w-full min-w-0"
           placeholder="Ex.: 30% sobre proveito econômico ao final"
           value={draft.feeProposalNote}
           onChange={(event) => {

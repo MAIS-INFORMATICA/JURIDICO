@@ -28,7 +28,7 @@ export function LeadFilterSelect({
 }: LeadFilterSelectProps): ReactElement {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={ariaLabel} className="text-xs">
+      <SelectTrigger aria-label={ariaLabel} className="w-full min-w-0 flex-1 text-xs">
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>

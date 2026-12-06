@@ -45,7 +45,7 @@ export function ContractSelectFields({
 }: ContractSelectFieldsProps): ReactElement {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <Label>Modalidade</Label>
         <Select
           value={values.modality}
@@ -56,7 +56,7 @@ export function ContractSelectFields({
             }
           }}
         >
-          <SelectTrigger aria-label="Modalidade do contrato">
+          <SelectTrigger aria-label="Modalidade do contrato" className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -69,7 +69,7 @@ export function ContractSelectFields({
         </Select>
       </div>
 
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <Label>Grau de risco</Label>
         <Select
           value={values.risk}
@@ -80,7 +80,7 @@ export function ContractSelectFields({
             }
           }}
         >
-          <SelectTrigger aria-label="Risco contratual">
+          <SelectTrigger aria-label="Risco contratual" className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -93,7 +93,7 @@ export function ContractSelectFields({
         </Select>
       </div>
 
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         <Label>Amortização</Label>
         <Select
           value={values.amortizationSystem}
@@ -104,7 +104,7 @@ export function ContractSelectFields({
             }
           }}
         >
-          <SelectTrigger aria-label="Sistema de amortização">
+          <SelectTrigger aria-label="Sistema de amortização" className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

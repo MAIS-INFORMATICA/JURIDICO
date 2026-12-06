@@ -73,8 +73,8 @@ export function ProcessFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1rem)] max-w-2xl overflow-y-auto p-4 sm:p-6">
+        <DialogHeader className="pr-6 text-left">
           <DialogTitle>
             {editingProcess === undefined ? "Novo processo" : "Editar processo"}
           </DialogTitle>
@@ -99,17 +99,18 @@ export function ProcessFormDialog({
             </p>
           )}
 
-          <DialogFooter className="pt-2">
+          <DialogFooter className="flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"
+              className="w-full sm:w-auto"
               onClick={() => {
                 onOpenChange(false);
               }}
             >
               Cancelar
             </Button>
-            <Button type="submit" disabled={!canSubmit}>
+            <Button type="submit" className="w-full sm:w-auto" disabled={!canSubmit}>
               {editingProcess === undefined ? "Cadastrar em memória" : "Salvar alterações"}
             </Button>
           </DialogFooter>

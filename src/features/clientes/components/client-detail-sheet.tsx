@@ -40,19 +40,19 @@ export function ClientDetailSheet({
         }
       }}
     >
-      <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
+      <SheetContent className="max-h-[100dvh] w-full overflow-y-auto p-4 sm:max-w-lg sm:p-6">
         {client !== undefined && (
-          <div className="flex flex-col gap-5 pt-2">
-            <SheetHeader>
-              <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-col gap-5 pt-2">
+            <SheetHeader className="min-w-0 pr-6 text-left">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <ClientStatusBadge status={client.status} />
                 <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
                 <span className="rounded bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                   {client.personType}
                 </span>
               </div>
-              <SheetTitle className="pt-1 text-xl">{client.name}</SheetTitle>
-              <SheetDescription>
+              <SheetTitle className="break-words pt-1 text-lg sm:text-xl">{client.name}</SheetTitle>
+              <SheetDescription className="break-words">
                 Documento sintético: {client.maskedDocument} · Cadastro fictício demonstrativo
               </SheetDescription>
             </SheetHeader>
@@ -68,16 +68,16 @@ export function ClientDetailSheet({
               onToggleDocument={onToggleDocument}
             />
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 Observações do atendimento
               </h3>
-              <p className="rounded-lg border border-border p-3 text-xs leading-relaxed text-foreground">
+              <p className="break-words rounded-lg border border-border p-3 text-xs leading-relaxed text-foreground">
                 {client.notes}
               </p>
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 Processos vinculados ({client.linkedProcesses.length})
               </h3>
@@ -90,10 +90,12 @@ export function ClientDetailSheet({
                   {client.linkedProcesses.map((cnj) => (
                     <li
                       key={cnj}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-xs"
+                      className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-lg border border-border px-3 py-2 text-xs"
                     >
-                      <span className="font-mono font-medium text-foreground">{cnj}</span>
-                      <Button asChild variant="ghost" size="sm">
+                      <span className="min-w-0 break-all font-mono font-medium text-foreground">
+                        {cnj}
+                      </span>
+                      <Button asChild variant="ghost" size="sm" className="shrink-0">
                         <Link to="/processos" search={{ processo: cnj }}>
                           Abrir
                           <ArrowUpRight size={13} />
@@ -106,20 +108,21 @@ export function ClientDetailSheet({
             </div>
 
             <div className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row">
-              <Button asChild className="flex-1">
+              <Button asChild className="w-full min-w-0 flex-1 sm:w-auto">
                 <Link to="/processos" search={{ cliente: client.id }}>
                   Ver processos do cliente
-                  <ArrowUpRight size={14} />
+                  <ArrowUpRight size={14} className="shrink-0" />
                 </Link>
               </Button>
               <Button
                 type="button"
                 variant="outline"
+                className="w-full min-w-0 sm:w-auto"
                 onClick={() => {
                   onEdit(client);
                 }}
               >
-                <Pencil size={14} />
+                <Pencil size={14} className="shrink-0" />
                 Editar cadastro
               </Button>
             </div>

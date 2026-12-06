@@ -31,13 +31,17 @@ export function MetricStrip({ items }: MetricStripProps): ReactElement {
         const tone = item.tone ?? "default";
         const valueClass = TONE_VALUE_CLASS[tone];
         return (
-          <article key={item.id} className="dashboard-card px-4 py-3.5">
-            <p className="text-[11px] font-medium text-muted-foreground">{item.label}</p>
-            <p className={`mt-1.5 text-2xl font-semibold tracking-tight ${valueClass}`}>
+          <article key={item.id} className="dashboard-card min-w-0 px-4 py-3.5">
+            <p className="break-words text-[11px] font-medium text-muted-foreground">
+              {item.label}
+            </p>
+            <p
+              className={`mt-1.5 text-xl font-semibold tracking-tight tabular-nums break-words sm:text-2xl ${valueClass}`}
+            >
               {item.value}
             </p>
             {item.hint !== undefined && item.hint.length > 0 && (
-              <p className="mt-1 text-[11px] text-muted-foreground">{item.hint}</p>
+              <p className="mt-1 break-words text-[11px] text-muted-foreground">{item.hint}</p>
             )}
           </article>
         );

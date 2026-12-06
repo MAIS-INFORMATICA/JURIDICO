@@ -35,18 +35,20 @@ export function PrevPointsSimulator({
       className="space-y-3.5 rounded-lg border bg-card p-3.5 text-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-semibold text-foreground">
-          <Gauge size={14} className="text-gold" />
-          Simulador visual de regra de pontos e carência
+        <div className="flex min-w-0 items-center gap-2 font-semibold text-foreground">
+          <Gauge size={14} className="shrink-0 text-gold" />
+          <span className="min-w-0 break-words">
+            Simulador visual de regra de pontos e carência
+          </span>
         </div>
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto">
           {REFERENCE_PRESETS.map((preset) => (
             <Button
               key={preset.points}
               type="button"
               variant={targetPoints === preset.points ? "secondary" : "ghost"}
               size="sm"
-              className="h-6 px-2 text-[11px]"
+              className="h-7 whitespace-nowrap px-2 text-[11px]"
               onClick={() => {
                 onTargetPointsChange(preset.points);
               }}
@@ -57,7 +59,7 @@ export function PrevPointsSimulator({
         </div>
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-[1fr_110px] sm:items-center">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_110px] sm:items-center">
         <Label htmlFor="prev-target-points-input" className="text-xs text-muted-foreground">
           Meta de referência simulada (pontos)
         </Label>
@@ -69,6 +71,7 @@ export function PrevPointsSimulator({
           max="130"
           step="1"
           value={targetPoints}
+          className="w-full min-w-0 tabular-nums"
           onChange={(event) => {
             const parsed = Number(event.target.value);
             onTargetPointsChange(Number.isFinite(parsed) && parsed > 0 ? parsed : 92);
@@ -77,14 +80,19 @@ export function PrevPointsSimulator({
       </div>
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-medium text-foreground">Regra de pontos ({sim.pointsProgressPct}%)</span>
-          <span className="font-semibold text-foreground" data-testid="prev-sim-points-value">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <span className="min-w-0 font-medium text-foreground">
+            Regra de pontos ({sim.pointsProgressPct}%)
+          </span>
+          <span
+            className="font-semibold text-foreground tabular-nums"
+            data-testid="prev-sim-points-value"
+          >
             {currentPtsText} / {sim.targetPoints} pts
           </span>
         </div>
         <Progress value={sim.pointsProgressPct} aria-label="Progresso na regra de pontos" />
-        <p className="text-[11px] text-muted-foreground" data-testid="prev-sim-points-delta">
+        <p className="break-words text-[11px] text-muted-foreground" data-testid="prev-sim-points-delta">
           {sim.missingPoints > 0
             ? `Faltam ${missingPtsText} pontos para atingir a meta simulada.`
             : `Meta atingida (+${surplusPtsText} pontos acima da referência).`}
@@ -92,16 +100,22 @@ export function PrevPointsSimulator({
       </div>
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-medium text-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <span className="min-w-0 font-medium text-foreground">
             Carência simulada ({sim.carenciaProgressPct}%)
           </span>
-          <span className="font-semibold text-foreground" data-testid="prev-sim-carencia-value">
+          <span
+            className="font-semibold text-foreground tabular-nums"
+            data-testid="prev-sim-carencia-value"
+          >
             {analysis.carenciaMonths} / {sim.carenciaTargetMonths} meses
           </span>
         </div>
         <Progress value={sim.carenciaProgressPct} aria-label="Progresso de carência" />
-        <p className="text-[11px] text-muted-foreground" data-testid="prev-sim-carencia-delta">
+        <p
+          className="break-words text-[11px] text-muted-foreground"
+          data-testid="prev-sim-carencia-delta"
+        >
           {sim.missingCarenciaMonths > 0
             ? `Faltam ${sim.missingCarenciaMonths} meses para completar 180 contribuições.`
             : "Carência mínima de 180 meses atingida."}

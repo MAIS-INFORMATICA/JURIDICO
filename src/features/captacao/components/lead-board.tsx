@@ -21,16 +21,18 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
   return (
     <section
       aria-label="Quadro de captação por etapas"
-      className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
+      className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
     >
       {CAPTACAO_ETAPAS.map((stage) => {
         const stageLeads = leads.filter((lead) => lead.stage === stage);
 
         return (
-          <div key={stage} className="dashboard-card flex flex-col gap-3 p-4">
-            <div className="flex items-center justify-between border-b border-border pb-2.5">
-              <h2 className="text-sm font-semibold text-foreground">{stage}</h2>
-              <Badge variant={STAGE_BADGE_VARIANTS[stage]}>{stageLeads.length}</Badge>
+          <div key={stage} className="dashboard-card flex min-w-0 flex-col gap-3 p-3.5 sm:p-4">
+            <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
+              <h2 className="min-w-0 truncate text-sm font-semibold text-foreground">{stage}</h2>
+              <Badge variant={STAGE_BADGE_VARIANTS[stage]} className="shrink-0">
+                {stageLeads.length}
+              </Badge>
             </div>
 
             {stageLeads.length === 0 ? (
@@ -38,19 +40,21 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                 Nenhuma captação nesta etapa.
               </p>
             ) : (
-              <div className="flex flex-col gap-3">
+              <div className="flex min-w-0 flex-col gap-3">
                 {stageLeads.map((lead) => {
                   const nextStage = getNextCaptacaoStage(lead.stage);
 
                   return (
                     <article
                       key={lead.id}
-                      className="rounded-lg border border-border bg-background/60 p-3.5 transition-colors hover:border-primary/40"
+                      className="min-w-0 rounded-lg border border-border bg-background/60 p-3 transition-colors hover:border-primary/40 sm:p-3.5"
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h3 className="text-sm font-semibold text-foreground">{lead.name}</h3>
-                          <p className="text-[11px] text-muted-foreground">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="break-words text-sm font-semibold text-foreground">
+                            {lead.name}
+                          </h3>
+                          <p className="break-words text-[11px] text-muted-foreground">
                             {lead.city} · {lead.createdAtLabel}
                           </p>
                         </div>
@@ -62,22 +66,24 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                         </Badge>
                       </div>
 
-                      <p className="mt-2 text-xs font-medium text-foreground">{lead.subject}</p>
+                      <p className="mt-2 break-words text-xs font-medium text-foreground">
+                        {lead.subject}
+                      </p>
 
                       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
-                        <span>{lead.area}</span>
-                        <Badge variant="outline" className="text-[10px]">
+                        <span className="min-w-0 break-words">{lead.area}</span>
+                        <Badge variant="outline" className="max-w-full shrink-0 text-[10px]">
                           {lead.channel}
                         </Badge>
                       </div>
 
-                      <div className="mt-2.5">
+                      <div className="mt-2.5 min-w-0">
                         <LeadChecklistProgress leadName={lead.name} checklist={lead.checklist} />
                       </div>
 
-                      <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                        <span>{lead.nextFollowUpLabel}</span>
-                        <span className="font-semibold text-foreground">
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-muted-foreground">
+                        <span className="min-w-0 break-words">{lead.nextFollowUpLabel}</span>
+                        <span className="shrink-0 font-semibold text-foreground tabular-nums">
                           {formatCaptacaoCurrency(lead.estimatedValue)}
                         </span>
                       </div>
@@ -87,7 +93,7 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="h-7 flex-1 text-xs"
+                          className="h-7 min-w-[96px] flex-1 text-xs"
                           onClick={() => {
                             onSelectLead(lead);
                           }}
@@ -97,7 +103,7 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                         </Button>
 
                         {nextStage === null ? (
-                          <Badge variant="secondary" className="h-7 px-2.5 text-[11px]">
+                          <Badge variant="secondary" className="h-7 shrink-0 px-2.5 text-[11px]">
                             Concluído
                           </Badge>
                         ) : (
@@ -105,7 +111,7 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                             type="button"
                             variant="secondary"
                             size="sm"
-                            className="h-7 flex-1 text-xs"
+                            className="h-7 min-w-[96px] flex-1 text-xs"
                             aria-label={`Avançar ${lead.name} para ${nextStage}`}
                             onClick={() => {
                               onAdvanceStage(lead.id);

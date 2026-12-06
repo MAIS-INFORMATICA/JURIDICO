@@ -19,35 +19,39 @@ export function ClientCards({
   onEditClient,
 }: ClientCardsProps): ReactElement {
   return (
-    <div className="grid grid-cols-1 gap-3 md:hidden">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
       {clients.map((client) => (
-        <article key={client.id} className="dashboard-card flex flex-col gap-3 p-4">
-          <div className="flex items-start justify-between gap-2">
-            <div>
+        <article key={client.id} className="dashboard-card flex min-w-0 flex-col gap-3 p-4">
+          <div className="flex min-w-0 flex-col gap-2">
+            <div className="min-w-0">
               <h2 className="text-sm font-semibold text-foreground">{client.name}</h2>
               <p className="text-[11px] text-muted-foreground">
                 {client.maskedDocument} · {client.city}
               </p>
             </div>
-            <div className="flex flex-wrap justify-end gap-1">
+            <div className="flex flex-wrap gap-1">
               <ClientStatusBadge status={client.status} />
               <ClientPowerOfAttorneyBadge status={client.powerOfAttorneyStatus} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-            <div>
+            <div className="min-w-0">
               <span className="block text-[10px] uppercase">Área</span>
-              <span className="font-medium text-foreground">{client.area}</span>
+              <span className="block font-medium text-foreground">{client.area}</span>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="block text-[10px] uppercase">Processos</span>
-              <span className="font-medium text-foreground">{client.linkedProcesses.length}</span>
+              <span className="font-medium tabular-nums text-foreground">
+                {client.linkedProcesses.length}
+              </span>
             </div>
           </div>
           <ClientCompletenessIndicator client={client} variant="compact" />
-          <div className="flex items-center justify-between border-t border-border pt-2.5">
-            <span className="text-[11px] text-muted-foreground">{client.responsible}</span>
-            <div className="flex gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
+            <span className="min-w-0 text-[11px] text-muted-foreground">
+              {client.responsible}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
               <Button
                 type="button"
                 variant="outline"

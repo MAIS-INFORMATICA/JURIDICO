@@ -16,10 +16,11 @@ export function ProcessLegalFields({
   return (
     <div className="space-y-3 border-t border-border pt-3">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="process-opposing-party">Parte contrária</Label>
           <Input
             id="process-opposing-party"
+            className="w-full min-w-0"
             value={values.opposingParty}
             placeholder="Ex.: Banco Horizonte S.A. / INSS"
             onChange={(event) => {
@@ -27,10 +28,11 @@ export function ProcessLegalFields({
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="process-procedural-class">Classe processual</Label>
           <Input
             id="process-procedural-class"
+            className="w-full min-w-0"
             value={values.proceduralClass}
             placeholder="Ex.: Procedimento Comum Cível"
             onChange={(event) => {
@@ -41,13 +43,14 @@ export function ProcessLegalFields({
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="process-case-value">Valor da causa (R$)</Label>
           <Input
             id="process-case-value"
             type="number"
             min="0"
             step="0.01"
+            className="w-full min-w-0 tabular-nums"
             value={String(values.caseValueBrl)}
             onChange={(event) => {
               const parsed = Number(event.target.value);
@@ -58,10 +61,11 @@ export function ProcessLegalFields({
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="process-distribution-date">Data de distribuição</Label>
           <Input
             id="process-distribution-date"
+            className="w-full min-w-0 tabular-nums"
             value={values.distributionDate}
             placeholder="DD/MM/AAAA"
             onChange={(event) => {
@@ -71,10 +75,11 @@ export function ProcessLegalFields({
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="process-last-movement">Última movimentação resumida</Label>
         <Textarea
           id="process-last-movement"
+          className="w-full min-w-0"
           rows={2}
           value={values.lastMovement}
           onChange={(event) => {
@@ -94,7 +99,7 @@ export function ProcessLegalFields({
           onChange={(event) => {
             onChange({ ...values, secretJustice: event.target.checked });
           }}
-          className="h-4 w-4 cursor-pointer rounded border-input accent-primary"
+          className="h-4 w-4 shrink-0 cursor-pointer rounded border-input accent-primary"
         />
         <span className="font-medium text-foreground">Segredo de justiça</span>
       </label>

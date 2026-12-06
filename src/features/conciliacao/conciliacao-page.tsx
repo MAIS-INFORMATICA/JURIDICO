@@ -15,23 +15,29 @@ export function ConciliacaoPage(): ReactElement {
   const state = useConciliacaoState();
 
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <PageHeader
         title="Conciliação"
         subtitle={`Mesa demonstrativa de acordos e contrapropostas — ${state.office.name}`}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             <Button
               type="button"
               variant="outline"
               size="sm"
+              className="w-full sm:w-auto"
               disabled={state.filteredAgreements.length === 0}
               onClick={state.handleExportCsv}
             >
               <Download size={15} />
               Exportar CSV (fictício)
             </Button>
-            <Button type="button" size="sm" onClick={state.handleOpenCreate}>
+            <Button
+              type="button"
+              size="sm"
+              className="w-full sm:w-auto"
+              onClick={state.handleOpenCreate}
+            >
               <Handshake size={15} />
               Nova negociação / acordo
             </Button>

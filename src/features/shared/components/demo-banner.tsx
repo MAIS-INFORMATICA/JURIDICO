@@ -46,25 +46,25 @@ export function DemoBanner({
   return (
     <section
       aria-label="Aviso de ambiente demonstrativo"
-      className="dashboard-card mb-5 flex flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between"
+      className="dashboard-card mb-5 flex min-w-0 flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between"
     >
-      <div className="flex items-start gap-2.5 text-xs text-muted-foreground md:items-center">
+      <div className="flex min-w-0 items-start gap-2.5 text-xs text-muted-foreground lg:items-center">
         <span className="heading-icon gold-icon h-7 w-7 shrink-0">
           <FlaskConical size={14} />
         </span>
-        <div>
-          <p className="font-medium text-foreground">
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-foreground break-words">
             Ambiente demonstrativo · Dados 100% fictícios sem persistência em servidor
           </p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-[11px] text-muted-foreground break-words">
             Simulação visual apenas em memória para validação das telas do portal.
           </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-1.5">
-          <Building2 size={14} className="text-muted-foreground" />
+      <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center md:w-auto lg:shrink-0">
+        <div className="flex w-full min-w-0 items-center gap-1.5 sm:w-auto">
+          <Building2 size={14} className="shrink-0 text-muted-foreground" />
           <Select
             value={officeId}
             onValueChange={(value) => {
@@ -76,7 +76,7 @@ export function DemoBanner({
           >
             <SelectTrigger
               aria-label="Selecionar escritório fictício"
-              className="h-8 w-[240px] bg-background text-xs"
+              className="h-8 w-full min-w-0 bg-background text-xs sm:w-[240px]"
             >
               <SelectValue placeholder="Selecione o escritório" />
             </SelectTrigger>
@@ -102,7 +102,7 @@ export function DemoBanner({
           >
             <SelectTrigger
               aria-label="Simular estado de visualização QA"
-              className="h-8 w-[140px] bg-background text-xs"
+              className="h-8 w-full min-w-0 bg-background text-xs sm:w-[150px]"
             >
               <SelectValue placeholder="Estado QA" />
             </SelectTrigger>

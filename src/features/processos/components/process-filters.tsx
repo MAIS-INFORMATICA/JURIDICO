@@ -30,7 +30,7 @@ export function ProcessFiltersBar({
       className="dashboard-card mb-5 flex flex-col gap-3 p-4"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <Search
             size={15}
             className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
@@ -42,11 +42,17 @@ export function ProcessFiltersBar({
             onChange={(event) => {
               onFiltersChange({ ...filters, search: event.target.value });
             }}
-            className="pl-9 text-xs"
+            className="w-full min-w-0 pl-9 text-xs"
           />
         </div>
         {hasActiveFilter && (
-          <Button type="button" variant="outline" size="sm" onClick={onReset}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-full shrink-0 sm:w-auto sm:self-start lg:self-auto"
+            onClick={onReset}
+          >
             <RotateCcw size={13} />
             Limpar filtros
           </Button>

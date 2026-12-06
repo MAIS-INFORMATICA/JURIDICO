@@ -25,13 +25,14 @@ export function ProcessViewToolbar({
       <div
         role="group"
         aria-label="Alternar visualização de processos"
-        className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1"
+        className="flex w-full flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1 sm:inline-flex sm:w-auto"
       >
         <Button
           type="button"
           size="sm"
           variant={viewMode === "processos" ? "default" : "ghost"}
           aria-pressed={viewMode === "processos"}
+          className="min-w-0 flex-auto gap-1.5 px-2.5 text-[11px] tabular-nums sm:flex-initial sm:gap-2 sm:px-3 sm:text-xs"
           onClick={() => {
             onViewModeChange("processos");
           }}
@@ -44,6 +45,7 @@ export function ProcessViewToolbar({
           size="sm"
           variant={viewMode === "agenda" ? "default" : "ghost"}
           aria-pressed={viewMode === "agenda"}
+          className="min-w-0 flex-auto gap-1.5 px-2.5 text-[11px] tabular-nums sm:flex-initial sm:gap-2 sm:px-3 sm:text-xs"
           onClick={() => {
             onViewModeChange("agenda");
           }}
@@ -57,6 +59,7 @@ export function ProcessViewToolbar({
         type="button"
         variant="outline"
         size="sm"
+        className="w-full sm:w-auto"
         disabled={exportDisabled}
         onClick={onExportCsv}
       >

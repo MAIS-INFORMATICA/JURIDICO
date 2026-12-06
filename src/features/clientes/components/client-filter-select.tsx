@@ -13,7 +13,7 @@ export interface ClientFilterSelectProps<T extends string> {
   readonly value: T;
   readonly allLabel: string;
   readonly options: ReadonlyArray<T>;
-  readonly widthClass: string;
+  readonly widthClass?: string | undefined;
   readonly onChange: (value: T) => void;
 }
 
@@ -23,7 +23,7 @@ export function ClientFilterSelect<T extends string>({
   value,
   allLabel,
   options,
-  widthClass,
+  widthClass = "",
   onChange,
 }: ClientFilterSelectProps<T>): ReactElement {
   return (
@@ -36,7 +36,7 @@ export function ClientFilterSelect<T extends string>({
         }
       }}
     >
-      <SelectTrigger aria-label={label} className={`h-9 text-xs ${widthClass}`}>
+      <SelectTrigger aria-label={label} className={`h-9 w-full min-w-0 text-xs ${widthClass}`}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>

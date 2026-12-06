@@ -13,13 +13,14 @@ export function ClientContactFields({
   onChange,
 }: ClientContactFieldsProps): ReactElement {
   return (
-    <div className="space-y-3 border-t border-border pt-3">
+    <div className="min-w-0 space-y-3 border-t border-border pt-3">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-email">E-mail</Label>
           <Input
             id="client-email"
             type="email"
+            className="w-full min-w-0"
             value={values.email}
             placeholder="nome@exemplo.invalid"
             onChange={(event) => {
@@ -27,10 +28,11 @@ export function ClientContactFields({
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-phone">Telefone</Label>
           <Input
             id="client-phone"
+            className="w-full min-w-0"
             value={values.phone}
             placeholder="(11) 90000-0000"
             onChange={(event) => {
@@ -40,10 +42,11 @@ export function ClientContactFields({
         </div>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-whatsapp">WhatsApp</Label>
           <Input
             id="client-whatsapp"
+            className="w-full min-w-0"
             value={values.whatsapp}
             placeholder="(11) 90000-0000"
             onChange={(event) => {
@@ -51,10 +54,11 @@ export function ClientContactFields({
             }}
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="client-city">Cidade / UF</Label>
           <Input
             id="client-city"
+            className="w-full min-w-0"
             value={values.city}
             onChange={(event) => {
               onChange({ ...values, city: event.target.value });
@@ -62,10 +66,11 @@ export function ClientContactFields({
           />
         </div>
       </div>
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label htmlFor="client-address">Endereço completo (fictício)</Label>
         <Input
           id="client-address"
+          className="w-full min-w-0"
           value={values.address}
           placeholder="Logradouro, número, bairro e CEP fictício"
           onChange={(event) => {

@@ -27,23 +27,29 @@ export function AnaliseContratosPage(): ReactElement {
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <PageHeader
         title="Análise de Contratos"
         subtitle="Simulação visual de revisão bancária e sinalização de cláusulas em memória local."
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Button
               type="button"
               variant="outline"
               size="sm"
+              className="w-full sm:w-auto"
               disabled={screenState.filteredItems.length === 0}
               onClick={handleExportCsv}
             >
               <Download size={15} />
               Exportar CSV (fictício)
             </Button>
-            <Button type="button" size="sm" onClick={screenState.openCreateForm}>
+            <Button
+              type="button"
+              size="sm"
+              className="w-full sm:w-auto"
+              onClick={screenState.openCreateForm}
+            >
               <Plus size={15} />
               Nova simulação
             </Button>

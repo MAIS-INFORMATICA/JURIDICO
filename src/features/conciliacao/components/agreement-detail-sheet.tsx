@@ -36,22 +36,22 @@ export function AgreementDetailSheet({
 }: AgreementDetailSheetProps): ReactElement {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="overflow-y-auto sm:max-w-lg">
+      <SheetContent className="max-h-[100dvh] w-[calc(100vw-1rem)] overflow-y-auto p-4 sm:w-full sm:max-w-lg sm:p-6">
         {agreement !== undefined && (
           <>
-            <SheetHeader>
+            <SheetHeader className="pr-6 text-left">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">{agreement.status}</Badge>
                 <Badge variant="outline">{agreement.area}</Badge>
                 <Badge variant="outline">{agreement.modality}</Badge>
               </div>
-              <SheetTitle className="mt-1">{agreement.clientName}</SheetTitle>
-              <SheetDescription>
+              <SheetTitle className="mt-1 break-words">{agreement.clientName}</SheetTitle>
+              <SheetDescription className="break-words">
                 {`${agreement.processNumber} · ${agreement.opposingParty}`}
               </SheetDescription>
             </SheetHeader>
 
-            <div className="mt-5 space-y-5 text-sm">
+            <div className="mt-5 min-w-0 space-y-5 text-sm">
               <AgreementDetailInfo agreement={agreement} />
 
               <AgreementInstallmentSimulator
@@ -74,33 +74,38 @@ export function AgreementDetailSheet({
                   {agreement.history.map((round) => (
                     <li
                       key={round.id}
-                      className="rounded-lg border border-border bg-muted/25 p-3 text-xs"
+                      className="min-w-0 rounded-lg border border-border bg-muted/25 p-3 text-xs"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-foreground">{round.author}</span>
-                        <span className="text-[11px] text-muted-foreground">{round.dateLabel}</span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="min-w-0 break-words font-semibold text-foreground">
+                          {round.author}
+                        </span>
+                        <span className="shrink-0 text-[11px] text-muted-foreground">
+                          {round.dateLabel}
+                        </span>
                       </div>
-                      <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="font-semibold text-primary">
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold text-primary tabular-nums">
                           {formatConciliacaoCurrency(round.amount)}
                         </span>
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="shrink-0 text-[10px]">
                           {round.resultingStatus}
                         </Badge>
                       </div>
-                      <p className="mt-1 text-[11px] font-medium text-foreground">
+                      <p className="mt-1 break-words text-[11px] font-medium text-foreground">
                         {`Condição: ${round.installmentCondition}`}
                       </p>
-                      <p className="mt-1 text-muted-foreground">{round.notes}</p>
+                      <p className="mt-1 break-words text-muted-foreground">{round.notes}</p>
                     </li>
                   ))}
                 </ol>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+              <div className="grid grid-cols-1 gap-2 border-t border-border pt-4 sm:flex sm:flex-wrap sm:items-center">
                 <Button
                   type="button"
                   size="sm"
+                  className="w-full min-w-0 sm:w-auto"
                   onClick={() => {
                     onOpenProposal(agreement);
                   }}
@@ -113,6 +118,7 @@ export function AgreementDetailSheet({
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="w-full min-w-0 sm:w-auto"
                   onClick={() => {
                     onEditAgreement(agreement);
                   }}
@@ -121,7 +127,7 @@ export function AgreementDetailSheet({
                   Editar negociação
                 </Button>
 
-                <Button asChild variant="outline" size="sm">
+                <Button asChild variant="outline" size="sm" className="w-full min-w-0 sm:w-auto">
                   <Link to="/processos" search={{ processo: agreement.processNumber }}>
                     <FolderOpen size={14} />
                     Ver processo vinculado

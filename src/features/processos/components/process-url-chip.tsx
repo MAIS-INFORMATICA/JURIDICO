@@ -29,8 +29,8 @@ export function ProcessUrlChip({
       aria-label="Filtro vindo da URL"
       className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-xs"
     >
-      <span className="font-medium text-foreground">{label}</span>
-      <Button type="button" variant="outline" size="sm" onClick={onClear}>
+      <span className="min-w-0 break-words font-medium text-foreground">{label}</span>
+      <Button type="button" variant="outline" size="sm" className="w-full shrink-0 sm:w-auto" onClick={onClear}>
         <X size={13} />
         Limpar filtro da URL
       </Button>

@@ -33,8 +33,8 @@ export function ProcessCourtSelects({
   onChange,
 }: ProcessCourtSelectsProps): ReactElement {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <div className="space-y-1.5">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="min-w-0 space-y-1.5">
         <Label>Sistema / Tribunal</Label>
         <Select
           value={values.courtSystem}
@@ -45,13 +45,15 @@ export function ProcessCourtSelects({
             }
           }}
         >
-          <SelectTrigger aria-label="Sistema do tribunal"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Sistema do tribunal" className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             {SYSTEM_OPTIONS.map((item) => (<SelectItem key={item} value={item}>{item}</SelectItem>))}
           </SelectContent>
         </Select>
       </div>
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <Label>Instância</Label>
         <Select
           value={values.instance}
@@ -62,13 +64,15 @@ export function ProcessCourtSelects({
             }
           }}
         >
-          <SelectTrigger aria-label="Instância do processo"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Instância do processo" className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             {INSTANCE_OPTIONS.map((item) => (<SelectItem key={item} value={item}>{item}</SelectItem>))}
           </SelectContent>
         </Select>
       </div>
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5 sm:col-span-2">
         <Label>Prioridade legal</Label>
         <Select
           value={values.priority}
@@ -79,7 +83,9 @@ export function ProcessCourtSelects({
             }
           }}
         >
-          <SelectTrigger aria-label="Prioridade do processo"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Prioridade do processo" className="w-full min-w-0">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             {PRIORITY_OPTIONS.map((item) => (<SelectItem key={item} value={item}>{item}</SelectItem>))}
           </SelectContent>
