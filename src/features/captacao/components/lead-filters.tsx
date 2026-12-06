@@ -59,7 +59,7 @@ export function LeadFilters({ filters, onChange, onReset }: LeadFiltersProps): R
         />
         <Input
           aria-label="Buscar captação por nome ou assunto"
-          placeholder="Buscar por nome, assunto, cidade ou indicação..."
+          placeholder="Buscar lead ou assunto"
           className="w-full min-w-0 pl-9 text-xs"
           value={filters.query}
           onChange={(event) => {

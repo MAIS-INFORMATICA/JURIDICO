@@ -21,7 +21,7 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
   return (
     <section
       aria-label="Quadro de captação por etapas"
-      className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
+      className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-4"
     >
       {CAPTACAO_ETAPAS.map((stage) => {
         const stageLeads = leads.filter((lead) => lead.stage === stage);
@@ -49,12 +49,10 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                       key={lead.id}
                       className="min-w-0 rounded-lg border border-border bg-background/60 p-3 transition-colors hover:border-primary/40 sm:p-3.5"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <h3 className="break-words text-sm font-semibold text-foreground">
-                            {lead.name}
-                          </h3>
-                          <p className="break-words text-[11px] text-muted-foreground">
+                      <div className="flex flex-col items-start gap-1.5">
+                        <div className="w-full min-w-0">
+                          <h3 className="text-sm font-semibold text-foreground">{lead.name}</h3>
+                          <p className="text-[11px] text-muted-foreground">
                             {lead.city} · {lead.createdAtLabel}
                           </p>
                         </div>
@@ -66,12 +64,10 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                         </Badge>
                       </div>
 
-                      <p className="mt-2 break-words text-xs font-medium text-foreground">
-                        {lead.subject}
-                      </p>
+                      <p className="mt-2 text-xs font-medium text-foreground">{lead.subject}</p>
 
                       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
-                        <span className="min-w-0 break-words">{lead.area}</span>
+                        <span className="min-w-0">{lead.area}</span>
                         <Badge variant="outline" className="max-w-full shrink-0 text-[10px]">
                           {lead.channel}
                         </Badge>
@@ -82,7 +78,7 @@ export function LeadBoard({ leads, onSelectLead, onAdvanceStage }: LeadBoardProp
                       </div>
 
                       <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-muted-foreground">
-                        <span className="min-w-0 break-words">{lead.nextFollowUpLabel}</span>
+                        <span className="min-w-0">{lead.nextFollowUpLabel}</span>
                         <span className="shrink-0 font-semibold text-foreground tabular-nums">
                           {formatCaptacaoCurrency(lead.estimatedValue)}
                         </span>
