@@ -63,7 +63,7 @@ export function PrevFilters({
           onChange={(event) => {
             onSearchChange(event.target.value);
           }}
-          placeholder="Buscar por segurado, benefício ou protocolo..."
+          placeholder="Buscar segurado ou protocolo"
           className="w-full min-w-0 pl-9"
         />
       </div>
