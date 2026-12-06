@@ -30,18 +30,18 @@ export function ClientList({
 }: ClientListProps): ReactElement {
   return (
     <>
-      <div className="dashboard-card hidden overflow-x-auto lg:block">
+      <div className="dashboard-card hidden overflow-x-auto xl:block">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="pl-5 text-xs">Cliente</TableHead>
+              <TableHead className="pl-4 text-xs 2xl:pl-5">Cliente</TableHead>
               <TableHead className="text-xs">Documento</TableHead>
               <TableHead className="text-xs">Área</TableHead>
               <TableHead className="text-xs">Status / Procuração</TableHead>
               <TableHead className="text-xs">Completude</TableHead>
               <TableHead className="text-xs">Responsável</TableHead>
               <TableHead className="text-xs">Processos</TableHead>
-              <TableHead className="pr-5 text-right text-xs">Ações</TableHead>
+              <TableHead className="pr-4 text-right text-xs 2xl:pr-5">Ações</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -53,7 +53,7 @@ export function ClientList({
                   onSelectClient(client);
                 }}
               >
-                <TableCell className="min-w-[180px] pl-5">
+                <TableCell className="min-w-[170px] pl-4 2xl:min-w-[180px] 2xl:pl-5">
                   <div className="min-w-0 break-words font-medium text-foreground">{client.name}</div>
                   <div className="min-w-0 break-words text-[11px] text-muted-foreground">
                     {client.personType} · {client.city}
@@ -79,7 +79,7 @@ export function ClientList({
                   {client.linkedProcesses.length}
                 </TableCell>
                 <TableCell
-                  className="min-w-0 pr-5 text-right"
+                  className="min-w-0 pr-4 text-right 2xl:pr-5"
                   onClick={(event) => {
                     event.stopPropagation();
                   }}

@@ -72,7 +72,7 @@ export function ClientContactFields({
           id="client-address"
           className="w-full min-w-0"
           value={values.address}
-          placeholder="Logradouro, número, bairro e CEP fictício"
+          placeholder="Rua, número, bairro e CEP"
           onChange={(event) => {
             onChange({ ...values, address: event.target.value });
           }}

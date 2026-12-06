@@ -19,7 +19,7 @@ export function ClientCards({
   onEditClient,
 }: ClientCardsProps): ReactElement {
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:hidden">
       {clients.map((client) => (
         <article key={client.id} className="dashboard-card flex min-w-0 flex-col gap-3 p-4">
           <div className="flex min-w-0 flex-col gap-2">

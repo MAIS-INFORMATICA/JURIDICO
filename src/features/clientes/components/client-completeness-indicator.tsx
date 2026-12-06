@@ -27,7 +27,7 @@ export function ClientCompletenessIndicator({
 
   if (variant === "compact") {
     return (
-      <div className="flex w-full min-w-0 flex-col gap-1 lg:min-w-[96px]">
+      <div className="flex w-full min-w-0 flex-col gap-1 xl:min-w-[96px]">
         <div className="flex items-center justify-between gap-2 text-[11px]">
           <span className="text-muted-foreground">Cadastro</span>
           <span className={`font-semibold tabular-nums ${toneClass}`}>
